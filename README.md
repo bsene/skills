@@ -19,7 +19,7 @@ Every coding assistant is broad by default; to be sharp on a specific craft you 
 | SOLID, if/else/switch, objects vs data | [uncle-bob-design-principles](/skills/clean-code/references/uncle-bob-design-principles.md)                                                                                                                                    | Uncle Bob: SOLID relevance, one-decision factories, class vs data-structure trade-offs              |
 | Scope, typed values, naming            | [general-programming-habits](/skills/clean-code/references/general-programming-habits.md)                                                                                                                                      | Effective Java ch. 9: local scope, strings vs types, code to interfaces, naming                     |
 | Review the diff                        | [review](/skills/review/SKILL.md)                                                                                                                                                                                              | Review current diff, evidence, risk, and approved fixes                                             |
-| Mine review feedback                   | [fetch-pr-corpus](/skills/fetch-pr-corpus/SKILL.md)                                                                                                                                                                            | Fetch merged-PR review corpus as JSONL for style mining                                             |
+| Mine review feedback (agent)           | [fetch-pr-corpus](/skills/fetch-pr-corpus/agents/fetch-pr-corpus.md)                                                                                                                                                           | Fetch merged-PR review corpus as JSONL for style mining                                             |
 | Show changes as diffs                  | [show-me-the-code](/skills/show-me-the-code/SKILL.md)                                                                                                                                                                          | Show unified diffs when explicitly requested                                                        |
 | Ship with human ownership              | [code-ownership](/skills/code-ownership/SKILL.md)                                                                                                                                                                              | Confirm intent, validation, and approval before shipping                                            |
 | Root-cause a defect                    | [dantotsu](/skills/dantotsu/SKILL.md)                                                                                                                                                                                          | Contain defects, investigate causes, verify prevention measures                                     |
@@ -67,6 +67,16 @@ Its [ES features by edition reference](typescript/references/es-features-by-edit
 Its [domain modeling reference](typescript/references/domain-modeling-functional.md) adapts _Domain Modeling Made Functional_ to TypeScript: workflows, Result pipelines, DTO boundaries, and persistence.
 For Effect TS, the skill links to the [official documentation](https://effect.website/docs/) and directs agents to match the installed library version.
 See [.benchmarks/README.md](.benchmarks/README.md) for instruction-uptake benchmarks and their limits.
+
+## Install the agents
+
+Agents ship as Claude Code plugins from this repo's marketplace:
+
+```
+/plugin install fetch-pr-corpus --marketplace bsene/skills
+```
+
+`fetch-pr-corpus` needs `gh` (authenticated), `curl`, and OCaml with `dune` and `yojson`.
 
 ## Add a skill
 
