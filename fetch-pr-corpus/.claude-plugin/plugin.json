@@ -1,0 +1,7 @@
+{
+  "name": "fetch-pr-corpus",
+  "version": "0.2.0",
+  "description": "Agent that fetches any GitHub repo's merged-PR review corpus (inline review comments, review bodies, conversation comments; human authors only) into corpus.jsonl. Requires gh, curl, OCaml with dune and yojson.",
+  "author": { "name": "Birame Sene", "url": "https://github.com/bsene" },
+  "keywords": ["github", "code-review", "style-guide", "corpus", "ocaml"]
+}
