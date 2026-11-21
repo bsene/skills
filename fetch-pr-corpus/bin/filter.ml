@@ -10,6 +10,12 @@ let dir =
       (".cache/pr-corpus/" ^ String.map (fun c -> if c = '/' then '-' else c) r)
   | _ -> prerr_endline "REPO=owner/name or CORPUS_DIR is required"; exit 2
 
+(* extra repo-specific bot logins, comma-separated: BOTS=golangci,my-ci *)
+let extra_bots =
+  Option.value (Sys.getenv_opt "BOTS") ~default:""
+  |> String.split_on_char ',' |> List.map String.(fun s -> lowercase_ascii (trim s))
+  |> List.filter (( <> ) "")
+
 let read_json name =
   Yojson.Safe.from_string
     (let ic = open_in (Filename.concat dir name) in
@@ -26,16 +32,24 @@ let merged_numbers : unit -> int array = fun () ->
          | `Int n -> Some n | _ -> None) xs)
   | _ -> failwith "merged_prs.json: expected array"
 
-let is_bot login =
+(* GitHub marks App accounts as type "Bot"; name rules catch bot-like user accounts. *)
+let is_bot (login, typ) =
   let l = String.lowercase_ascii login in
-  String.length l >= 3
-  && (let ends x s = String.length x >= String.length s
-                      && (let off = String.length x - String.length s in
-                          String.sub x off (String.length s) = s)
-      in
-      ends l "bot" || ends l "-ci" || ends l "[bot]"
-      || List.mem l [ "bors"; "codecov"; "github-actions"; "clj-kondo-ci";
-                      "graalvmbot"; "app" ])
+  typ = "Bot"
+  || List.mem l extra_bots
+  || String.ends_with ~suffix:"bot" l || String.ends_with ~suffix:"-ci" l
+  || String.ends_with ~suffix:"[bot]" l
+  || List.mem l [ "bors"; "codecov"; "github-actions"; "golangci"; "coveralls" ]
+
+(* deleted accounts come back as null: keep them as "ghost", they were human *)
+let author_of field c =
+  let open Yojson.Safe.Util in
+  match member field c with
+  | `Assoc _ as a ->
+    ( (try a |> member "login" |> to_string with _ -> "ghost"),
+      (try a |> member "type" |> to_string with _ ->
+         try a |> member "__typename" |> to_string with _ -> "") )
+  | _ -> ("ghost", "")
 
 (* Pure acknowledgements / CI noise carry no review signal. *)
 let is_noise body =
@@ -46,9 +60,9 @@ let () =
   let is_merged n = Array.mem n merged in
   let oc = open_out (Filename.concat dir "corpus.jsonl") in
   let n_total = ref 0 and n_kept = ref 0 in
-  let emit kind pr author file line created body =
+  let emit kind pr (author, typ) file line created body =
     incr n_total;
-    if is_merged pr && not (is_bot author) && String.trim body <> "" && not (is_noise body) then begin
+    if is_merged pr && not (is_bot (author, typ)) && String.trim body <> "" && not (is_noise body) then begin
       incr n_kept;
       let json = `Assoc [
         "kind", `String kind; "pr", `Int pr; "author", `String author;
@@ -67,7 +81,7 @@ let () =
        let pr = int_of_string (Filename.basename pr_url) in
        let file = try Some (c |> member "path" |> to_string) with _ -> None in
        let line = try Some (c |> member "line" |> to_int) with _ -> None in
-       let author = c |> member "user" |> member "login" |> to_string in
+       let author = author_of "user" c in
        let created = c |> member "created_at" |> to_string in
        let body = try c |> member "body" |> to_string with _ -> "" in
        emit "review_comment" pr author file line created body) xs
@@ -82,7 +96,7 @@ let () =
        (match comments with
         | `List cs ->
           List.iter (fun c ->
-            let author = try c |> member "author" |> member "login" |> to_string with _ -> "unknown" in
+            let author = author_of "author" c in
             let created = try c |> member "createdAt" |> to_string with _ -> "" in
             let body = try c |> member "body" |> to_string with _ -> "" in
             emit "conversation" pr author None None created body) cs
@@ -91,7 +105,7 @@ let () =
        (match reviews with
         | `List rs ->
           List.iter (fun r ->
-            let author = try r |> member "author" |> member "login" |> to_string with _ -> "unknown" in
+            let author = author_of "author" r in
             let created = try r |> member "submittedAt" |> to_string with _ -> "" in
             let body = try r |> member "body" |> to_string with _ -> "" in
             emit "review_body" pr author None None created body) rs
