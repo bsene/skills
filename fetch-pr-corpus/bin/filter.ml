@@ -3,9 +3,13 @@
    Writes: corpus.jsonl — one {kind, pr, author, file, line, created_at, body} per line *)
 
 let dir =
-  match Sys.getenv_opt "CORPUS_DIR" with
-  | Some d -> d
-  | None -> "/Users/birrame.sene/.cache/clj-kondo-style-guide"
+  match Sys.getenv_opt "CORPUS_DIR", Sys.getenv_opt "REPO" with
+  | Some d, _ -> d
+  | None, Some r when String.contains r '/' ->
+    Filename.concat (Sys.getenv "HOME")
+      (".cache/pr-corpus/" ^ String.map (fun c -> if c = '/' then '-' else c) r)
+  | _ -> prerr_endline "REPO=owner/name or CORPUS_DIR is required"; exit 2
+
 let read_json name =
   Yojson.Safe.from_string
     (let ic = open_in (Filename.concat dir name) in
