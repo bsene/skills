@@ -66,6 +66,8 @@ skill: <skill-name>
 - [ ] <machine-gradable bullet 3>
 ```
 
+Agent scenarios use `agent: <name>` and `path: <dir>/agents/<name>.md` instead of `skill:`; runners load that file the same way.
+
 **Default models** (run unless a scenario overrides with its own `models:` line):
 `[claude-opus-4-7, claude-sonnet-4-6, claude-haiku-4-5-20251001]`
 
