@@ -1,89 +1,54 @@
 {
   "version": 2,
   "skills": {
-    "documentation": {
-      "source": "mcollina/skills",
-      "sourceType": "github",
-      "skillPath": "skills/documentation/SKILL.md",
-      "computedHash": "094a77781b4f2fbd8c8ba82c7d67b80820657b5600a00c7dd5c90b462b226b3d"
-    },
     "fastify-best-practices": {
       "source": "mcollina/skills",
       "sourceType": "github",
       "skillPath": "skills/fastify/SKILL.md",
-      "computedHash": "1e47aea2fa16ccb263e95202224d5d50cf7c782ddffa1fe1be40b98a2bd1e815"
-    },
-    "git-hero": {
-      "source": "bsene/skills",
-      "sourceType": "github",
-      "skillPath": "git-hero/SKILL.md",
-      "computedHash": "54783510099dd65e04f586485ddfbb9ccfb6186e3f95c2e539c08d3249a7e7c3"
+      "computedHash": "1e47aea2fa16ccb263e95202224d5d50cf7c782ddffa1fe1be40b98a2bd1e815",
+      "commit": "c75d70dbfbe991d8cec42aeda0b64ff14fbb9ac7"
     },
     "handoff": {
       "source": "mattpocock/skills",
       "sourceType": "github",
       "skillPath": "skills/productivity/handoff/SKILL.md",
-      "computedHash": "f60a2c3688379b7a306b3a7b8dd4120eab39da44c74fa2cb62d6424935f04aa7"
+      "computedHash": "f60a2c3688379b7a306b3a7b8dd4120eab39da44c74fa2cb62d6424935f04aa7",
+      "commit": "abeeaf95660ba9e8b7c753eb38f441ca707a8823"
     },
     "init": {
       "source": "mcollina/skills",
       "sourceType": "github",
       "skillPath": "skills/init/SKILL.md",
-      "computedHash": "ced83abe22f6686cc6beeddf992ef7f226d6094b3a22bfbc9f26e09bbbd0fe9b"
+      "computedHash": "ced83abe22f6686cc6beeddf992ef7f226d6094b3a22bfbc9f26e09bbbd0fe9b",
+      "commit": "c75d70dbfbe991d8cec42aeda0b64ff14fbb9ac7"
     },
     "linting-neostandard-eslint9": {
       "source": "mcollina/skills",
       "sourceType": "github",
       "skillPath": "skills/linting-neostandard-eslint9/SKILL.md",
-      "computedHash": "5e3b9489737db079107a17129bfd9137c70239a3bbd2a592e143d6eb9b6f948a"
-    },
-    "node": {
-      "source": "mcollina/skills",
-      "sourceType": "github",
-      "skillPath": "skills/node/SKILL.md",
-      "computedHash": "00efdd7392ec937a8db0a33f5562a74af20e67504002ad18c83996b1726596e6"
-    },
-    "nodejs-core": {
-      "source": "mcollina/skills",
-      "sourceType": "github",
-      "skillPath": "skills/nodejs-core/SKILL.md",
-      "computedHash": "30b2b403e78258bae053fd6c0bcb180a55b14e735a5399e829312714b31a1904"
+      "computedHash": "5e3b9489737db079107a17129bfd9137c70239a3bbd2a592e143d6eb9b6f948a",
+      "commit": "c75d70dbfbe991d8cec42aeda0b64ff14fbb9ac7"
     },
     "oauth": {
       "source": "mcollina/skills",
       "sourceType": "github",
       "skillPath": "skills/oauth/SKILL.md",
-      "computedHash": "63d03079b3b29e189e911d638b91005eb81a9333c3c3b4c422e4a36c1b47c9fb"
+      "computedHash": "63d03079b3b29e189e911d638b91005eb81a9333c3c3b4c422e4a36c1b47c9fb",
+      "commit": "c75d70dbfbe991d8cec42aeda0b64ff14fbb9ac7"
     },
     "octocat": {
       "source": "mcollina/skills",
       "sourceType": "github",
       "skillPath": "skills/octocat/SKILL.md",
-      "computedHash": "76363b4832a50efc0d2f8b9689ea3241d303748e48f24257473cd10859cd897d"
+      "computedHash": "76363b4832a50efc0d2f8b9689ea3241d303748e48f24257473cd10859cd897d",
+      "commit": "c75d70dbfbe991d8cec42aeda0b64ff14fbb9ac7"
     },
     "skill-optimizer": {
       "source": "mcollina/skills",
       "sourceType": "github",
       "skillPath": "skills/skill-optimizer/SKILL.md",
-      "computedHash": "3aefae8cd3601feeb045df5ad3b841429d18760013c5ce4c8f9afef3c36a49d4"
-    },
-    "snipgrapher": {
-      "source": "mcollina/skills",
-      "sourceType": "github",
-      "skillPath": "skills/snipgrapher/SKILL.md",
-      "computedHash": "8ac8175dd47f72964be6f318545a66629b88ff55ce8868577af0e3b85280b75f"
-    },
-    "typescript": {
-      "source": "bsene/skills",
-      "sourceType": "github",
-      "skillPath": "typescript/SKILL.md",
-      "computedHash": "8f4f4d07d06e790e12ce8e48b02f706ef050373a6ea430b32471340f7bcabf78"
-    },
-    "typescript-magician": {
-      "source": "mcollina/skills",
-      "sourceType": "github",
-      "skillPath": "skills/typescript-magician/SKILL.md",
-      "computedHash": "61c5ae79e5591227fa87a34e7866d3ba9080414ca0f518054e7803b5914790b9"
+      "computedHash": "3aefae8cd3601feeb045df5ad3b841429d18760013c5ce4c8f9afef3c36a49d4",
+      "commit": "c75d70dbfbe991d8cec42aeda0b64ff14fbb9ac7"
     }
   }
 }
