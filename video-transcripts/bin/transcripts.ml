@@ -4,7 +4,9 @@
 
 let usage =
   {|transcripts ids FILE...            print the video ids of the longest VIDEO-LIST found
-transcripts save OUT_DIR FILE...   write one Markdown file per TRANSCRIPT-CAPTURE, never overwriting
+transcripts save OUT_DIR [--ids IDS] FILE...
+                                   write one Markdown file per TRANSCRIPT-CAPTURE, never overwriting;
+                                   with IDS, only captures whose id is listed (other runs share the logs)
 transcripts audit OUT_DIR [IDS]    flag suspicious files; with IDS, list the ids still missing
 transcripts selftest               run the built-in checks|}
 
@@ -184,10 +186,11 @@ let ids files =
     Printf.eprintf "%d ids from %s\n" (List.length l) channel;
     List.iter print_endline l
 
-let save out files =
+let save ?only out files =
   if not (Sys.file_exists out) then (Printf.eprintf "missing output dir %s\n" out; exit 1);
   let best = Hashtbl.create 97 in
   payloads "TRANSCRIPT-CAPTURE v1" files |> List.filter_map capture_of_json
+  |> List.filter (fun c -> Option.fold ~none:true ~some:(List.mem c.id) only)
   |> List.iter (fun c ->
       match Hashtbl.find_opt best c.id with
       | Some b when segments b >= segments c -> ()
@@ -273,6 +276,8 @@ let selftest () =
 let () =
   match Array.to_list Sys.argv |> List.tl with
   | "ids" :: (_ :: _ as files) -> ids files
+  | "save" :: out :: "--ids" :: ids_file :: (_ :: _ as files) ->
+    save ~only:(file_lines ids_file |> List.map String.trim) out files
   | "save" :: out :: (_ :: _ as files) -> save out files
   | [ "audit"; out ] -> audit out None
   | [ "audit"; out; ids_file ] -> audit out (Some ids_file)

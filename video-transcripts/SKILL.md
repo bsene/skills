@@ -51,10 +51,10 @@ The ports are read back from the agent's own log. In Claude Code these are the s
 
 ```sh
 P=~/.claude/projects/<project-dir>; S=<session-id>
-$T save <out-dir> $P/$S.jsonl $P/$S/tool-results/*
+$T save <out-dir> --ids ids.txt $P/$S.jsonl $P/$S/tool-results/*
 ```
 
-The project folder follows the working directory. After entering a worktree, look in the worktree's project folder.
+The project folder follows the working directory. After entering a worktree, look in the worktree's project folder. A subagent's log is `$P/$S/subagents/agent-*.jsonl` instead. The `channel-transcriber` agent (`.claude/agents/`) finds its log by searching for a token it printed. These folders also hold captures from other runs, so pass `--ids` to keep only this channel's videos.
 
 ## Reading the audit
 
