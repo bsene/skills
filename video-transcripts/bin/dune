@@ -1,0 +1,8 @@
+(executable
+ (name transcripts)
+ (libraries yojson str unix))
+
+(rule
+ (alias runtest)
+ (action
+  (run %{exe:transcripts.exe} selftest)))
