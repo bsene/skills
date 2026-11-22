@@ -10,8 +10,11 @@ description: >
   prep for a meeting/pitch/presentation, "how do I say this", be more persuasive/assertive, handle a tough
   question, talk to execs, "is this too long-winded". Also trigger for author style presets under
   references/authors/: DHH (blunt/direct), Uncle Bob (defend a quality/testing standard), Jessitron
-  (reflective systems-thinking essay), Martin Fowler (measured mixed-feelings stance).
-  DO NOT USE for raw text generation with no analysis, marketing/copywriting, translation, or code/docs.
+  (reflective systems-thinking essay), Martin Fowler (measured mixed-feelings stance). Also trigger to
+  structure or review technical docs with Diátaxis (tutorial / how-to / reference / explanation), and
+  to write an ADR, document a design decision's why, or check docs for drift against the code.
+  DO NOT USE for raw text generation with no analysis, marketing/copywriting, translation, writing
+  code, or README/AGENTS.md (use repo-docs).
 ---
 
 # Communication: analyze & sharpen how you speak and write
@@ -24,20 +27,22 @@ rhetoric and structure techniques, then propose a concrete rewrite. The through-
 
 ## Read On Demand
 
-| Read when                                                          | File                                                                                 |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------ |
-| Applying any technique in depth, or the user asks how/why it works | [Frameworks](references/frameworks.md)                                               |
-| User cites the 7-38-55 / Mehrabian "body language" rule            | [Frameworks → Mehrabian myth](references/frameworks.md#7-the-7-38-55-mehrabian-myth) |
-| Coaching for an exec / C-level audience                            | [Frameworks → Pyramid Principle](references/frameworks.md#4-pyramid-principle)       |
+| Read when                                                           | File                                                                                 |
+| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Applying any technique in depth, or the user asks how/why it works  | [Frameworks](references/frameworks.md)                                               |
+| User cites the 7-38-55 / Mehrabian "body language" rule             | [Frameworks → Mehrabian myth](references/frameworks.md#7-the-7-38-55-mehrabian-myth) |
+| Coaching for an exec / C-level audience                             | [Frameworks → Pyramid Principle](references/frameworks.md#4-pyramid-principle)       |
+| Writing/reviewing technical docs (tutorial, how-to, reference, why) | [Documentation — Diátaxis (mcollina)](references/documentation.md)                   |
+| Writing an ADR, documenting a decision's why, or checking doc drift | [Documentation & ADRs (addyosmani)](references/documentation-and-adrs.md)            |
 
 ### Style presets, by author (`references/authors/`)
 
-| Author                             | Read when                                                                         | File                                           |
-| ------------------------------------ | ------------------------------------------------------------------------------------ | ----------------------------------------------- |
-| **David Heinemeier Hansson (DHH)** | Maximum directness over diplomacy; "rewrite this like DHH"                          | [references/authors/dhh.md](references/authors/dhh.md) |
-| **Robert C. Martin ("Uncle Bob")** | Defending a quality/testing standard against schedule pressure; code-review tone     | [references/authors/uncle-bob.md](references/authors/uncle-bob.md) |
-| **Jessica Kerr ("Jessitron")**     | A reflective, systems-thinking essay/keynote on engineering practice or AI's effect on it | [references/authors/jessitron.md](references/authors/jessitron.md) |
-| **Martin Fowler**                  | A measured, honestly mixed personal stance on a divisive topic                       | [references/authors/martin-fowler.md](references/authors/martin-fowler.md) |
+| Author                             | Read when                                                                                 | File                                                                       |
+| ---------------------------------- | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
+| **David Heinemeier Hansson (DHH)** | Maximum directness over diplomacy; "rewrite this like DHH"                                | [references/authors/dhh.md](references/authors/dhh.md)                     |
+| **Robert C. Martin ("Uncle Bob")** | Defending a quality/testing standard against schedule pressure; code-review tone          | [references/authors/uncle-bob.md](references/authors/uncle-bob.md)         |
+| **Jessica Kerr ("Jessitron")**     | A reflective, systems-thinking essay/keynote on engineering practice or AI's effect on it | [references/authors/jessitron.md](references/authors/jessitron.md)         |
+| **Martin Fowler**                  | A measured, honestly mixed personal stance on a divisive topic                            | [references/authors/martin-fowler.md](references/authors/martin-fowler.md) |
 
 ---
 
@@ -159,6 +164,8 @@ Conclusion first (Pyramid) → 3 proofs (logos) → reversible pilot (safety) �
 
 - **Aristotle**, _Rhetoric_ — ethos, logos, pathos.
 - **Barbara Minto**, _The Pyramid Principle_ (McKinsey) — conclusion-first communication.
+- **Matteo Collina**, [mcollina/skills — documentation](https://github.com/mcollina/skills/tree/main/skills/documentation) — Diátaxis ([diataxis.fr](https://diataxis.fr/)).
+- **Addy Osmani**, [addyosmani/agent-skills — documentation-and-adrs](https://github.com/addyosmani/agent-skills/tree/main/skills/documentation-and-adrs) — ADRs, why-comments, doc drift.
 - **Mehrabian 7-38-55** — widely misquoted; valid only for single-word emotional/contradiction cues.
 - **Stanford** — narratives are recalled markedly better than isolated figures.
 - **Source video:** Quentin Despas / Katana, _"Comment réfléchir vite et parler intelligemment"_.
