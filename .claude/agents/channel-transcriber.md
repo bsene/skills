@@ -39,7 +39,7 @@ $T save "$OUT" --ids "$OUT/ids.txt" $FILES
 $T audit "$OUT" "$OUT/ids.txt"
 ```
 
-If a shell command is refused because it names a path in a way the sandbox cannot verify, write it to a script file in a temp directory and run `bash <script>`.
+If a shell command is refused because it names a path in a way the sandbox cannot verify, write it to a script file in a temp directory with the Write tool (not a heredoc) and run `bash <script>`. Keep Bash calls plain: one command each, no chaining with `$(…)`.
 
 ## Run
 

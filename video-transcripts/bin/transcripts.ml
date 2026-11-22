@@ -40,8 +40,11 @@ let payloads marker files =
     | i ->
       let start = i + String.length marker + 1 in
       let stop = Option.value (String.index_from_opt s start '\n') ~default:(String.length s) in
+      let line = String.sub s start (stop - start) in
       let acc =
-        match Yojson.Safe.from_string (String.sub s start (stop - start)) with
+        (* the marker also appears in adapter source and docs; only {"port" lines are payloads *)
+        if not (String.starts_with ~prefix:{|{"port"|} line) then acc
+        else match Yojson.Safe.from_string line with
         | j -> j :: acc
         | exception Yojson.Json_error _ ->
           prerr_endline ("skipped malformed " ^ marker ^ " payload (truncated? re-read the page with a larger max_chars)");
