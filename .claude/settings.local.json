@@ -123,6 +123,7 @@
     "simple": "off",
     "snipgrapher": "off",
     "typescript-magician": "off",
-    "documentation": "off"
+    "documentation": "off",
+    "typescript": "off"
   }
 }
