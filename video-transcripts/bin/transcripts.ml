@@ -114,6 +114,9 @@ let slug title =
       | ('a' .. 'z' | '0' .. '9') as c -> Buffer.add_char b c; go (i + 1)
       | 'A' .. 'Z' as c -> Buffer.add_char b (Char.lowercase_ascii c); go (i + 1)
       | '\xc3' when i + 1 < n -> Buffer.add_string b (fold_c3 title.[i + 1]); go (i + 2)
+      (* combining accents U+0300–U+036F (decomposed titles: e + U+0301): drop them *)
+      | '\xcc' when i + 1 < n -> go (i + 2)
+      | '\xcd' when i + 1 < n && title.[i + 1] <= '\xaf' -> go (i + 2)
       | _ -> Buffer.add_char b '-'; go (i + 1)
   in
   go 0;
@@ -254,6 +257,7 @@ let audit out ids_file =
 let selftest () =
   assert (slug "Personne n'est prêt pour le monde qu’Elon Musk a montré" = "personne-n-est-pret-pour-le-monde-qu-elon-musk-a-montre");
   assert (slug "2026 : Être 'moyen' est dangereux" = "2026-etre-moyen-est-dangereux");
+  assert (slug "Il cre\xcc\x81e la premie\xcc\x80re banque" = "il-cree-la-premiere-banque");
   assert (clock 0 = "0:00" && clock 1593 = "26:33" && clock 3723 = "1:02:03");
   assert (seconds_of_clock "1:02:03" = 3723 && seconds_of_clock "26:33" = 1593);
   let capture =
