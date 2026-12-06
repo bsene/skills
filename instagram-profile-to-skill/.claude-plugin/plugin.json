@@ -1,0 +1,13 @@
+{
+  "name": "instagram-profile-to-skill",
+  "version": "0.1.0",
+  "description": "Agent that reads a public Instagram profile (bio, links, highlights, every post and reel caption with dates) through your logged-in Chrome session, saves the raw captions as Markdown, and turns them into a sourced Claude Code skill about the person and their offer. Requires Claude in Chrome.",
+  "author": { "name": "Birame Sene", "url": "https://github.com/bsene" },
+  "keywords": [
+    "instagram",
+    "research",
+    "prospecting",
+    "skill-generation",
+    "chrome"
+  ]
+}

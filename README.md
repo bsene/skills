@@ -20,6 +20,7 @@ Every coding assistant is broad by default; to be sharp on a specific craft you 
 | Scope, typed values, naming            | [general-programming-habits](/skills/clean-code/references/general-programming-habits.md)                                                                                                                                      | Effective Java ch. 9: local scope, strings vs types, code to interfaces, naming                     |
 | Review the diff                        | [review](/skills/review/SKILL.md)                                                                                                                                                                                              | Review current diff, evidence, risk, and approved fixes                                             |
 | Mine review feedback (agent)           | [fetch-pr-corpus](/skills/fetch-pr-corpus/agents/fetch-pr-corpus.md)                                                                                                                                                           | Fetch merged-PR review corpus as JSONL for style mining                                             |
+| Research a creator (agent)             | [instagram-profile-to-skill](/skills/instagram-profile-to-skill/agents/instagram-profile-to-skill.md)                                                                                                                          | Turn an Instagram profile into a sourced skill                                                      |
 | Show changes as diffs                  | [show-me-the-code](/skills/show-me-the-code/SKILL.md)                                                                                                                                                                          | Show unified diffs when explicitly requested                                                        |
 | Ship with human ownership              | [code-ownership](/skills/code-ownership/SKILL.md)                                                                                                                                                                              | Confirm intent, validation, and approval before shipping                                            |
 | Root-cause a defect                    | [dantotsu](/skills/dantotsu/SKILL.md)                                                                                                                                                                                          | Contain defects, investigate causes, verify prevention measures, route loops to probes              |
@@ -78,9 +79,11 @@ Agents ship as Claude Code plugins from this repo's marketplace:
 
 ```
 /plugin install fetch-pr-corpus --marketplace bsene/skills
+/plugin install instagram-profile-to-skill --marketplace bsene/skills
 ```
 
 `fetch-pr-corpus` needs `gh` (authenticated), `curl`, and OCaml with `dune` and `yojson`.
+`instagram-profile-to-skill` needs Claude in Chrome with a logged-in Instagram session.
 
 ## Add a skill
 
