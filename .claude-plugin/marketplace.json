@@ -2,13 +2,22 @@
   "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
   "name": "bsene-skills",
   "description": "Agents from the bsene/skills library.",
-  "owner": { "name": "Birame Sene", "url": "https://github.com/bsene" },
+  "owner": {
+    "name": "Birame Sene",
+    "url": "https://github.com/bsene"
+  },
   "plugins": [
     {
       "name": "fetch-pr-corpus",
       "description": "Agent that fetches any GitHub repo's merged-PR review comments into corpus.jsonl for mining coding guidelines.",
       "source": "./fetch-pr-corpus",
       "category": "development"
+    },
+    {
+      "name": "instagram-profile-to-skill",
+      "description": "Agent that reads a public Instagram profile through your logged-in Chrome session and turns its captions into a sourced Claude Code skill about the person and their offer.",
+      "source": "./instagram-profile-to-skill",
+      "category": "productivity"
     }
   ]
 }
