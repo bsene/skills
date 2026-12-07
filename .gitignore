@@ -49,3 +49,6 @@ _build/
 !.benchmarks/runs/.gitkeep
 
 .lsp
+
+# Local agent settings
+.claude/settings.local.json
