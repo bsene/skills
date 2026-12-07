@@ -1,0 +1,50 @@
+#!/bin/sh
+# Block pushes that add private data: local paths, secrets, real emails,
+# local-only files, and any term listed in .git/info/private-terms
+# (one extended regex per line; that file is never pushed).
+set -eu
+
+zero=0000000000000000000000000000000000000000
+private_terms="$(git rev-parse --git-dir)/info/private-terms"
+found=0
+
+report() {
+  echo "pre-push: $1" >&2
+  printf '%s\n' "$2" | sed 's/^/  /' >&2
+  found=1
+}
+
+while read -r _ local_sha _ _; do
+  [ "$local_sha" = "$zero" ] && continue
+  commits=$(git rev-list "$local_sha" --not --remotes)
+  [ -z "$commits" ] && continue
+
+  # ponytail: scans the whole patch text of unpushed commits; switch to per-file blobs if pushes get huge
+  added=$(printf '%s\n' "$commits" | git log --stdin --no-walk -p --format= -- . ':!.githooks' |
+    grep '^+' | grep -v '^+++' || true)
+  files=$(printf '%s\n' "$commits" | git log --stdin --no-walk --name-only --diff-filter=AMR --format= | sort -u)
+
+  hits=$(printf '%s\n' "$files" | grep -E '(^|/)(\.env(\..*)?|settings\.local\.json|.*\.(pem|key|p12|pfx)|id_(rsa|ed25519|ecdsa))$' || true)
+  [ -n "$hits" ] && report "local-only or secret files" "$hits"
+
+  hits=$(printf '%s\n' "$added" | grep -E '/Users/[A-Za-z0-9_][^/ ]*|/home/[a-z][^/ ]*/' || true)
+  [ -n "$hits" ] && report "absolute home paths" "$hits"
+
+  hits=$(printf '%s\n' "$added" |
+    grep -E '(ghp_|gho_|github_pat_|sk-ant-|sk-[A-Za-z0-9]{20}|AKIA[0-9A-Z]{16}|xox[abp]-|AIza[0-9A-Za-z_-]{30}|-----BEGIN [A-Z ]*PRIVATE KEY)' || true)
+  [ -n "$hits" ] && report "secret-looking tokens" "$hits"
+
+  hits=$(printf '%s\n' "$added" | grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' |
+    grep -vE '@(example\.(com|org|net)|users\.noreply\.github\.com|github\.com)$|^your@email\.com$' || true)
+  [ -n "$hits" ] && report "email addresses" "$hits"
+
+  if [ -s "$private_terms" ]; then
+    hits=$(printf '%s\n' "$added" | grep -iEf "$private_terms" || true)
+    [ -n "$hits" ] && report "terms from .git/info/private-terms" "$hits"
+  fi
+done
+
+if [ "$found" -ne 0 ]; then
+  echo 'pre-push: private data found; remove it (amend/rebase) before pushing.' >&2
+  exit 1
+fi
