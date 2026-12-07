@@ -7,6 +7,7 @@ Coding-agent skill library: each top-level directory is one skill (`SKILL.md` + 
 - **Two skill locations.** Top-level dirs are skills authored here. `.agents/skills/` holds externally installed skills (tracked in `skills-lock.json`); `.pi/skills/` and `.claude/skills/` are symlinks into it. Edit the real dir under `.agents/skills/`, never through a symlink target elsewhere, and keep `skills-lock.json` hashes intact when syncing.
 - `typescript` exists in both places; check which copy you are editing and keep them in sync.
 - Commit hooks live in `.githooks/` but are not active until `git config core.hooksPath .githooks`. Enforce one-line Conventional Commits and no `Co-authored-by` even if the hook is off.
+- **Public repo: nothing private gets pushed.** Only content already publicly available on the internet. No absolute home paths (`/Users/...`), real emails, tokens, local-only files (`.claude/settings.local.json`, `.env`, keys), client/prospect names, vault notes, scraped profiles, or personal sales/coaching material. Use placeholders (`your@email.com`, `<handle>`, relative paths). `.githooks/pre-push` blocks these patterns plus every regex in `.git/info/private-terms` (local, never pushed); never bypass it with `--no-verify`, fix the commit instead.
 - Update `README.md` whenever a skill is added, removed, or materially changed.
 
 ## Commands
