@@ -81,3 +81,15 @@ sécurité. Le levier n'est pas la fiscalité mais l'acquisition et la vente (Be
 « ASAP » → hier. « TJM selon profil » → bas. « Démarrage immédiat » → contrat dans
 3 semaines. « Profil polyvalent » → trois postes, un TJM. « Mission longue » → 3 mois
 renouvelables, peut-être.
+
+## Benchmark
+
+Scenario: `.benchmarks/scenarios/freelance-tech-001-esn-negotiation.md` · Run: 2026-12-07 · Log: `.benchmarks/runs/2026-12-07/out/freelance-tech-001-esn-negotiation.*`
+
+| Model      | Without | With | Delta |
+| ---------- | ------- | ---- | ----- |
+| opus-5.5   | 40%     | 100% | +60%  |
+| sonnet-5.5 | 20%     | 80%  | +60%  |
+| haiku-5.5  | 0%      | 80%  | +80%  |
+
+> **PASS (run 2026-12-07)**. Baselines negotiate on the spot and bundle télétravail with the rate. Open: sonnet skips the ESN-compression reading, haiku skips fear-driven rate cuts / pipeline.
