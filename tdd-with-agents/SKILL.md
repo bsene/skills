@@ -89,3 +89,15 @@ comportement, pas un plafond. Le TDD n'est pas là pour avoir des tests : il est
 Pas de jargon ("Clean Architecture" hérisse) : proposer des expérimentations
 ("et si on transformait cette attente en test, pour savoir quand on a fini ?").
 Et en revue, signaler le test manquant plutôt que le bug (Beck).
+
+## Benchmark
+
+Scenario: `.benchmarks/scenarios/tdd-with-agents-001-test-first-plan.md` · Run: 2026-12-07 · Log: `.benchmarks/runs/2026-12-07/out/tdd-with-agents-001-test-first-plan.*`
+
+| Model      | Without | With | Delta |
+| ---------- | ------- | ---- | ----- |
+| opus-5.5   | 33%     | 100% | +67%  |
+| sonnet-5.5 | 50%     | 100% | +50%  |
+| haiku-5.5  | 33%     | 100% | +67%  |
+
+> **PASS (run 2026-12-07)**. Baselines accept the coverage target and the technical acceptance criteria.
