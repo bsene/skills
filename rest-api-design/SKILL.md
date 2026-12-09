@@ -80,6 +80,7 @@ POST /v1/clients/007/orders
 | Choosing consistent success and error envelopes                         | [Response shapes](references/response-shapes.md)                         |
 | Designing pagination, filters, expansions, partial responses or HATEOAS | [Collections and navigation](references/collections-and-navigation.md)   |
 | Implementing idempotency, rate limiting or content negotiation          | [Reliability and negotiation](references/reliability-and-negotiation.md) |
+| Changing a public API without breaking consumers (no v2)                | [Evolving without v2](references/evolving-without-v2.md)                 |
 
 ## Cross-endpoint rules
 
