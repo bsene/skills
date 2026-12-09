@@ -89,3 +89,15 @@ risky/architectural work stays HITL. See [references/afk-loops.md](references/af
 Spend the best model on grilling, diagnosis and review (they rely on the model's own
 knowledge of how systems break). Implementation mostly follows context; a cheaper model
 is fine there.
+
+## Benchmark
+
+Scenario: `.benchmarks/scenarios/ai-engineer-001-tracer-tickets.md` · Run: 2026-12-07 · Log: `.benchmarks/runs/2026-12-07/out/ai-engineer-001-tracer-tickets.*`
+
+| Model      | Without | With | Delta |
+| ---------- | ------- | ---- | ----- |
+| opus-5.5   | 33%     | 100% | +67%  |
+| sonnet-5.5 | 33%     | 100% | +67%  |
+| haiku-5.5  | 33%     | 83%  | +50%  |
+
+> **PASS (run 2026-12-07)**. Large uniform lift: baselines keep the layer-per-ticket split and the trailing tests ticket. Haiku still misses prefactor-first. Gate per `.agents/skills/skill-optimizer/rules/release-gates.md`.
