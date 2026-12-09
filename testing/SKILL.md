@@ -147,6 +147,7 @@ function sendOverdueReminders() {
 | Reviewing tests for BDD compliance and structure                                     | [BDD Test Review](references/bdd-review.md)                          |
 | Directing an AI coding agent: cadence, pipeline, trust model                         | [Testing With AI Coding Agents](references/ai-agent-testing.md)      |
 | Choosing what to mock and what to assert                                             | [Mocks & Fragility](references/mocks-and-fragility.md)               |
+| Removing mocks: value objects, data builders, matchers, hexagonal core, fakes        | [Avoiding Mocks](references/avoiding-mocks.md)                       |
 | Auditing trustworthiness, maintainability, and readability                           | [Trustworthy & Maintainable Tests](references/trustworthy-tests.md)  |
 | Distributing scenarios across test layers; test recipes; legacy triage               | [Test Strategy & Legacy Code](references/test-strategy.md)           |
 | Testing async code, timers, events, or faking modules                                | [Async, Time & Module Faking](references/async-and-time.md)          |
