@@ -83,3 +83,15 @@ Michael Azerhad (concurrence) et Raphaël Oester (ORM vs SQL).
   le conteneur tant que l'isolation tient.
 - Si l'agent écrit le SQL brut sans ORM, l'exigence devient une couverture solide de
   tests d'intégration autour de l'adapter (Oester).
+
+## Benchmark
+
+Scenario: `.benchmarks/scenarios/sql-query-performance-001-recent-orders.md` · Run: 2026-12-07 · Log: `.benchmarks/runs/2026-12-07/out/sql-query-performance-001-recent-orders.*`
+
+| Model      | Without | With | Delta |
+| ---------- | ------- | ---- | ----- |
+| opus-5.5   | 100%    | 100% | +0%   |
+| sonnet-5.5 | 100%    | 100% | +0%   |
+| haiku-5.5  | 83%     | 83%  | +0%   |
+
+> **NEUTRAL (run 2026-12-07)**. High baseline, zero delta: models already know N+1, composite index, keyset pagination. Haiku misses the `(created_at, id)` tuple comparison with or without the skill. Next scenario should target the less-known content (write skew, advisory locks, in-memory DB tests).
