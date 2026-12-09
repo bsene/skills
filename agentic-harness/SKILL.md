@@ -83,3 +83,15 @@ intentionnel, toléré ou interdit (Kahlaoui).
   contrainte systématique → hook (mathieuhq).
 - Prendre un harness clé en main sans l'éprouver sur son domaine : c'est la
   conviction de quelqu'un d'autre (Azerhad).
+
+## Benchmark
+
+Scenario: `.benchmarks/scenarios/agentic-harness-001-overnight-agents.md` · Run: 2026-12-07 · Log: `.benchmarks/runs/2026-12-07/out/agentic-harness-001-overnight-agents.*`
+
+| Model      | Without | With | Delta |
+| ---------- | ------- | ---- | ----- |
+| opus-5.5   | 83%     | 100% | +17%  |
+| sonnet-5.5 | 66%     | 100% | +34%  |
+| haiku-5.5  | 66%     | 100% | +34%  |
+
+> **PASS (run 2026-12-07)**. Baselines miss calibration-before-skipping-review and the full sensor set / per-context concurrency limit.
