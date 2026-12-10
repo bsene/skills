@@ -13,7 +13,8 @@ description: >
 
 Synthèse de posts LinkedIn (2025-2026) de praticiens qui livrent avec des agents :
 Colin Damon, Michael Azerhad, Milan Jovanović, Mathieu (mathieuhq), Mathieu Kahlaoui,
-Anthony Cyrille, Antoine Coulon, Bruno Boucard, Nicolas Martignole, Johan Leroch, Kent Beck.
+Anthony Cyrille, Antoine Coulon, Bruno Boucard, Nicolas Martignole, Johan Leroch, Kent Beck,
+Marek Kalnik, Thomas Pierrain, Christophe Thibaut.
 
 ## Principe central
 
@@ -22,6 +23,11 @@ Le harness = **guides** (feedforward : règles, skills, types, DSL) + **capteurs
 (feedback : tests, typecheck, lint, règles d'archi, CI). Une codebase propre est la
 _cible_, pas le harness : elle montre des exemples mais ne dit pas ce qui est
 intentionnel, toléré ou interdit (Kahlaoui).
+
+Le harness est à l'agent ce que le code source est à l'app : il se maintient. Deux couches
+(Pierrain) : **prescriptive** (règles, skills, le plus court possible, chargée à chaque
+tâche) et **explicative** (pourquoi ces règles, chargée seulement quand on travaille sur le
+harness). Charger le « pourquoi » à chaque tâche coûte des tokens et dégrade la tâche.
 
 ## Checklist d'un harness
 
@@ -36,6 +42,14 @@ intentionnel, toléré ou interdit (Kahlaoui).
    test qui échoue sur l'ancien code et passe sur le fix (Jovanović).
 5. **AGENTS.md minimal** : seulement ce que le modèle ne peut pas deviner en lisant le
    code. Instructions stables (le cache casse si le préambule bouge) (Boucard).
+6. **Poka-yoke** : chaque erreur d'inattention récurrente (paramètre interdit, convention
+   oubliée, duplication) devient un linter custom, pas une remarque de review. Un humain
+   fatigué devant une PR de 2 000 lignes ne la verra pas (Kalnik).
+7. **Agentic readiness d'abord** : sur une codebase mal structurée, améliorer build, tests,
+   docs et conventions avant de déployer l'agent ; ça joue sur le taux de réussite, la
+   vitesse et les tokens (Kalnik).
+8. **Capitaliser les incidents** : un incident agent corrigé sans mise à jour du harness
+   (règle, test, hook) = diagnostic payé plein tarif puis jeté (Pierrain).
 
 ## Relire ou ne pas relire le code ?
 
@@ -47,6 +61,13 @@ intentionnel, toléré ou interdit (Kahlaoui).
   l'agent est **contraint** (tests unitaires, intégration, archi, Gherkin) et la
   sortie est **vérifiée** (QA, mutation testing) (Jovanović sur Uncle Bob).
 - Revenir en phase 1 dès qu'on change un élément d'architecture.
+- **Décider en amont, selon le risque**, qui valide : direct en prod (changement d'UI
+  simple, couvert par les capteurs) ou validation humaine. « L'humain dans la boucle » qui
+  relit sa 10e PR de la journée ne valide plus rien (Ship/Show/Ask agentique, Kalnik).
+- **Conversation review** : le tech lead relit avec le dev l'intention du prompt, la façon
+  de valider le résultat et le contrôle des étapes d'exécution, pas seulement le diff (Kalnik).
+- Garder la capacité de lire le code : le jour de l'incident, un humain devra le faire.
+  Ne pas produire plus que ce qu'on peut garantir (Thibaut).
 
 ## Travail parallèle
 
@@ -59,6 +80,23 @@ intentionnel, toléré ou interdit (Kahlaoui).
   Git se voit, la dérive de conception non (Azerhad). Découpage en BC ou mob.
 - Plusieurs sessions sur le même worktree → une session peut juger une régression
   "pas son problème". Un worktree par session (Damon).
+
+## Contexte et sessions
+
+- Test : « si je fais `/clear` maintenant, qu'est-ce que je perds ? » La réponse doit être
+  « rien » : l'état du travail vit dans des fichiers (plan, tickets), la conversation est
+  jetable. Surveiller le remplissage du contexte (status line) et clearer tôt (Pierrain).
+- Un contexte **faux** est pire qu'absent : l'agent qui « sait » un contrat d'API changé
+  depuis 6 mois invente au lieu de vérifier. Supprimer ce qui est devenu faux, dater les
+  faits en mémoire (Kalnik).
+- Le vocabulaire oriente : « bounded context » plutôt que « module » tire l'agent vers une
+  pratique DDD. Une interdiction nomme ce qu'elle interdit (éléphant rose) : donner
+  l'exemple de ce qu'il faut faire (Pierrain).
+- Domaine très spécifique (vocabulaire et règles maison) : une ontologie / un glossaire
+  des liens métier aide plus qu'un RAG qui ne trouve que ce qui « ressemble » (Kalnik).
+- Deux modes : **boucle** (harness et critères de vérification posés en amont, l'agent
+  tourne seul, on recadre le matin) et **pilotage** (on suit la session). Choisir
+  explicitement (Pierrain).
 
 ## Sécurité des tool calls
 
@@ -83,6 +121,11 @@ intentionnel, toléré ou interdit (Kahlaoui).
   contrainte systématique → hook (mathieuhq).
 - Prendre un harness clé en main sans l'éprouver sur son domaine : c'est la
   conviction de quelqu'un d'autre (Azerhad).
+- Mesurer la maîtrise aux tokens consommés : un dev « tokenvore » dont le résultat exige
+  plus de vérification et de corrections coûte plus sans livrer plus (Pierrain).
+- Suivre chaque bonne idée que l'agent propose : on se sent plus rapide et on livre moins.
+  Le goulot reste la décision et le flux, pas l'écriture du code (Pierrain).
+- Laisser l'agent choisir : il sert à co-réfléchir, la décision reste humaine (Kalnik).
 
 ## Benchmark
 
