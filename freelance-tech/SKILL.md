@@ -5,13 +5,14 @@ description: >
   prospection directe, les relances, le TJM, la négociation (télétravail, temps partiel)
   et la relation avec les ESN/intermédiaires. Déclencheurs : "TJM", "trouver une mission",
   "prospecter", "relancer un recruteur", "négocier", "Malt", "ESN", "intercontrat",
-  "fin de mission", "message de prospection".
+  "fin de mission", "message de prospection", "faire un effort sur le prix",
+  "objection prix", "remise", "trop cher".
 ---
 
 # Freelance Tech
 
 Synthèse de posts LinkedIn (2025-2026) : Lilian Alvarez, Karim Belamri, Jessica Cecchini,
-Stefan Ménard. Les chiffres cités viennent de ces auteurs (études RAIN Group, Hunter,
+Stefan Ménard ; négociation de prix : Quentin Despas (vente B2B). Les chiffres cités viennent de ces auteurs (études RAIN Group, Hunter,
 Harvard) et ne sont pas vérifiés ici.
 
 ## Deux modèles, deux stratégies
@@ -69,6 +70,40 @@ réponse n'est pas un refus.
 - Télétravail : à négocier **en fin de processus**, une fois retenu (~20-25 % de succès
   contre <1 % en début). Formulation : « J'ai très envie de travailler avec vous.
   Entre-temps, j'ai été sollicité par d'autres… » (Alvarez).
+
+### « Il va falloir faire un effort sur le prix » (Despas)
+
+Baisser dès qu'on le demande = négocier contre soi-même ; le client en déduit que le prix
+n'était pas sérieux et redemandera.
+
+1. « Avant de parler de prix, la proposition vous convient-elle entièrement ? » Le prix
+   se négocie en dernier.
+2. « Qu'est-ce qui bloque exactement : le montant ou les modalités ? »
+3. Si c'est le montant : « On peut chercher une formule moins chère. » On ne baisse pas
+   le prix sans baisser le périmètre (jours, durée, livrables).
+4. Faire poser un chiffre au client et le faire expliquer : c'est lui qui demande un
+   écart à la normale.
+5. **Pas de concession sans contrepartie** : paiement rapide, durée d'engagement,
+   recommandation, témoignage.
+
+**« Un autre fait pareil pour 30 % moins cher »** (rival imaginaire) : rester calme ;
+« Avec le même périmètre et les mêmes conditions ? » ; « Si on était au même prix, vous
+travailleriez avec qui ? » (révèle ce qu'il valorise chez vous) ; « Ça veut dire qu'on ne
+peut pas travailler ensemble dans ces conditions ? » (démasque le bluff).
+
+**Annoncer son prix** : un chiffre, net, puis se taire. « Autour de, ça dépend, disons
+jusqu'à… mais on peut s'adapter » : le doute du vendeur devient celui de l'acheteur.
+
+**« On a déjà pris quelqu'un, ça n'a rien donné »** : ne pas défendre sa méthode ;
+« Qu'est-ce qui s'est mal passé ? ». Répondre à la personne, pas à l'objection.
+
+**Qualifier le timing** : « Qu'est-ce qui fait que vous lancez ce projet maintenant ? »
+Un événement daté avec une conséquence (audit, départ, client perdu) = ça avance ; « on
+s'est dit qu'il fallait regarder » = pas de décision à attendre. Pas de fausse urgence :
+partir de la date du client et construire le rétroplanning avec lui.
+
+**Plusieurs interlocuteurs** : un seul contact qui part et le deal repart à zéro. Connaître
+au moins un deuxième décideur.
 
 ## Posture
 
