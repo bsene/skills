@@ -3,7 +3,7 @@ name: security-scan
 description: >
   Security review of a repo or diff using Trivy (vulnerabilities, secrets, misconfigurations, licenses) and ggshield (GitGuardian secret scanning).
 
-  TRIGGER when: security review, security scan, audit dependencies, find leaked secrets/credentials/API keys, CVE check, scan Dockerfile/Terraform/Kubernetes manifests, scan container image, pre-release or pre-commit security gate, mentions trivy or ggshield.
+  TRIGGER when: security review, security scan, audit dependencies, find leaked secrets/credentials/API keys, CVE check, scan Dockerfile/Terraform/Kubernetes manifests, scan container image, pre-release or pre-commit security gate, mentions trivy or ggshield, audit a CI/CD pipeline (GitHub Actions, GitLab CI), supply chain security, pin actions, pull_request_target, masked secrets.
   DO NOT USE for manual code-level vulnerability review (use the built-in security-review) or pentesting.
 ---
 
@@ -34,6 +34,10 @@ Two tools, two jobs: **Trivy** = vulns, misconfig, secrets in files/images. **gg
 
 - Pre-commit: `ggshield install --mode local` (or `ggshield secret scan pre-commit`).
 - CI: `trivy fs --exit-code 1 --severity HIGH,CRITICAL .` and `ggshield secret scan ci`.
+
+## CI/CD and supply chain
+
+Scanners do not see pipeline design flaws. When the target includes `.github/workflows/`, `.gitlab-ci.yml`, Kubernetes Secrets or Terraform state, also apply [ci-supply-chain](references/ci-supply-chain.md): masked ≠ protected, pin by SHA/digest, least-privilege tokens, pwn requests, scan the toolchain itself.
 
 ## Docs
 
