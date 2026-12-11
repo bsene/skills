@@ -75,12 +75,13 @@ POST /v1/clients/007/orders
 
 ## Read on demand
 
-| Read when                                                               | Reference                                                                |
-| ----------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Choosing consistent success and error envelopes                         | [Response shapes](references/response-shapes.md)                         |
-| Designing pagination, filters, expansions, partial responses or HATEOAS | [Collections and navigation](references/collections-and-navigation.md)   |
-| Implementing idempotency, rate limiting or content negotiation          | [Reliability and negotiation](references/reliability-and-negotiation.md) |
-| Changing a public API without breaking consumers (no v2)                | [Evolving without v2](references/evolving-without-v2.md)                 |
+| Read when                                                                   | Reference                                                                |
+| --------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Choosing consistent success and error envelopes                             | [Response shapes](references/response-shapes.md)                         |
+| Designing pagination, filters, expansions, partial responses or HATEOAS     | [Collections and navigation](references/collections-and-navigation.md)   |
+| Implementing idempotency, rate limiting or content negotiation              | [Reliability and negotiation](references/reliability-and-negotiation.md) |
+| Changing a public API without breaking consumers (no v2)                    | [Evolving without v2](references/evolving-without-v2.md)                 |
+| Checking whether a design is truly RESTful (Fielding constraints, maturity) | [REST constraints](references/rest-constraints.md)                       |
 
 ## Cross-endpoint rules
 
@@ -142,6 +143,7 @@ Run before any endpoint ships. Tier = severity if violated.
 - [Stripe API reference](https://stripe.com/docs/api) — cursor pagination, idempotency, expand
 - RFC 6749 (OAuth 2.0), RFC 5988 (Link header), RFC 7807 (Problem Details), RFC 3986 (URIs)
 - [interagent/http-api-design](https://github.com/interagent/http-api-design)
+- [Wikipédia — Representational state transfer](https://fr.wikipedia.org/wiki/Representational_state_transfer) · [Fielding thesis](https://ics.uci.edu/~fielding/pubs/dissertation/top.htm)
 
 ---
 
