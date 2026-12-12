@@ -61,4 +61,16 @@ headers when clients benefit from discoverability.
 `GET` and `HEAD` are safe; `GET`, `PUT`, `DELETE` are idempotent; `POST` and
 `PATCH` are not (hence `Idempotency-Key`). Only `GET`/`HEAD` responses are
 cached by default; `POST` responses only with explicit freshness headers
-(RFC 9110).
+([RFC 9110](https://www.rfc-editor.org/rfc/rfc9110)).
+
+## Further reading
+
+- Roy Fielding, _REST APIs must be hypertext-driven_
+  (<https://roy.gbiv.com/untangled/2008/rest-apis-must-be-hypertext-driven>)
+  — the author's own test for "RESTful".
+- Martin Fowler, _Richardson Maturity Model_
+  (<https://martinfowler.com/articles/richardsonMaturityModel.html>).
+- RFC 9110, HTTP Semantics (<https://www.rfc-editor.org/rfc/rfc9110>) and
+  RFC 9111, HTTP Caching (<https://www.rfc-editor.org/rfc/rfc9111>).
+- RFC 6570, URI Templates (<https://www.rfc-editor.org/rfc/rfc6570>) — for
+  hypermedia links.

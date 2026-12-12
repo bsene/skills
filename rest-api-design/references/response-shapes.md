@@ -29,7 +29,7 @@ Pick one shape, apply across the **whole** API.
 }
 ```
 
-**RFC 7807 Problem Details** (modern alternative, `Content-Type: application/problem+json`):
+**RFC 9457 Problem Details** (modern alternative, `Content-Type: application/problem+json`):
 
 ```json
 {

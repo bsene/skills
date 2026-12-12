@@ -13,7 +13,7 @@ GET /v1/restaurants?range=0-24
 ```
 
 - `400 Bad Request` if range exceeds `Accept-Range` max.
-- Navigation links use **RFC 5988** `Link:` header.
+- Navigation links use **RFC 8288** `Link:` header.
 
 **Cursor pagination** (Stripe-style, prefer for large/mutable/streaming sets):
 
@@ -68,7 +68,7 @@ GET /v1/clients/007?fields=firstname,name,address(street)
 
 Make resources discoverable. Pick one approach project-wide.
 
-**RFC 5988 `Link:` header** (preferred — no body coupling):
+**RFC 8288 `Link:` header** (preferred — no body coupling):
 
 ```
 GET /v1/clients/007
