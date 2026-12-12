@@ -141,7 +141,7 @@ Run before any endpoint ships. Tier = severity if violated.
 - [Octo blog — Designer une API REST](https://blog.octo.com/designer-une-api-rest)
 - Anas Issath — API Design Patterns I Stole From Companies Like Stripe and GitHub (envelope, cursor `limit+1`, expand, idempotency-key, rate-limit headers)
 - [Stripe API reference](https://stripe.com/docs/api) — cursor pagination, idempotency, expand
-- RFC 6749 (OAuth 2.0), RFC 5988 (Link header), RFC 7807 (Problem Details), RFC 3986 (URIs)
+- RFC 6749 (OAuth 2.0), [RFC 8288](https://www.rfc-editor.org/rfc/rfc8288) (Link header), [RFC 9457](https://www.rfc-editor.org/rfc/rfc9457) (Problem Details), RFC 3986 (URIs)
 - [interagent/http-api-design](https://github.com/interagent/http-api-design)
 - [Wikipédia — Representational state transfer](https://fr.wikipedia.org/wiki/Representational_state_transfer) · [Fielding thesis](https://ics.uci.edu/~fielding/pubs/dissertation/top.htm)
 
