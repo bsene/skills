@@ -35,7 +35,7 @@ func Retry(ctx context.Context, attempts int, base time.Duration, op func() erro
 }
 ```
 
-Minimal circuit breaker states: `closed -> open (after threshold) -> half-open (after cooldown) -> closed on success / open on failure`. Guard state with a mutex; expose state as a metric.
+Minimal circuit breaker states: `closed -> open (after threshold) -> half-open (after cooldown) -> closed on success / open on failure`. Guard state with a mutex; expose state as a metric. Design trade-offs: [Circuit Breaker](../../the-architect/references/circuit-breaker.md).
 
 ## API design
 
