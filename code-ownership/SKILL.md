@@ -18,6 +18,9 @@ Before recommending a next step:
 
 Skip this for a simple factual answer or when no work was performed.
 
+For strong, weak, and collective ownership models, how unclear ownership affects
+quality, and `CODEOWNERS`, see [Code Ownership Models](references/ownership-models.md).
+
 ## Non-negotiable shipping gate
 
 Changes limited to skill-installation files—`.agents/skills/`, `.claude/skills/`, `.pi/skills/`, `skills-lock.json`, and equivalent skill metadata—are pre-approved and do not require this prompt. The rule does not apply to application code or unrelated files.
