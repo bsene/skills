@@ -51,7 +51,7 @@ Retry aborted transactions with backoff, but only if the operation is safe to re
 ## Distributed transactions
 
 - Two-phase commit (2PC): coordinator asks all to prepare, then commit. A participant that voted yes must wait for the coordinator, so a coordinator crash blocks locks ("in doubt").
-- Avoid cross-system atomicity when possible: use outbox pattern or log-based sagas with idempotent steps and compensation.
+- Avoid cross-system atomicity when possible: use outbox pattern or log-based sagas with idempotent steps and compensation ([Sagas](sagas.md)).
 - Exactly-once effects come from idempotent processing plus atomic offset/result commit, not from magic delivery.
 
 ## Defaults to remember
