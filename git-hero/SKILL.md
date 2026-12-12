@@ -75,6 +75,7 @@ One logical change per commit. Each commit should:
 | Looking up command flags, inspection, worktrees, submodules, or history rewriting                                            | [Command Cheatsheet](references/commands.md)               |
 | Understanding snapshots, commit objects, hashes, or the add/commit lifecycle                                                 | [Commit Internals](references/commit.md)                   |
 | Undoing, amending, moving commits, resolving conflicts, or using stash                                                       | [Common Scenarios](references/scenarios.md)                |
+| Teaching Git to beginners, zone/state mental models, reset/log/hook gotchas, French learning resources                       | [Comprendre Git](references/comprendre-git.md)             |
 
 ---
 
