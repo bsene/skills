@@ -80,15 +80,16 @@ Default: **start with PostgreSQL** unless a concrete requirement from the table 
 
 ## Read on demand
 
-| Read when                                                            | Reference                                                                            |
-| -------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Modeling data, choosing query style, joins vs denormalization        | [Data models](references/data-models.md)                                             |
-| Indexes, B-tree vs LSM, OLTP vs OLAP, wire formats, schema evolution | [Storage and encoding](references/storage-and-encoding.md)                           |
-| Replica topology, lag anomalies, quorums, sharding, rebalancing      | [Replication and partitioning](references/replication-and-partitioning.md)           |
-| Choosing isolation levels, diagnosing anomalies, distributed commit  | [Transactions and isolation](references/transactions-and-isolation.md)               |
-| Timeouts, clocks, linearizability, CAP, consensus, coordination      | [Distributed systems and consensus](references/distributed-systems-and-consensus.md) |
-| MapReduce, stream processing, CDC, event sourcing, exactly-once      | [Batch and stream](references/batch-and-stream.md)                                   |
-| Comparing the seven databases, picking by workload                   | [Database choice](references/database-choice.md)                                     |
+| Read when                                                                          | Reference                                                                            |
+| ---------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Modeling data, choosing query style, joins vs denormalization                      | [Data models](references/data-models.md)                                             |
+| Indexes, B-tree vs LSM, OLTP vs OLAP, wire formats, schema evolution               | [Storage and encoding](references/storage-and-encoding.md)                           |
+| Replica topology, lag anomalies, quorums, sharding, rebalancing                    | [Replication and partitioning](references/replication-and-partitioning.md)           |
+| Choosing isolation levels, diagnosing anomalies, distributed commit                | [Transactions and isolation](references/transactions-and-isolation.md)               |
+| Cross-service consistency: saga steps, choreography vs orchestration, compensation | [Sagas](references/sagas.md)                                                         |
+| Timeouts, clocks, linearizability, CAP, consensus, coordination                    | [Distributed systems and consensus](references/distributed-systems-and-consensus.md) |
+| MapReduce, stream processing, CDC, event sourcing, exactly-once                    | [Batch and stream](references/batch-and-stream.md)                                   |
+| Comparing the seven databases, picking by workload                                 | [Database choice](references/database-choice.md)                                     |
 
 ## Sources
 
