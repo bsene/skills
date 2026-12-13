@@ -91,6 +91,7 @@ Never ignore errors with `_`, use side-effecting `init()`, or add interfaces/gor
 | Book chapter maps: core rules (GOPL), I/O + pitfalls (Way to Go), package/file/function design heuristics (PGL) | [GOPL](references/gopl-book-notes.md) · [The Way to Go](references/the-way-to-go-notes.md) · [Practical Go Lessons](references/practical-go-lessons-notes.md) |
 | Which book for a topic (concurrency, TDD, performance, web, networking, services, CLI, generics) + takeaways    | [Go Books](references/go-books.md) · [go.dev/wiki/Books](https://go.dev/wiki/Books)                                                                           |
 | Go 1.24–1.27 features (`b.Loop`, `wg.Go`, `synctest`, `new(expr)`, `errors.AsType`, json/v2)                    | [Modern Go Releases](references/modern-go-releases.md) · [go.dev/doc/devel/release](https://go.dev/doc/devel/release)                                         |
+| Profiling (pprof, traces), benchmarks, escape analysis, `sync.Pool`, `GOGC`/`GOMEMLIMIT`, PGO                   | [Performance & Profiling](references/performance-and-profiling.md) · [go.dev/doc/diagnostics](https://go.dev/doc/diagnostics)                                 |
 
 ---
 
