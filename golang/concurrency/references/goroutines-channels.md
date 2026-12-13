@@ -253,3 +253,22 @@ for i := 0; i < cap(sem); i++ {
 | Close `close(ch)` | **Panic**     | **Panic**              | Close            |
 
 These rules explain many deadlocks and panics. Memorize them.
+
+---
+
+## Debugging Hangs
+
+`fatal error: all goroutines are asleep - deadlock!` fires only when **every** goroutine is blocked. A single goroutine that is still alive hides the deadlock and the program hangs silently: a sleeping timer, the network poller in a server, or a busy loop. Most real programs never show the message.
+
+| Symptom                                              | Cause                                                        | Fix                                                                        |
+| ---------------------------------------------------- | ------------------------------------------------------------ | -------------------------------------------------------------------------- |
+| Send on unbuffered channel in `main`, nobody reading | Unbuffered send waits for a receiver                         | Receive in another goroutine; a buffer only hides the design issue         |
+| `for v := range ch` never ends                       | Nobody closes `ch`                                           | Sender closes after the last send (often after `wg.Wait()` in a goroutine) |
+| `wg.Wait()` never returns                            | A worker returned early or blocked on a channel nobody reads | `defer wg.Done()` / `wg.Go`; every channel a worker writes needs a reader  |
+| Works under the debugger, hangs in production        | Timing-dependent lock order or partial deadlock              | Goroutine dump (below); consistent lock ordering                           |
+
+Find a hang without the runtime's help:
+
+- `kill -QUIT <pid>` (or Ctrl+\) prints every goroutine's stack and the state it's blocked in (`chan send`, `semacquire`, `select`).
+- Services: `/debug/pprof/goroutine?debug=2` from `net/http/pprof`.
+- Go 1.27+: the `goroutineleak` profile reports goroutines blocked on objects nothing else can reach.
