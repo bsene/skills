@@ -196,6 +196,20 @@ slices.Contains(names, "alice")
 idx := slices.Index(names, "bob")
 ```
 
+### Generics Gotchas
+
+| Surprise                                                       | What to do                                                                                    |
+| -------------------------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| `var n Number` where `Number` has a union (`~int \| ~float64`) | Won't compile: unions only work in constraints. Use a type parameter or a method interface    |
+| `[]int` passed as `[]any`                                      | No conversion. Make the function generic (`[]T`) or copy the elements                         |
+| `switch v.(type)` on a `T` value                               | Switch on `any(v).(type)`; you can't use a constraint (`comparable`, `cmp.Ordered`) as a case |
+| Need the zero value                                            | `var zero T`; `v == zero` requires `T comparable`                                             |
+| Method needs its own type parameter                            | Go 1.27+: allowed, but it can't satisfy an interface method. Before 1.27: use a free function |
+| Receiver doesn't use the type param                            | `func (s Set[_]) Len() int`; the names don't have to match the type declaration's             |
+| Constraint must refer to `T` itself                            | `func Max[T interface{ Compare(T) int }](xs ...T) T`                                          |
+
+Spec: [go.dev/ref/spec#Type_parameter_declarations](https://go.dev/ref/spec#Type_parameter_declarations) · [go.dev/doc/go1.27](https://go.dev/doc/go1.27) (generic methods).
+
 ### When NOT to Use Generics
 
 - An interface already provides the needed polymorphism
