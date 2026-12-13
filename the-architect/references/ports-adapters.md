@@ -77,7 +77,6 @@ functions (or typeclass/protocol dispatch) fill that role.
 - **Janet A. Carr** — [Ports and Adapters Architecture for the Functional Programmer](https://blog.janetacarr.com/ports-and-adapters-architecture-for-the-functional-programmer/)
 - **Gary Bernhardt** — [Functional Core, Imperative Shell](https://www.destroyallsoftware.com/screencasts/catalog/functional-core-imperative-shell) (screencast)
 - **functional-architecture.org** — [Functional Core, Imperative Shell](https://functional-architecture.org/functional_core_imperative_shell/)
-- **Community notes doc** — [Functional Core / Imperative Shell — shared notes](https://docs.google.com/document/d/1uSSL90h0vM6tLvdlnk04nZZLKfPI3By1tFdKXz_IUl8/edit?pli=1&tab=t.0)
 
 ---
 
