@@ -13,7 +13,8 @@ description: >
 # TDD with Agents
 
 Synthèse de posts LinkedIn (2025-2026) : Michael Azerhad, Valentina Jemuović, Kent Beck,
-J.B. Rainsberger, Anthony Cyrille, Antoine Coulon, Colin Damon, Martin Fowler (blog).
+J.B. Rainsberger, Anthony Cyrille, Antoine Coulon, Colin Damon, Martin Fowler (blog),
+`meveillard`.
 
 ## Pourquoi le TDD compte encore plus
 
@@ -43,6 +44,12 @@ comportement, pas un plafond. Le TDD n'est pas là pour avoir des tests : il est
    Toujours le minimum que le test **force** — aucune notion non exigée.
 3. **Refining Refactoring** : le refactoring de fond (concepts, modèle) reste.
 4. Un test déjà vert à l'écriture n'apporte rien → le supprimer.
+
+Sur le **domaine** (règles critiques, erreur chiffrée en euros) : déléguer le Green et le
+Refactor, **pas le Red**. Faire passer un test est facile (feedback binaire) ; choisir le
+prochain test, c'est spécifier, et un agent donne vite l'illusion que tout va bien
+(tout est vert, mauvais comportement). Écrire soi-même une partie du domaine entretient
+la compétence qui permet de contredire l'agent (`meveillard`).
 
 ## Spécification exécutable plutôt que Markdown
 
