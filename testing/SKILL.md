@@ -81,21 +81,29 @@ For the full pipeline and trust model, see [Testing With AI Coding Agents](refer
 
 ## Testing Anti-Patterns
 
-| Anti-pattern                           | Problem                                             | Fix                                                                     |
-| -------------------------------------- | --------------------------------------------------- | ----------------------------------------------------------------------- |
-| Over-mocking                           | Mocks hide integration bugs                         | Prefer real collaborators or fakes                                      |
-| Testing implementation                 | Tests break on refactor                             | Test observable behavior, not method call graphs                        |
-| Brittle/flaky tests                    | Results become noise                                | Isolate state; control time, randomness, and async completion           |
-| Slow unit tests                        | Design is too coupled                               | Refactor the design, not the test                                       |
-| Top-heavy E2E suite                    | Diminishing returns; every variation pays full cost | Keep one E2E path and push variations to lower layers                   |
-| Service boundary tested only by E2E    | Expensive and fragile                               | Add consumer-driven contract tests                                      |
-| Logic inside tests                     | The test can carry the same bug it should catch     | Use hardcoded expected values and no control flow                       |
-| Coverage treated as quality            | High coverage can still mean weak assertions        | Use coverage to find gaps; use mutation/contract tests to test strength |
-| No production feedback loop            | Unknown failure modes remain invisible              | Add observability, synthetic monitoring, and exploratory testing        |
-| Skip legacy testing                    | Risk grows while refactoring                        | Build a characterization net before changing behavior                   |
-| AI agent tests its own code            | Tests codify the bug                                | Separate test-writer and coder roles                                    |
-| Agent weakens acceptance tests to pass | The guardrail is defeated                           | Make acceptance tests immutable for the coding agent                    |
-| Testing architecture rules as behavior | Structural rules are not user-visible behavior      | Enforce architecture with static analysis; test observable outcomes     |
+| Anti-pattern                           | Problem                                              | Fix                                                                                                                                                     |
+| -------------------------------------- | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Over-mocking                           | Mocks hide integration bugs                          | Prefer real collaborators or fakes                                                                                                                      |
+| Testing implementation                 | Tests break on refactor                              | Test observable behavior, not method call graphs                                                                                                        |
+| Brittle/flaky tests                    | Results become noise                                 | Isolate state; control time, randomness, and async completion                                                                                           |
+| Slow unit tests                        | Design is too coupled                                | Refactor the design, not the test                                                                                                                       |
+| Top-heavy E2E suite                    | Diminishing returns; every variation pays full cost  | Keep one E2E path and push variations to lower layers                                                                                                   |
+| Service boundary tested only by E2E    | Expensive and fragile                                | Add consumer-driven contract tests                                                                                                                      |
+| Logic inside tests                     | The test can carry the same bug it should catch      | Use hardcoded expected values and no control flow                                                                                                       |
+| Coverage treated as quality            | High coverage can still mean weak assertions         | Use coverage to find gaps; use mutation/contract tests to test strength                                                                                 |
+| No production feedback loop            | Unknown failure modes remain invisible               | Add observability, synthetic monitoring, and exploratory testing                                                                                        |
+| Skip legacy testing                    | Risk grows while refactoring                         | Build a characterization net before changing behavior                                                                                                   |
+| AI agent tests its own code            | Tests codify the bug                                 | Separate test-writer and coder roles                                                                                                                    |
+| Agent weakens acceptance tests to pass | The guardrail is defeated                            | Make acceptance tests immutable for the coding agent                                                                                                    |
+| Testing architecture rules as behavior | Structural rules are not user-visible behavior       | Enforce architecture with static analysis; test observable outcomes                                                                                     |
+| QA as the team's designated tester     | Feedback takes days; devs relax ("QA will catch it") | QA is a process: devs own their tests, acceptance tests are the dev/PM contract, the QA role coaches, explores and pushes limits (perf, security, a11y) |
+| Coverage target as the KPI             | Output metric, gamed (Goodhart), dictates the means  | Track an outcome (production bugs → 0); let the team choose the test mix                                                                                |
+| Test everything with TDD               | Law of the instrument                                | TDD where rules and edge cases are dense (the domain core, ~30% of the code); test-after elsewhere beats no tests                                       |
+
+Legacy with no testable seams: build a **Golden Master** first. Add functional logs
+("Paul's balance is €1,400 on 31/10") that capture behavior, iterate until coverage is
+near 100% (necessary, not sufficient: paths matter), then refactor in tiny steps and
+diff the logs after each one. Any difference is a regression (`meveillard`).
 
 ---
 
