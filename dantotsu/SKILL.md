@@ -91,6 +91,7 @@ To specifically drive down Stage-A defects (caught while coding), use a constrai
 - Classify by stage, not severity — resist the urge to reintroduce a Low/Medium/High axis; it optimizes for the wrong question here.
 - Write the final report in the same language the user used to describe the defect.
 - Watch for two failure modes that both masquerade as rigor: **"magical thinking"** — assuming there must be one single root cause that explains everything, so the chain stops the moment _a_ plausible answer appears — and **"diffuse causation"** — treating everything as connected to everything, which can be used to justify almost any proposed action. Both skip the actual verification step; a real whys chain stays narrow and keeps checking each link against evidence.
+- "It's a P3, nobody hit it, the sprint goal comes first" is a trap: small bugs share causes with big ones (the same cause will one day land in the worst place), they erode user trust, and tolerating them is a broken window. Analyse a minor defect like a major one; a Zero Bug policy (bugs before new features) is the visible signal. "Whose fault?" is the wrong question: look at deadline pressure, turnover, team boundaries that cut across the domain, and a culture that tolerates bugs (`meveillard`).
 - A 5-whys chain run on a feedback loop (e.g. distrust → surveillance → hidden problems → more distrust) has no root to find: any stopping point is arbitrary and usually lands on whoever is easiest to blame. Use the step-3 linearity check before starting the chain.
 
 ## Output template
