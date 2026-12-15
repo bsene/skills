@@ -53,6 +53,7 @@ when that makes the policy easier to locate.
 | Cloud architecture styles (N-tier, microservices, event-driven...), design principles, design sequence                                | [Cloud Application Architecture](references/cloud-application-architecture.md)                            |
 | Who owns port interfaces, configurator / composition root, cost of adopting                                                           | [Configurator and Required Interfaces](references/ports-adapters/configurator-and-required-interfaces.md) |
 | Record the chosen boundary and the rejected alternatives as an ADR                                                                    | [ADRs](../repo-docs/references/adrs.md)                                                                   |
+| Modularity first, bounded contexts, modular monolith rules, ORM vs hexagon, CQRS vs ES, walking skeleton, POC vs MVP                  | [Modularity](references/modularity.md)                                                                    |
 
 ## Reference scope
 
