@@ -22,6 +22,10 @@ development. Keep the conversation about behaviour, not implementation.
    answer to keep the session moving.
 5. Split out newly discovered work that is outside the story's scope.
 
+Gather PM, a developer and QA: a story designed by the PM alone looks obvious until
+the first line of code. Use real values, not variable names: `1/3 + 1/3`, `1/2 + 1/3`,
+`1/2 + 1/2` and `1/0` reveal edge cases that "numerator / denominator" hides.
+
 Use this compact layout in a document, whiteboard, or cards:
 
 ```text
@@ -47,4 +51,5 @@ story rather than extending the map into a specification.
 
 ## Source
 
-Based on Cucumber's [Example Mapping guide](https://cucumber.io/docs/bdd/example-mapping/).
+Based on Cucumber's [Example Mapping guide](https://cucumber.io/docs/bdd/example-mapping/),
+plus LinkedIn posts by `meveillard` (2025-2026).
