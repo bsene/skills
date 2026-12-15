@@ -14,7 +14,7 @@ description: >
 Synthèse de posts LinkedIn (2025-2026) de praticiens qui livrent avec des agents :
 Colin Damon, Michael Azerhad, Milan Jovanović, Mathieu (mathieuhq), Mathieu Kahlaoui,
 Anthony Cyrille, Antoine Coulon, Bruno Boucard, Nicolas Martignole, Johan Leroch, Kent Beck,
-Marek Kalnik, Thomas Pierrain, Christophe Thibaut.
+Marek Kalnik, Thomas Pierrain, Christophe Thibaut, `meveillard`.
 
 ## Principe central
 
@@ -126,6 +126,16 @@ harness). Charger le « pourquoi » à chaque tâche coûte des tokens et dégra
 - Suivre chaque bonne idée que l'agent propose : on se sent plus rapide et on livre moins.
   Le goulot reste la décision et le flux, pas l'écriture du code (Pierrain).
 - Laisser l'agent choisir : il sert à co-réfléchir, la décision reste humaine (Kalnik).
+- Croire que l'agilité est morte parce que coder ne coûte plus rien : on itère pour
+  apprendre des vrais utilisateurs, pas parce que coder coûte cher. Construire la
+  mauvaise chose 10× plus vite rend la boucle de feedback plus précieuse. Bonus : un
+  découpage fin garde un contexte petit (`/clear` plus souvent) (`meveillard`).
+- Confondre POC et MVP : le vibe coding convient pour découvrir ce qui doit exister
+  (POC jeté ensuite), pas pour un produit en production qui doit durer (`meveillard`).
+- Prendre un agent pour « une couche d'abstraction de plus » : toute abstraction fuit
+  (Spolsky), et le jour où elle fuit il faut connaître le code, les langages,
+  l'infra. Un bon harness exige cette culture ; il profite surtout à ceux qui savaient
+  déjà poser des garde-fous à la main (`meveillard`).
 
 ## Benchmark
 
