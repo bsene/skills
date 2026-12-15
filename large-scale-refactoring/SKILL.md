@@ -71,6 +71,11 @@ refactorings alongside features, says no when needed, trains others.
 - Test too hard to pass? Stash it, refactor to make it easy, unstash: the **Mikado
   Method** (`mikado-method` skill).
 - A step can be paused at any commit; the refactoring survives interruptions.
+- Commit the refactoring (behavior unchanged) apart from the feature that pulled it.
+  Refactoring is usually pulled by the gap between the current model and the one the
+  next feature needs (one teacher per class → small groups).
+- No tests and no seams? Golden Master first (functional logs diffed after each step,
+  see `testing`), then Mikado or Strangler.
 
 ## 4. Coordinate the team
 
@@ -120,6 +125,11 @@ Toggles are painful; long-lived branches are worse.
    lived), **split** into sub-steps that pay back sooner, re-check sampling, convert to
    money (wages, image cost of bugs, opportunity cost of features), or use a past
    similar refactoring as reference. Still bad → pick another improvement.
+6. **Reference figures** (`meveillard`): 3 devs × 2 years of spaghetti → rescue costs
+   ~€100K (1 person, 1 year) to ~€460K (2 people, 2 years), up to 10× the initial
+   build on legacy, versus €10-20K for a modularity study before the first line. The
+   worst refactoring is the one restarted two years later (Wegerich): fix the module
+   boundaries, not only the code (`the-architect` modularity reference).
 
 ## 8. Act as business partners, and stay there
 
