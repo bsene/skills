@@ -10,7 +10,9 @@ description: >
   go_router; null safety, late, `!`, records, patterns, switch expressions, sealed/final/base
   classes, extension types; Future/Stream/async*/Isolate.run/compute; flutter_test,
   testWidgets, pumpWidget; dart format/analyze/fix, flutter run/test/build; json_serializable;
-  jank, rebuilds, "BoxConstraints forces an infinite width"; or "is this idiomatic Dart/Flutter".
+  jank, rebuilds, "BoxConstraints forces an infinite width"; or "is this idiomatic Dart/Flutter";
+  Dart and Flutter MCP server, `dart mcp-server`, agent skills or rules for Flutter; Firebase AI Logic,
+  Genkit Dart, GenUI, Flutter AI Toolkit, MediaPipe in a Flutter app.
 
   DO NOT USE for language-agnostic architecture choices (`the-architect`) or generic test
   strategy (`testing`).
@@ -40,6 +42,8 @@ flow, ephemeral vs app state, navigation, JSON) → [references/architecture.md]
 MediaQuery, accessibility) → [references/performance-and-layout.md](references/performance-and-layout.md)
 → **Testing & tooling** (unit/widget/integration tests, analysis options, lints, CLI commands,
 package layout) → [references/testing-and-tooling.md](references/testing-and-tooling.md)
+→ **AI** (Dart and Flutter MCP server, agent plugin, skills and rules; Firebase AI Logic, Genkit,
+GenUI, AI Toolkit, MediaPipe) → [references/ai.md](references/ai.md)
 → **Boundaries beyond Flutter's guide** (hexagonal, functional core) → `the-architect` skill
 
 ## Non-negotiables
