@@ -44,6 +44,8 @@ MediaQuery, accessibility) → [references/performance-and-layout.md](references
 package layout) → [references/testing-and-tooling.md](references/testing-and-tooling.md)
 → **AI** (Dart and Flutter MCP server, agent plugin, skills and rules; Firebase AI Logic, Genkit,
 GenUI, AI Toolkit, MediaPipe) → [references/ai.md](references/ai.md)
+→ **Field-tested pitfalls** (async gaps, modal dismissal, generation fencing, stream/subprocess
+leaks, `dart:io` JSON charset, Riverpod keepAlive, text-field sync) → [references/pitfalls.md](references/pitfalls.md)
 → **Boundaries beyond Flutter's guide** (hexagonal, functional core) → `the-architect` skill
 
 ## Non-negotiables
