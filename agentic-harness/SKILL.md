@@ -14,7 +14,9 @@ description: >
 Synthèse de posts LinkedIn (2025-2026) de praticiens qui livrent avec des agents :
 Colin Damon, Michael Azerhad, Milan Jovanović, Mathieu (mathieuhq), Mathieu Kahlaoui,
 Anthony Cyrille, Antoine Coulon, Bruno Boucard, Nicolas Martignole, Johan Leroch, Kent Beck,
-Marek Kalnik, Thomas Pierrain, Christophe Thibaut, `meveillard`.
+Marek Kalnik, Thomas Pierrain, Christophe Thibaut, `meveillard` ; plus le workflow publié de
+Randal Schwartz ([gist](https://gist.github.com/RandalSchwartz/598a1f2b5760a23c1d70b57e9e85393f),
+[série](https://dev.to/randalschwartz/series/44156)).
 
 ## Principe central
 
@@ -50,6 +52,9 @@ harness). Charger le « pourquoi » à chaque tâche coûte des tokens et dégra
    vitesse et les tokens (Kalnik).
 8. **Capitaliser les incidents** : un incident agent corrigé sans mise à jour du harness
    (règle, test, hook) = diagnostic payé plein tarif puis jeté (Pierrain).
+   Format qui tient (Schwartz, « scars ») : la blessure (ce qui a cassé), le piège (pourquoi
+   l'agent y retombe), le réflexe (la règle), le test qui l'aurait attrapé. Une règle
+   vérifiable mécaniquement migre vers un hook ou un lint, puis sort du Markdown.
 
 ## Relire ou ne pas relire le code ?
 
@@ -61,6 +66,13 @@ harness). Charger le « pourquoi » à chaque tâche coûte des tokens et dégra
   l'agent est **contraint** (tests unitaires, intégration, archi, Gherkin) et la
   sortie est **vérifiée** (QA, mutation testing) (Jovanović sur Uncle Bob).
 - Revenir en phase 1 dès qu'on change un élément d'architecture.
+- **Critique adversarial en contexte vierge** : un agent neuf, qui n'a pas écrit le diff,
+  cherche à le _rejeter_ (intention, tests, archi, rayon d'impact, ce qui n'a
+  volontairement pas changé, incidents passés). L'humain ne voit le diff qu'à 0 bloquant
+  (Schwartz).
+- **Prouver le test** : après le vert, réintroduire le bug (revert temporaire du fix) et
+  vérifier que le nouveau test échoue. Sinon le test est tautologique ou sur-mocké
+  (Schwartz).
 - **Décider en amont, selon le risque**, qui valide : direct en prod (changement d'UI
   simple, couvert par les capteurs) ou validation humaine. « L'humain dans la boucle » qui
   relit sa 10e PR de la journée ne valide plus rien (Ship/Show/Ask agentique, Kalnik).
@@ -80,6 +92,10 @@ harness). Charger le « pourquoi » à chaque tâche coûte des tokens et dégra
   Git se voit, la dérive de conception non (Azerhad). Découpage en BC ou mob.
 - Plusieurs sessions sur le même worktree → une session peut juger une régression
   "pas son problème". Un worktree par session (Damon).
+- **Superviseur qui ne code pas** : la session principale enchaîne des workers courts
+  (archéologue en lecture seule → plan validé par l'humain → TDD → critique → CI), chacun
+  dans un contexte neuf. Son contexte reste petit et ne se dégrade pas ; quatre points de
+  validation humaine : plan, revue, commit/push, merge (Schwartz).
 
 ## Contexte et sessions
 
