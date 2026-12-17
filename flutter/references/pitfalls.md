@@ -112,3 +112,20 @@ broadcast `StreamController`; `BlocBuilder` is a `BlocListener` that calls `setS
   never imports it.
 - `git worktree` with FVM: the new worktree has no `.fvm/`, so it uses the global SDK. Link
   `.fvm` from the main checkout, or pin the SDK version again.
+
+## iOS home screen widgets
+
+From a [walkthrough with `home_widget`](https://www.youtube.com/watch?v=c5v0KpgDnZ8):
+
+- Flutter doesn't run inside a WidgetKit extension: draw the widget in SwiftUI and use Flutter
+  only to write its data.
+- Data goes through an App Group, not a method channel: add the same App Groups capability to
+  the Runner and the widget target, with an id that starts with `group.` plus the app's bundle
+  id, and pass that id to `HomeWidget.setAppGroupId`. Then `HomeWidget.saveWidgetData` and
+  `HomeWidget.updateWidget(iOSName: ...)`.
+- The SwiftUI `getTimeline` must read the shared `UserDefaults(suiteName:)` too. Apple's template
+  only fills `getSnapshot`, so the widget never shows new data.
+- "Cycle inside Runner" build error after adding the extension: in the Runner target's Build
+  Phases, move "Thin Binary" to the end.
+- iOS limits background refreshes (budget of roughly 15 minutes between timeline reloads):
+  push updates when the app runs, don't expect Android-style periodic work.
