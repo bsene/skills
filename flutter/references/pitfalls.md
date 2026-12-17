@@ -27,6 +27,23 @@ test that would have caught the bug.
 - **No mutation after `close()`.** `undo`/`reset`/`clear` and every code path that resumes after
   an `await` in a Bloc or Cubit check `isClosed` first.
 
+## BLoC / Cubit mechanics
+
+How `flutter_bloc` works underneath
+([walkthrough](https://shehanniwanthaka.substack.com/p/how-bloccubit-work-under-the-hood)):
+`BlocProvider` is a Provider `InheritedProvider` that closes the bloc on dispose; a bloc is a
+broadcast `StreamController`; `BlocBuilder` is a `BlocListener` that calls `setState`.
+
+- **Equal state = no rebuild.** `emit()` drops a state equal to the current one (after the first
+  emission). Mutating a list inside the state and re-emitting the same instance updates nothing:
+  emit a new immutable state (`copyWith`, value equality).
+- **`emit()` after `close()` throws `StateError`.** See the `isClosed` rule above.
+- **Listener for effects, builder for UI.** `BlocListener` never rebuilds; navigation and
+  snackbars go there, rendering goes in `BlocBuilder`/`BlocSelector`. `listenWhen` and
+  `buildWhen` gate each path separately.
+- **`context.read` for events, `watch`/builders for render.** `read` in `build` misses updates;
+  `watch` outside `build` fails a debug assert.
+
 ## Errors
 
 - **Unawaited closures need a `catch`.** `try/finally` in `unawaited(() async {...}())` cleans up
