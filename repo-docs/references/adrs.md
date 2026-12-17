@@ -68,6 +68,8 @@ What becomes easier, what becomes harder, new risks, and follow-up work.
 
 - **Never delete or rewrite an accepted ADR.** It is history.
 - When a decision changes, write a new ADR that supersedes the old one, and update the old one's status line to point to it.
+- **Encode the invariant, keep the reason.** A test or type can enforce "orders are accepted while shipping is down"; only the ADR says why (the outage that lost sales, the throughput cap of the legacy system). Name the triggering incident in Context.
+- **Stale ADR blocking a change?** Re-ask "with today's constraints, would we decide the same?" If not, supersede it; don't work around it ([Architecture Isn't Code. It's Decisions](https://www.youtube.com/watch?v=f62b-iE-GFs)).
 
 ## Related Decision Docs
 
