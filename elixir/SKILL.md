@@ -95,8 +95,8 @@ end
 
 ## Read On Demand
 
-| Read When                                                                                                                                | File                                                                                                                       |
-| ---------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
-| Map vs struct vs keyword list, error style, OTP app planning, restart options, macros/behaviours/protocols, tooling, stale 1.6-era parts | [Programming Elixir Notes](references/programming-elixir-notes.md)                                                         |
-| Which book for a need (OTP design, back-pressure pipelines, macros, adoption, production debugging), Erlang pointers                     | [Elixir & Erlang Books](references/elixir-books.md) · [elixir-lang.org/learning](https://elixir-lang.org/learning/)        |
-| Phoenix LiveView: lifecycle, change tracking, streams/async, navigation, forms, security, JS hooks, LiveViewTest                         | [Phoenix LiveView](references/phoenix-liveview.md) · [hexdocs.pm/phoenix_live_view](https://hexdocs.pm/phoenix_live_view/) |
+| Read When                                                                                                                                                | File                                                                                                                       |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| Map vs struct vs keyword list, error style, OTP app planning, restart options, macros/behaviours/protocols, tooling, stale 1.6-era parts                 | [Programming Elixir Notes](references/programming-elixir-notes.md)                                                         |
+| Which book for a need (OTP design, back-pressure pipelines, macros, adoption, production debugging), message copying and call deadlocks, Erlang pointers | [Elixir & Erlang Books](references/elixir-books.md) · [elixir-lang.org/learning](https://elixir-lang.org/learning/)        |
+| Phoenix LiveView: lifecycle, change tracking, streams/async, navigation, forms, security, JS hooks, LiveViewTest                                         | [Phoenix LiveView](references/phoenix-liveview.md) · [hexdocs.pm/phoenix_live_view](https://hexdocs.pm/phoenix_live_view/) |
