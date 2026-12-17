@@ -26,17 +26,24 @@ Level names vary across engines; "repeatable read" differs between vendors. Read
 
 ## Fixing specific problems
 
-| Problem                                   | Fix                                                                          |
-| ----------------------------------------- | ---------------------------------------------------------------------------- |
-| Read-modify-write loses updates           | Atomic update (`SET n = n + 1`), `SELECT ... FOR UPDATE`, or compare-and-set |
-| Write skew (two doctors both go off call) | Serializable, or lock the rows the check read, or a constraint               |
-| Phantom (check for absence, then insert)  | Unique constraint, materialize conflicts, or serializable                    |
-| Long report sees changing data            | Snapshot isolation / repeatable read on a replica                            |
+| Problem                                                                        | Fix                                                                                                                                                        |
+| ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Read-modify-write loses updates                                                | Atomic update (`SET n = n + 1`), `SELECT ... FOR UPDATE`, or compare-and-set                                                                               |
+| Write skew (two doctors both go off call)                                      | Serializable, or lock the rows the check read, or a constraint                                                                                             |
+| Phantom (check for absence, then insert)                                       | Unique constraint, materialize conflicts, or serializable                                                                                                  |
+| Long report sees changing data                                                 | Snapshot isolation / repeatable read on a replica                                                                                                          |
+| Check another resource, then act (UI showed a free slot, another user took it) | Make the decision one atomic operation on the resource: reserve the slot (transaction or optimistic concurrency on the capacity), not "query, then assign" |
 
 ```sql
 -- compare-and-set: succeeds only if nobody changed it
 UPDATE wiki SET content = 'new' WHERE id = 1 AND content = 'old';
 ```
+
+Data shown to a user is guidance, already stale the moment it is read, even from the primary.
+Moving the check next to the write narrows the window, it doesn't close it. Keep format
+validation (is it a UUID?) apart from business rules that need state (does the carrier have
+capacity?): only the second needs the atomic operation
+([Your Data Is ALREADY STALE](https://www.youtube.com/watch?v=I_MugwDfNfo)).
 
 ## Ways to get serializability
 
