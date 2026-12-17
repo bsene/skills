@@ -105,6 +105,12 @@ Legacy with no testable seams: build a **Golden Master** first. Add functional l
 near 100% (necessary, not sufficient: paths matter), then refactor in tiny steps and
 diff the logs after each one. Any difference is a regression (`meveillard`).
 
+CLI tools and shell scripts: write [Cram](https://bitheap.org/cram/) tests. A `.t` file reads
+like a terminal session (`  $ command` lines, expected output indented below, prose as
+comments), so it is an executable README; `cram -i` rewrites mismatched output in place, a
+snapshot workflow that keeps the doc current
+([talk](https://www.youtube.com/watch?v=DPfiyHWbQ3c)).
+
 ---
 
 ## Integrated Example
