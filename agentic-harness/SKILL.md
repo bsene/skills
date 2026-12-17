@@ -78,6 +78,16 @@ harness). Charger le « pourquoi » à chaque tâche coûte des tokens et dégra
   relit sa 10e PR de la journée ne valide plus rien (Ship/Show/Ask agentique, Kalnik).
 - **Conversation review** : le tech lead relit avec le dev l'intention du prompt, la façon
   de valider le résultat et le contrôle des étapes d'exécution, pas seulement le diff (Kalnik).
+- **REX paiement (100 k paiements/jour)** : maturité par étapes, prompt → harness (tests
+  d'intégration, tests d'archi, linters qui interdisent des actions) → boucle d'agents
+  spécialisés pilotés par un orchestrateur. Sauter les étapes ne passe pas : il faut d'abord
+  comprendre. Plus de relecture ligne à ligne, mais revue de l'intention, des frontières de
+  modules et des points critiques (la migration qui bloque la base 45 min). Chaque signal
+  devient une vérification de plus. Points de validation humaine dans la boucle : fin de
+  plan, d'implémentation, de tests, revue sécurité. Gain mesuré ~4x, pas 10x ; le nouveau
+  goulot est la circulation de l'information. Une autre équipe adopte en comprenant le
+  pourquoi, pas en copiant le graphe d'agents
+  ([Hemery, HelloAsso](https://www.youtube.com/watch?v=e-wCvCStTm0)).
 - Garder la capacité de lire le code : le jour de l'incident, un humain devra le faire.
   Ne pas produire plus que ce qu'on peut garantir (Thibaut).
 
@@ -113,6 +123,13 @@ harness). Charger le « pourquoi » à chaque tâche coûte des tokens et dégra
 - Deux modes : **boucle** (harness et critères de vérification posés en amont, l'agent
   tourne seul, on recadre le matin) et **pilotage** (on suit la session). Choisir
   explicitement (Pierrain).
+- Chaque session d'agent est un **turnover à 100 %** : la théorie du programme (pourquoi,
+  cas tordus, incidents) disparaît au `/clear`. Un bon codebase n'exige pas de tout
+  connaître mais permet de trouver vite où va quoi ; c'est ce qu'il faut optimiser pour
+  l'agent ([Theo sur Sean Goedecke](https://www.youtube.com/watch?v=5KvY8CnBB3w)).
+- **Tool seeds** : pour partager un outil jetable généré par l'agent (visualiseur de graphe
+  d'appels…), donner le prompt condensé qui l'a produit plutôt que le paquet ; il
+  s'adapte au projet de chacun (Beck).
 
 ## Sécurité des tool calls
 
@@ -152,6 +169,10 @@ harness). Charger le « pourquoi » à chaque tâche coûte des tokens et dégra
   (Spolsky), et le jour où elle fuit il faut connaître le code, les langages,
   l'infra. Un bon harness exige cette culture ; il profite surtout à ceux qui savaient
   déjà poser des garde-fous à la main (`meveillard`).
+- Nourrir le génie la nuit : l'outil amplifie la culture en place (rareté → plus de
+  pression, abondance → plus d'apprentissage et de refactoring) et pousse à « un prompt de
+  plus ». Poser des limites (pas de prompt le week-end ni la nuit) fait partie du métier
+  (Beck, [The Augmented Forest](https://www.youtube.com/watch?v=NVkw-RFx2cc)).
 
 ## Benchmark
 
