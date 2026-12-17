@@ -33,17 +33,23 @@ Recommended `.gitconfig` settings grouped by purpose, with explanations.
 [rerere]
     enabled = true
 
+[rebase]
+    updateRefs = true
+    autoSquash = true
+
 [core]
     ignoreCase = true
 ```
 
-| Setting                  | Effect                                                                                                                                 |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
-| `pull.rebase = true`     | `git pull` rebases instead of creating merge commits — keeps history linear                                                            |
-| `pull.rebase = merges`   | Same, but keeps any merge commits you made locally instead of flattening them (`git rebase --rebase-merges` under the hood)            |
-| `conflictstyle = diff3`  | Shows base version in conflict markers (3-way), making resolution easier                                                               |
-| `rerere.enabled = true`  | Records conflict resolutions and auto-applies them on repeat encounters                                                                |
-| `core.ignoreCase = true` | Makes Git treat filenames as case-insensitive for status/diff — avoids false "renames" on case-insensitive filesystems (macOS/Windows) |
+| Setting                    | Effect                                                                                                                                 |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------------- |
+| `pull.rebase = true`       | `git pull` rebases instead of creating merge commits — keeps history linear                                                            |
+| `pull.rebase = merges`     | Same, but keeps any merge commits you made locally instead of flattening them (`git rebase --rebase-merges` under the hood)            |
+| `conflictstyle = diff3`    | Shows base version in conflict markers (3-way), making resolution easier                                                               |
+| `rerere.enabled = true`    | Records conflict resolutions and auto-applies them on repeat encounters                                                                |
+| `rebase.updateRefs = true` | Rebasing the top of a stack of branches (one per ticket) moves every branch ref inside it too, no rebase per branch                    |
+| `rebase.autoSquash = true` | `git rebase -i` folds `fixup!` commits (from `git commit --fixup <sha>`) into their target automatically                               |
+| `core.ignoreCase = true`   | Makes Git treat filenames as case-insensitive for status/diff — avoids false "renames" on case-insensitive filesystems (macOS/Windows) |
 
 ## Branch & Init
 
@@ -197,6 +203,10 @@ Copy this as a starting point and customize:
 [rerere]
     enabled = true
 
+[rebase]
+    updateRefs = true
+    autoSquash = true
+
 [push]
     default = current
     autoSetupRemote = true
@@ -223,3 +233,16 @@ Copy this as a starting point and customize:
     last = log -1 HEAD
     undo = reset --soft HEAD~1
 ```
+
+## Stacked Branches
+
+From [Git Tricks (Human Talks Grenoble)](https://www.youtube.com/watch?v=jMWTWHUdjp0):
+
+```bash
+git commit --fixup <sha>              # fix an earlier commit of the stack, no message needed
+git rebase -i main                    # autoSquash folds it; updateRefs moves every stacked branch
+git rebase --onto X <from> <to>       # cut the commits after <from> up to <to>, replant them on X
+```
+
+Alias what you type daily (`fix = commit --fixup`, `oops = commit --amend --no-edit`) so shell
+completion works on them.
