@@ -1,6 +1,6 @@
 # Elixir & Erlang Books — Curated Reading Map
 
-Curated from the [elixir-lang.org learning page](https://elixir-lang.org/learning/), plus the Elixir chapters of _Functional Programming: A PragPub Anthology_. These notes are condensed and original; only the books marked 📖 were read for them. Start with the official guides: [Getting Started](https://hexdocs.pm/elixir/introduction.html) and [Mix and OTP](https://hexdocs.pm/elixir/introduction-to-mix.html).
+Curated from the [elixir-lang.org learning page](https://elixir-lang.org/learning/), plus the Elixir chapters of _Functional Programming: A PragPub Anthology_ and the Erlang comparison in _The Joy of Clojure_. These notes are condensed and original; only the books marked 📖 were read for them. Start with the official guides: [Getting Started](https://hexdocs.pm/elixir/introduction.html) and [Mix and OTP](https://hexdocs.pm/elixir/introduction-to-mix.html).
 
 **Not included:** beginner-to-programming titles (_Joy of Elixir_), courses, screencasts and exercise sites. Those are linked from the learning page.
 
@@ -17,6 +17,7 @@ Curated from the [elixir-lang.org learning page](https://elixir-lang.org/learnin
 | Team adoption, production lifecycle  | _Adopting Elixir_ (Marx, Valim, Tate)                          | Hiring, coding standards, deploy, metrics, ops                                        |
 | Debug a production BEAM node         | _Erlang in Anger_ (Hébert, free)                               | The one Erlang resource the learning page lists                                       |
 | FP across languages, Elixir chapters | 📖 _Functional Programming: A PragPub Anthology_ (Swaine, ed.) | Below                                                                                 |
+| BEAM processes vs shared memory      | 📖 _The Joy of Clojure_, 2nd ed., §10.3.1 (Fogus & Houser)     | Below                                                                                 |
 
 ## Takeaways
 
@@ -31,6 +32,12 @@ Curated from the [elixir-lang.org learning page](https://elixir-lang.org/learnin
 **Adopting Elixir (Marx, Valim, Tate).** Bring the team in through small, isolated services. Agree on `mix format`, Credo and Dialyzer on day one. Instrument with `:telemetry`, and plan releases and configuration before the first deploy.
 
 **Erlang in Anger (Hébert).** For a live system: connect a remote shell, then look at message-queue lengths, memory per process, reductions and binary leaks with `recon`. Overload is the most common failure, so bound mailboxes and add back-pressure or load shedding. Trace carefully (`recon_trace` limits the output), never with unbounded `dbg` in production.
+
+**The Joy of Clojure, §10.3.1 (Fogus & Houser).** The section compares Erlang processes with Clojure agents, which makes the BEAM's trade-offs explicit:
+
+- **Messages are copied.** Every process works on its own copy of the data, which is what makes isolated crashes and restarts safe. The cost is that sending a large term costs a copy per send, so send IDs or small terms. Keep large read-mostly data in ETS or `:persistent_term`. Binaries over 64 bytes are the exception: they are reference-counted and shared.
+- **`receive` blocks.** Two processes that `GenServer.call` each other wait on each other until the call timeout fires (5 s by default). Keep call graphs acyclic and use `cast` or a `Task` for the reverse direction.
+- **Handlers are pattern-matched.** A process only reacts to message shapes its clauses name, so data and update logic are coupled. Add a catch-all `handle_info/2` clause that logs, so unexpected messages don't pile up in the mailbox.
 
 **PragPub Anthology, Elixir chapters.**
 
