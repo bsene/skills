@@ -57,6 +57,11 @@ broadcast `StreamController`; `BlocBuilder` is a `BlocListener` that calls `setS
 
 ## Streams, timers, I/O
 
+- **No `Uri.parse` on interpolated input.** `Uri.parse("https://api/search?q=$query")` reads a
+  user's `&` as a separator and `#` as a fragment, so the request is cut or split. Build dynamic URIs
+  with `Uri.https(host, path, {"q": query})`, or `base.replace(queryParameters: {...})`, which
+  percent-encode each value; keep `Uri.parse` for static or already-encoded strings
+  ([tip](https://www.youtube.com/watch?v=-irax5qu6xk)).
 - **`Future.timeout()` on `await for` leaks the subscription.** Own the `StreamSubscription`,
   `Timer` and `Completer` yourself and cancel them in `finally`.
 - **Cancelling a subscription doesn't finish an awaited `Completer`.** Complete it on cancel, or
