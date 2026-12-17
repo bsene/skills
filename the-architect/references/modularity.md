@@ -65,6 +65,23 @@ write the SQL (the ORM's promise holds for the simple 80% anyway).
 - CQRS adds model-synchronisation complexity: use it only when the original problem is
   real and pressing.
 
+## Coupling across services
+
+Events invert the dependency and remove temporal coupling; they don't remove coupling
+([Your Event-Driven Architecture Is STILL Tightly Coupled](https://www.youtube.com/watch?v=1G38wJ0KWSY)).
+
+- **Semantic coupling:** consumers depend on what an event _means_ and _when_ it fires.
+  Moving `ShipmentArrived` from "at the gate" to "entered the geofence" breaks billing with
+  no schema change. Changing meaning is a breaking change: publish a new event.
+- **Schema and behavioral coupling** remain too: version contracts, and don't let consumers
+  rely on ordering or side effects the publisher never promised.
+- **Generate identity before persisting**
+  ([Stop Letting Your Database Generate IDs](https://www.youtube.com/watch?v=4WGaPdIS_G0)).
+  The client (or the API) creates the UUID and sends it with the command, so async
+  processing needs no placeholder record, the client can poll status by that ID, and every
+  context correlates its events on it. Each context keeps its own view of the entity; prefer
+  that over fat events that copy all its data around.
+
 ## Library vs framework
 
 The difference is **inversion of control**, not size: you call a library; a framework
