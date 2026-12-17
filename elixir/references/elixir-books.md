@@ -48,4 +48,4 @@ Curated from the [elixir-lang.org learning page](https://elixir-lang.org/learnin
 
 ## Erlang
 
-There is no separate Erlang skill. For Erlang-only code, use the official [Erlang/OTP documentation](https://www.erlang.org/docs), especially its _OTP Design Principles_ guide, plus _Erlang in Anger_ for operations. _Learn You Some Erlang_ and Armstrong's _Programming Erlang_ are the standard tutorials. Elixir calls Erlang modules as atoms: `:ets.new/2`, `:timer.tc/1`.
+There is no separate Erlang skill. For Erlang-only code, use the official [Erlang/OTP documentation](https://www.erlang.org/docs), especially its _OTP Design Principles_ guide, plus _Erlang in Anger_ for operations. _Learn You Some Erlang_ and Armstrong's _Programming Erlang_ are the standard tutorials. For why the BEAM is designed the way it is, read Armstrong's "A History of Erlang" (HOPL III, 2007). Elixir calls Erlang modules as atoms: `:ets.new/2`, `:timer.tc/1`.
