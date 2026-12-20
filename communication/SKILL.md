@@ -1,25 +1,23 @@
 ---
 name: communication
 description: >
-  Analyze a real communication artifact (Slack/Teams message, email, meeting transcript, pitch or
-  presentation draft, CV, or resume) and coach it sharper using seven rhetoric + structure techniques: ethos/logos/pathos,
-  reframing tough questions, centering the other person, the Pyramid Principle, pattern interrupt, making
-  ideas feel safe, and the cognitive-load through-line. Diagnose what works, what's missing, then rewrite.
+  Analyze a real communication artifact (Slack/Teams message, LinkedIn/WhatsApp DM, email, transcript,
+  pitch, CV) and coach it sharper with rhetoric and structure: ethos/logos/pathos, reframing,
+  Pyramid Principle, pattern interrupt, making ideas safe. Diagnose, then rewrite.
 
-  TRIGGER when: user wants to improve communication, "review my email/Slack/CV", "analyze this transcript",
-  prep for a meeting/pitch/presentation, "how do I say this", be more persuasive/assertive, handle a tough
-  question, talk to execs, "is this too long-winded". Also trigger for author style presets under
-  references/authors/: DHH (blunt/direct), Uncle Bob (defend a quality/testing standard), Jessitron
-  (reflective systems-thinking essay), Martin Fowler (measured mixed-feelings stance). Also trigger to
-  structure or review technical docs with Diátaxis (tutorial / how-to / reference / explanation), and
-  to write an ADR, document a design decision's why, or check docs for drift against the code.
+  TRIGGER when: "review my email/Slack/CV", "analyze this transcript", "how do I say this", "is this too
+  long-winded", prep for a meeting/pitch, be more persuasive/assertive, handle a tough question, talk to
+  execs, reply to a recruiter, follow up or decline by DM. Also for author style presets: DHH (blunt),
+  Uncle Bob (defend a quality standard), Jessitron (systems-thinking essay), Martin Fowler (measured
+  stance). Also to structure or review technical docs with Diátaxis (tutorial / how-to / reference /
+  explanation), write an ADR, document a decision's why, or check docs for drift against the code.
   DO NOT USE for raw text generation with no analysis, marketing/copywriting, translation, writing
   code, or README/AGENTS.md (use repo-docs).
 ---
 
 # Communication: analyze & sharpen how you speak and write
 
-Coach a real artifact the user provides — message, email, transcript, talk draft, CV, or resume — against proven
+Coach a real artifact the user provides — message, DM, email, transcript, talk draft, CV, or resume — against proven
 rhetoric and structure techniques, then propose a concrete rewrite. The through-line everywhere:
 **minimize the listener's cognitive load.** The best-communicated idea wins, not the best idea.
 
@@ -27,13 +25,14 @@ rhetoric and structure techniques, then propose a concrete rewrite. The through-
 
 ## Read On Demand
 
-| Read when                                                           | File                                                                                 |
-| ------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Applying any technique in depth, or the user asks how/why it works  | [Frameworks](references/frameworks.md)                                               |
-| User cites the 7-38-55 / Mehrabian "body language" rule             | [Frameworks → Mehrabian myth](references/frameworks.md#7-the-7-38-55-mehrabian-myth) |
-| Coaching for an exec / C-level audience                             | [Frameworks → Pyramid Principle](references/frameworks.md#4-pyramid-principle)       |
-| Writing/reviewing technical docs (tutorial, how-to, reference, why) | [Documentation — Diátaxis (mcollina)](references/documentation.md)                   |
-| Writing an ADR, documenting a decision's why, or checking doc drift | [Documentation & ADRs (addyosmani)](references/documentation-and-adrs.md)            |
+| Read when                                                             | File                                                                                 |
+| --------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Applying any technique in depth, or the user asks how/why it works    | [Frameworks](references/frameworks.md)                                               |
+| User cites the 7-38-55 / Mehrabian "body language" rule               | [Frameworks → Mehrabian myth](references/frameworks.md#7-the-7-38-55-mehrabian-myth) |
+| Coaching for an exec / C-level audience                               | [Frameworks → Pyramid Principle](references/frameworks.md#4-pyramid-principle)       |
+| LinkedIn/WhatsApp/Telegram DM: recruiter reply, favour, follow-up, no | [Direct messages](references/direct-messages.md)                                     |
+| Writing/reviewing technical docs (tutorial, how-to, reference, why)   | [Documentation — Diátaxis (mcollina)](references/documentation.md)                   |
+| Writing an ADR, documenting a decision's why, or checking doc drift   | [Documentation & ADRs (addyosmani)](references/documentation-and-adrs.md)            |
 
 ### Style presets, by author (`references/authors/`)
 
@@ -128,16 +127,17 @@ Full treatment with worked examples: [references/frameworks.md](references/frame
 
 ## Anti-patterns
 
-| Anti-pattern                               | Why it fails                                             | Fix                                                 |
-| ------------------------------------------ | -------------------------------------------------------- | --------------------------------------------------- |
-| Logic-only "expert discourse"              | True and deep, but neither agreeable nor memorable       | Add ethos up front + a pathos anchor.               |
-| Talking about yourself / your idea         | Listener silently waits their turn, asks "why me?"       | Open on their problem.                              |
-| Conclusion buried at the end               | Decision-makers disengage before you arrive              | Pyramid: conclusion first.                          |
-| Monotone, predictable delivery             | Attention drifts to multitasking                         | One pattern interrupt, then resume substance.       |
-| Pushing an idea that feels risky           | Resistance is perceived political/personal risk          | De-risk: pilot, reversible, person protected.       |
-| Leaning on 7-38-55 ("words barely matter") | Misapplied lab result; in most cases words are essential | Treat verbal/paraverbal/nonverbal as all mattering. |
-| CV lists duties instead of results         | Recruiter cannot see the candidate's value or scope      | Use outcome bullets with truthful evidence.         |
-| Generic CV title and skills                | Candidate looks interchangeable and misses ATS signals   | Target the role; keep relevant keywords and skills. |
+| Anti-pattern                                       | Why it fails                                             | Fix                                                 |
+| -------------------------------------------------- | -------------------------------------------------------- | --------------------------------------------------- |
+| Logic-only "expert discourse"                      | True and deep, but neither agreeable nor memorable       | Add ethos up front + a pathos anchor.               |
+| Talking about yourself / your idea                 | Listener silently waits their turn, asks "why me?"       | Open on their problem.                              |
+| Conclusion buried at the end                       | Decision-makers disengage before you arrive              | Pyramid: conclusion first.                          |
+| Monotone, predictable delivery                     | Attention drifts to multitasking                         | One pattern interrupt, then resume substance.       |
+| Pushing an idea that feels risky                   | Resistance is perceived political/personal risk          | De-risk: pilot, reversible, person protected.       |
+| Leaning on 7-38-55 ("words barely matter")         | Misapplied lab result; in most cases words are essential | Treat verbal/paraverbal/nonverbal as all mattering. |
+| Follow-up that only asks "did you see my message?" | Adds guilt, gives no new reason to reply                 | Bring one new fact or a narrower question, or stop. |
+| CV lists duties instead of results                 | Recruiter cannot see the candidate's value or scope      | Use outcome bullets with truthful evidence.         |
+| Generic CV title and skills                        | Candidate looks interchangeable and misses ATS signals   | Target the role; keep relevant keywords and skills. |
 
 ---
 
