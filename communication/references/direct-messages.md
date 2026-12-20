@@ -1,4 +1,4 @@
-# Direct Messages (LinkedIn, WhatsApp, Telegram)
+# Direct Messages (LinkedIn, WhatsApp, Telegram, Instagram)
 
 Short, asynchronous, one-to-one messages: replying to a recruiter, asking a favour, reaching out cold,
 following up, declining. The reader is on a phone, between two other things, and owes you nothing.
@@ -92,6 +92,77 @@ one question. If they asked something, answer it **before** asking your own.
 
 Give a time, not "soon": _"I'll send it by 6 pm."_ If you miss it, skip the long apology: own it in one
 clause and propose the next slot. _"I couldn't get free yesterday. Does 1 pm today work?"_
+
+---
+
+## Friends, peers, and community
+
+With people who already like you, the risk is not rejection but silence, vagueness, and calls that never
+happen. Keep the warmth and the shared greetings; tighten everything after them.
+
+### Replying late
+
+Two lines now beat a perfect answer in three weeks. If you can't answer yet, send a holding reply with a
+date: _"Seen it, good question. I'll answer properly on Sunday."_ When you are already late, one short
+apology, then the **complete** answer. A late reply that is also vague costs twice.
+
+- **Weak:** _"Sorry for the delay... it's complicated."_
+- **Better:** _"Sorry, I'm late on this. Short answer: rare, but it exists in small firms. Two places to
+  look: X and Y. Is your search limited to one city?"_
+
+If you often write "I completely forgot", the fix is a habit, not better wording: mark the chat unread or
+set a reminder when you read it.
+
+### Asking for help
+
+Put greeting, context, and question in **one** message; "Hi, how are you?" alone makes them wait for the
+real subject. Say what you already know and which case is yours, or you will get the general overview.
+
+- **Weak:** _"How did you get your permit?"_
+- **Better:** _"I know the family and employee routes. Mine would be through my own company: which
+  documents did they ask you for?"_
+
+### Giving advice
+
+1. Restate what you understood and name what you did not: _"You're moving with children, right? I didn't
+   get the part about the school."_
+2. Ask for the one or two facts that change the answer before recommending anything.
+3. Lay the options out as a list, each with its condition, cost, and delay.
+4. Separate what you lived from what you heard, and date it: _"That was my case in 2023, check it still
+   applies."_ For legal, medical, or money matters, point to the official source.
+
+### Fixing a call
+
+State your real constraints at the **first** exchange (time zone, breaks, noise, which app), then offer
+two slots that fit them. Confirm on the day. If it falls through, send the cancellation and the new slots
+together, so that they never have to ask.
+
+> I can't make noon after all, sorry. I'm free today 3:00-3:15 pm or 6:00-6:15 pm. Which one suits you?
+
+### Giving feedback
+
+Say what you tested and under what conditions, what works (specifically), then the problems by priority,
+each with where it happens and a suggestion. Past a few points, send a document and keep the message to
+the top three.
+
+### Suggesting something to a mentor or organizer
+
+One sincere, specific detail, then the suggestion, then who benefits. Offer it, don't demand it: _"The
+Tuesday session was the most useful one for me. Would a smaller group once a month be possible? Quieter
+members would speak more."_
+
+### Starting from someone's content
+
+Name the precise post or moment, say what you took from it, and ask something their profile does not
+already answer. A reaction to a story keeps the link warm, but it is not a conversation.
+
+### Humour, voice notes, and tone
+
+- Teasing works once the other person has teased first. If a joke could be read as criticism, say it on a
+  call.
+- Voice notes suit stories and emotion. Put dates, addresses, links, and decisions in text: nobody can
+  search a voice note.
+- Mirror their language mix and formality. Repair a misunderstanding by calling, not by writing more.
 
 ---
 
