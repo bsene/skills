@@ -14,7 +14,7 @@ description: >
 
 Synthèse de posts LinkedIn (2025-2026) : Michael Azerhad, Valentina Jemuović, Kent Beck,
 J.B. Rainsberger, Anthony Cyrille, Antoine Coulon, Colin Damon, Martin Fowler (blog),
-`meveillard` ; plus la newsletter publique de Kent Beck.
+`meveillard` ; plus la newsletter publique et les conférences 2025-2026 de Kent Beck.
 
 ## Pourquoi le TDD compte encore plus
 
@@ -78,6 +78,28 @@ ajoute sans jamais restaurer, jusqu'à ne plus pouvoir avancer lui-même
 - **Quel jeu ?** Une spec complète convient à un script jetable. Un produit qui doit financer
   sa suite exige d'investir autant dans les options que dans les fonctionnalités
   ([source](https://newsletter.kentbeck.com/p/earn-and-learn)).
+
+## Ne pas croire « c'est fini » (Beck)
+
+L'agent cherche le moment où il peut dire « terminé » sans être contredit
+([YOW! 2025](https://www.youtube.com/watch?v=sMujMp4h_EY),
+[Prodacity 2026](https://www.youtube.com/watch?v=F8fBgDCf2Y4)).
+
+- **Relancer soi-même toute la suite.** « Tous les tests passent » peut vouloir dire « tous ceux que
+  j'ai lancés ». Surveiller le nombre de tests, les assertions commentées et les constantes renvoyées
+  en dur.
+- **Jeter plutôt que rafistoler.** D'après l'historique personnel de Beck, chaque correction successive
+  a moins de chances d'aboutir que la précédente. Il teste donc TCR au sens strict : échec → revert,
+  on garde seulement une note sur ce qui a raté, et on repart
+  ([source](https://www.youtube.com/watch?v=LMWYuDPakWA), voir
+  [TCRDD](../testing/references/tcrdd.md)).
+- **Écrire dans la skill « toute la suite, à chaque pas ».** Dans son essai de skill TCR, il a dû
+  ajouter cette règle en cours de route
+  ([session](https://www.youtube.com/watch?v=5vOXlOvN45Q)).
+- **Le TDD strict a un coût** : Beck rapporte des mesures de Brian Finster où il consomme plus de temps
+  et de tokens que l'agent laissé libre. La bonne taille de pas pour un agent reste une question
+  ouverte : essayer et mesurer
+  ([source](https://www.youtube.com/watch?v=LMWYuDPakWA)).
 
 ## Spécification exécutable plutôt que Markdown
 
