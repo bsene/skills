@@ -12,14 +12,15 @@ manipulation. Recognize it, don't write it.
 
 ## Pick the move
 
-| Situation                                       | Go to                                                           |
-| ----------------------------------------------- | --------------------------------------------------------------- |
-| They are guarded, upset, or don't trust you yet | [Connect, understand, guide](#connect-understand-guide)         |
-| You are being labelled, cornered, or provoked   | [Hold your frame](#hold-your-frame)                             |
-| You are offered "yes or no", "take it or leave" | [Find the third option](#find-the-third-option)                 |
-| You must refuse, correct, or give an order      | [Speak with authority](#speak-with-authority)                   |
-| You must apologize or deliver a hard truth      | [Hard truths and apologies](#hard-truths-and-apologies)         |
-| Something feels off in what they say            | [Recognize and counter](#recognize-and-counter-the-manipulator) |
+| Situation                                                     | Go to                                                           |
+| ------------------------------------------------------------- | --------------------------------------------------------------- |
+| They are guarded, upset, or don't trust you yet               | [Connect, understand, guide](#connect-understand-guide)         |
+| You are being labelled, cornered, or provoked                 | [Hold your frame](#hold-your-frame)                             |
+| You are offered "yes or no", "take it or leave"               | [Find the third option](#find-the-third-option)                 |
+| You must refuse, correct, or give an order                    | [Speak with authority](#speak-with-authority)                   |
+| You must apologize or deliver a hard truth                    | [Hard truths and apologies](#hard-truths-and-apologies)         |
+| You must announce a change, keep a promise, or say no for now | [Keep trust over time](#keep-trust-over-time)                   |
+| Something feels off in what they say                          | [Recognize and counter](#recognize-and-counter-the-manipulator) |
 
 ---
 
@@ -127,23 +128,52 @@ Lead with what you bring, and don't talk down: condescension revives old grudges
 
 ---
 
+## Keep trust over time
+
+_Robert and Cersei, Robb and Jon, Daenerys, Arya and Jaqen._ Most of these scenes are lost long before the
+conversation that ends them.
+
+- **Pace a change of direction.** A sound decision announced too fast looks like a bad one. Say what you
+  are seeing before you say what you decided, and leave time to absorb it: _"Two of our three launches
+  slipped. I'm reviewing the plan and will tell you on Thursday what changes."_
+- **Raise it while the answer can still change something.** Cersei asks the real question after 17 years.
+  Silence meant to punish usually goes unread: Robert was amused by it. Say _"This has bothered me since
+  March"_ instead of waiting to be asked.
+- **Don't ask for a truth you are not ready to hear.** And when asked, a short honest answer beats a
+  comforting one that will be found out.
+- **Renegotiate a promise before breaking it.** Robb marries first, then apologizes when he needs the ally
+  again, so the apology reads as a request. Warn early, offer a repair, and ask for nothing that day.
+- **Refuse the terms, not the person.** Arya tells Jaqen "not yet", with her reason, and he leaves her a
+  way back. _"Not this quarter, I'm committed to the migration. Ask me again in April?"_ Only if you mean
+  it; otherwise say no.
+- **Argue in your own voice.** Robert hears Cersei's father in her arguments and stops weighing them. If
+  you relay someone's view, name them, then say what you think.
+- **Show the point with something tiny.** Five spread fingers against one fist: Robert explains a divided
+  kingdom without a speech.
+
+---
+
 ## Recognize and counter the manipulator
 
 Coach the right-hand column. Never draft the left-hand one for the user.
 
-| Tactic                       | What it sounds like                                                        | Counter                                                                   |
-| ---------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| **Empty promise**            | "You'll be consulted in due course, on important matters, when necessary." | Ask who decides, on what, and by when. Get it written down.               |
-| **Moved ground**             | The meeting quietly relocates to their office, tool, or agenda.            | Name the change and agree on the venue and agenda.                        |
-| **Your idea, their plan**    | They describe a problem, go silent, and wait for you to offer the fix.     | Before offering, ask what they are requesting, and what it gives them.    |
-| **Divide and isolate**       | A different version for each person, "just between us".                    | Compare versions with the others. It rarely survives that.                |
-| **Deny, smear, play victim** | "I never saw that", then "she was unstable", then "after all I did".       | Stay on one verifiable fact at a time, starting with the best evidenced.  |
-| **Betrayal as service**      | "I did it to protect you."                                                 | Ask what they gained from it.                                             |
-| **Half-truths**              | Checkable facts first, the false claim slipped in after.                   | Verify each claim separately. Ask how they could know it.                 |
-| **Borrowed certainty**       | "The experts told us so."                                                  | Ask which expert, when, and who filters what reaches you.                 |
-| **Escape to the future**     | "The past is the past, let's look ahead."                                  | Settle the open point first, then talk about what comes next.             |
-| **Fishing for your wants**   | Unusually attentive listening, then a tailor-made offer.                   | Say less about what you want, and ask what they expect in return.         |
-| **Rigged verdict**           | The process looks neutral, the outcome is already announced.               | Ask for the criteria and who decides. Stop arguing inside a closed frame. |
+| Tactic                       | What it sounds like                                                        | Counter                                                                      |
+| ---------------------------- | -------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| **Empty promise**            | "You'll be consulted in due course, on important matters, when necessary." | Ask who decides, on what, and by when. Get it written down.                  |
+| **Moved ground**             | The meeting quietly relocates to their office, tool, or agenda.            | Name the change and agree on the venue and agenda.                           |
+| **Your idea, their plan**    | They describe a problem, go silent, and wait for you to offer the fix.     | Before offering, ask what they are requesting, and what it gives them.       |
+| **Divide and isolate**       | A different version for each person, "just between us".                    | Compare versions with the others. It rarely survives that.                   |
+| **Deny, smear, play victim** | "I never saw that", then "she was unstable", then "after all I did".       | Stay on one verifiable fact at a time, starting with the best evidenced.     |
+| **Betrayal as service**      | "I did it to protect you."                                                 | Ask what they gained from it.                                                |
+| **Half-truths**              | Checkable facts first, the false claim slipped in after.                   | Verify each claim separately. Ask how they could know it.                    |
+| **Borrowed certainty**       | "The experts told us so."                                                  | Ask which expert, when, and who filters what reaches you.                    |
+| **Escape to the future**     | "The past is the past, let's look ahead."                                  | Settle the open point first, then talk about what comes next.                |
+| **Fishing for your wants**   | Unusually attentive listening, then a tailor-made offer.                   | Say less about what you want, and ask what they expect in return.            |
+| **Rigged verdict**           | The process looks neutral, the outcome is already announced.               | Ask for the criteria and who decides. Stop arguing inside a closed frame.    |
+| **Unasked debt**             | "After what I did for you, you owe me."                                    | Thank them, then separate the two: you never agreed to a price.              |
+| **Planted secret**           | "I'm telling only you. She must not find out."                             | Decline secrets you can't keep. Assume it may be a test, or meant to travel. |
+| **Provocation**              | A jab timed to make you react in public, or alone.                         | Delay the reply. Ask what they gain if you answer now.                       |
+| **Softened word**            | "A guest", for what is really a hostage.                                   | Say the plain word, and ask what the person can refuse.                      |
 
 **Naming the pattern** calmly removes much of its power: _"This is the second time the topic changes when
 I ask about the date."_ Describe behaviour, don't accuse of intent.
@@ -157,6 +187,7 @@ Sparrow and becomes his next defendant.
 
 - No technique works on someone who says yes and means no. Judge by what they do next.
 - Trickery is a wasting asset: Littlefinger's method becomes predictable, and nobody speaks up for him.
+- Fear gets compliance, not allies. Ramsay's side holds only while he is winning.
 - The most dangerous frame is your own. Ask what evidence would change your mind about this person.
 - With threats, harassment, or abuse, don't coach a better line. Point to documentation, support, and
   the appropriate authority.
@@ -182,6 +213,13 @@ Sparrow and becomes his next defendant.
   [Jaime and Locke](https://www.youtube.com/watch?v=mIADw-I9dbE),
   [Bran and Jaime](https://www.youtube.com/watch?v=5j3LwOuk2cU),
   [Jon and Janos Slynt](https://www.youtube.com/watch?v=JCzHTV9WpZ8)
+- [Robert and Cersei](https://www.youtube.com/watch?v=yFHK4HQXaKI),
+  [Jon and Robb](https://www.youtube.com/watch?v=YauyRHZ1Ckg),
+  [Daenerys's rushed ending](https://www.youtube.com/watch?v=WkbwaorAe5I)
+- [Arya and Jaqen](https://www.youtube.com/watch?v=7hFQW3yN41U),
+  [Jaqen's offer](https://www.youtube.com/watch?v=X-CJeqR4-mg)
+- [Tyrion's leak test](https://www.youtube.com/watch?v=9NQaRzXZlXU),
+  [Ramsay's traps](https://www.youtube.com/watch?v=Xi10VTZ8Duw)
 
 Studies cited in the videos: Tversky & Kahneman, "The Framing of Decisions" (_Science_, 1981); Dan Ariely,
 _Predictably Irrational_.

@@ -31,7 +31,7 @@ rhetoric and structure techniques, then propose a concrete rewrite. The through-
 | User cites the 7-38-55 / Mehrabian "body language" rule               | [Frameworks → Mehrabian myth](references/frameworks.md#7-the-7-38-55-mehrabian-myth) |
 | Coaching for an exec / C-level audience                               | [Frameworks → Pyramid Principle](references/frameworks.md#4-pyramid-principle)       |
 | Any DM: recruiter, favour, follow-up, refusal; friends, advice, calls | [Direct messages](references/direct-messages.md)                                     |
-| Guarded or hostile person, power play, false choice, manipulation     | [Persuasion and power](references/persuasion-and-power.md)                           |
+| Guarded person, power play, manipulation, broken trust, hard news     | [Persuasion and power](references/persuasion-and-power.md)                           |
 | Writing/reviewing technical docs (tutorial, how-to, reference, why)   | [Documentation — Diátaxis (mcollina)](references/documentation.md)                   |
 | Writing an ADR, documenting a decision's why, or checking doc drift   | [Documentation & ADRs (addyosmani)](references/documentation-and-adrs.md)            |
 
