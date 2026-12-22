@@ -29,6 +29,7 @@ rhetoric and structure techniques, then propose a concrete rewrite. The through-
 | --------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
 | Applying any technique in depth, or the user asks how/why it works    | [Frameworks](references/frameworks.md)                                               |
 | User cites the 7-38-55 / Mehrabian "body language" rule               | [Frameworks → Mehrabian myth](references/frameworks.md#7-the-7-38-55-mehrabian-myth) |
+| Both sides use a word (estimate, metric, status) differently          | [Frameworks → Two universes](references/frameworks.md#8-same-word-two-universes)     |
 | Coaching for an exec / C-level audience                               | [Frameworks → Pyramid Principle](references/frameworks.md#4-pyramid-principle)       |
 | Any DM: recruiter, favour, follow-up, refusal; friends, advice, calls | [Direct messages](references/direct-messages.md)                                     |
 | Guarded person, power play, manipulation, broken trust, hard news     | [Persuasion and power](references/persuasion-and-power.md)                           |
