@@ -30,6 +30,7 @@ A comprehensive guide to detecting code smells and applying refactoring techniqu
 | Choosing the right pattern, scenario-based decisions, or review workflow                                | [Decision Guide](references/decision-guide.md)     |
 | **Only** when user asks where a pattern applies in a specific language                                  | [Language Idioms](references/language-idioms.md)   |
 | Refactoring legacy code with few tests (hotspots, micro-commits, subclass and override, approval tests) | [Legacy First Aid](references/legacy-first-aid.md) |
+| Slicing a risky design change into safe steps (parallel change, one-to-many, inlining first)            | [Succession](references/succession.md)             |
 
 ---
 
@@ -39,7 +40,7 @@ A comprehensive guide to detecting code smells and applying refactoring techniqu
 - **Tidy just in time.** Tidy immediately before or after a known behavior change: before, the exact work is clear; after, the design friction is fresh. Avoid fixed technical-debt quotas, which invite speculative cleanup at the wrong time and place. If leadership reserves capacity, treat it as permission and slack, not a quota; fix the incentive that prevents timely tidying. Timebox standalone tidying only for deliberate practice, recovery from a conscious shortcut, or mapping an unfamiliar, unhealthy codebase.
 - **Rule of Three before extracting.** Wait for the _third_ duplication before Extract Method / Extract Class. Two points don't reliably reveal the right abstraction.
 - **No tests, no refactor.** Don't refactor blind — add a safety net first.
-- **Extraction needs no new tests.** Helpers extracted during refactoring stay covered by the existing public-API behavior tests; writing unit tests against them re-couples the suite to structure (see [testing's mock-fragility guidance](../../testing/references/mocks-and-fragility.md)).
+- **Extraction needs no new tests.** Helpers extracted during refactoring stay covered by the existing public-API behavior tests; writing unit tests against them re-couples the suite to structure. Exception: a component you are about to reuse or change on its own deserves tests at its new interface (see [testing's mock-fragility guidance](../../testing/references/mocks-and-fragility.md)).
 - **Pair comment tidyings.** When deleting redundant comments, also scan for missing _why_ comments worth adding.
 
 ---

@@ -176,4 +176,4 @@ See SKILL.md _When NOT to Refactor_ for exceptions and guardrails.
 - ✅ Names express intent
 - ✅ No deep nesting (guard clauses, extracted methods)
 - ✅ Type checks centralized (if polymorphism applies)
-- ✅ Tests pass + new tests cover extracted methods
+- ✅ Existing tests pass unchanged; new ones only for a component about to be reused or changed on its own

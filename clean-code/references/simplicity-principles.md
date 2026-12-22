@@ -17,6 +17,8 @@ Distilled from the c2 wiki pages CodeSmell, OnceAndOnlyOnce, RuleOfThree, YouAre
 - YAGNI is not "no flexibility". It means do not over-engineer for a guessed future; keep code easy to change.
 - Do not be so greedy about "simplest today" that tomorrow's simplest thing becomes a pile of epicycles (patch on patch). Refactor when the shape stops fitting.
 - Speculation also overrides the customer's priorities and forces you to solve several problems at once.
+- **Cheap code generation does not retire YAGNI.** The rule was never about typing effort. Building early costs twice: you commit before knowing what is needed, and you delay what pays now. Both hold even when the guess is right, and an agent makes the mistake easier to commit ([Beck](https://newsletter.kentbeck.com/p/the-cost-yagni-was-never-about)).
+- YAGNI is about timing, not avoiding complexity. When the need is present and real, spend the complexity there ([Beck](https://newsletter.kentbeck.com/p/what-if-you-are-going-to-need-it)).
 
 ## Quick checks
 
