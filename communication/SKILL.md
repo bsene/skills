@@ -5,12 +5,12 @@ description: >
   pitch, CV) and coach it sharper with rhetoric and structure: ethos/logos/pathos, reframing,
   Pyramid Principle, pattern interrupt, making ideas safe. Diagnose, then rewrite.
 
-  TRIGGER when: "review my email/Slack/CV", "analyze this transcript", "how do I say this", "is this too
-  long-winded", prep for a meeting/pitch, be more persuasive/assertive, handle a tough question, talk to
-  execs, reply to a recruiter, follow up or decline by DM. Also for author style presets: DHH (blunt),
-  Uncle Bob (defend a quality standard), Jessitron (systems-thinking essay), Martin Fowler (measured
-  stance). Also to structure or review technical docs with Diátaxis (tutorial / how-to / reference /
-  explanation), write an ADR, document a decision's why, or check docs for drift against the code.
+  TRIGGER when: "review my email/Slack/CV", "analyze this transcript", "how do I say this", "too
+  long-winded?", prep for a meeting/pitch, be more persuasive/assertive, handle a tough question, talk to
+  execs, reply to a recruiter, follow up or decline by DM, win over a guarded person, counter
+  manipulation. Also for author presets: DHH (blunt), Uncle Bob (defend a standard), Jessitron
+  (systems-thinking essay), Martin Fowler (measured stance). Also to structure or review technical docs with Diátaxis (tutorial / how-to / reference /
+  explanation), write an ADR, document a decision's why, or check doc drift.
   DO NOT USE for raw text generation with no analysis, marketing/copywriting, translation, writing
   code, or README/AGENTS.md (use repo-docs).
 ---
@@ -31,6 +31,7 @@ rhetoric and structure techniques, then propose a concrete rewrite. The through-
 | User cites the 7-38-55 / Mehrabian "body language" rule               | [Frameworks → Mehrabian myth](references/frameworks.md#7-the-7-38-55-mehrabian-myth) |
 | Coaching for an exec / C-level audience                               | [Frameworks → Pyramid Principle](references/frameworks.md#4-pyramid-principle)       |
 | Any DM: recruiter, favour, follow-up, refusal; friends, advice, calls | [Direct messages](references/direct-messages.md)                                     |
+| Guarded or hostile person, power play, false choice, manipulation     | [Persuasion and power](references/persuasion-and-power.md)                           |
 | Writing/reviewing technical docs (tutorial, how-to, reference, why)   | [Documentation — Diátaxis (mcollina)](references/documentation.md)                   |
 | Writing an ADR, documenting a decision's why, or checking doc drift   | [Documentation & ADRs (addyosmani)](references/documentation-and-adrs.md)            |
 
@@ -169,6 +170,7 @@ Conclusion first (Pyramid) → 3 proofs (logos) → reversible pilot (safety) �
 - **Mehrabian 7-38-55** — widely misquoted; valid only for single-word emotional/contradiction cues.
 - **Stanford** — narratives are recalled markedly better than isolated figures.
 - **Source video:** Quentin Despas / Katana, _"Comment réfléchir vite et parler intelligemment"_.
+- **Chronique de Westeros** (YouTube) — scene breakdowns behind [Persuasion and power](references/persuasion-and-power.md).
 
 ---
 
