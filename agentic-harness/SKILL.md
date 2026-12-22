@@ -98,6 +98,27 @@ harness). Charger le « pourquoi » à chaque tâche coûte des tokens et dégra
   demandé, et la structure reste-t-elle modifiable, par moi comme par l'agent ? (Beck,
   [Party of One](https://newsletter.kentbeck.com/p/party-of-one-for-code-review)).
 
+## Garder l'humain dans le travail (Beck)
+
+- **Corvée ou effort utile ?** La corvée laisse inchangé : l'automatiser (autorisations répétées,
+  versions de bibliothèques). L'effort utile fait progresser : demander à l'agent de **remonter les
+  choix** avec leurs compromis au lieu de trancher en silence
+  ([source](https://www.youtube.com/watch?v=0T4PdLWDUJ0)).
+- **Deux humains, un agent** : le temps d'attente devient du temps de discussion
+  ([source](https://www.youtube.com/watch?v=zDzzqfUxJy4)). Un agent qui ne peut pas dire non n'est
+  pas un binôme ([source](https://www.youtube.com/watch?v=VnHotYlmyRM)).
+- **Mesurer loin de l'effort** : effort → production → changement chez l'utilisateur → mission. Lignes
+  et PR sont au début de la chaîne, donc faciles à compter et à truquer
+  ([source](https://www.youtube.com/watch?v=F8fBgDCf2Y4)).
+- **Coder 10× plus vite dans un tuyau étroit ne livre rien de plus** : cartographier toute la chaîne de
+  livraison et chercher les attentes
+  ([source](https://www.youtube.com/watch?v=sMujMp4h_EY)).
+- **Juniors** : l'agent est un tuteur patient, à vérifier. Demander « qu'as-tu appris ? » avant le
+  ticket suivant ; Beck s'attend à ce que l'apprentissage raccourcisse (même source).
+- **Explorer ou exploiter ?** L'agent excelle à essayer des idées jetables. Sur un système en
+  croissance ou mature, serrer la bride : ses erreurs y sont plus subtiles et plus chères
+  (même source).
+
 ## Travail parallèle
 
 - **Une tâche = une issue = un worktree = une PR** (Leroch, Jovanović, mathieuhq).
