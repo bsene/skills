@@ -34,6 +34,26 @@ assertion still forces a code change, test and code are coupled
 smaller test, try a larger one, or go back and pick a different order
 ([source](https://newsletter.kentbeck.com/p/tdd-is-not-hill-climbing)).
 
+## Choose which decision comes first
+
+[Canon TDD, Craft 2025](https://www.youtube.com/watch?v=90VBvjYedWI). Code-first forces three decisions
+before any feedback: the API, the expected input/output, and the implementation. Inside a test you can
+take them one at a time, in the order that suits what you know:
+
+| You are sure of              | Start with                                                                                     |
+| ---------------------------- | ---------------------------------------------------------------------------------------------- |
+| The result                   | The assertion, then work backwards to the setup (assert first)                                 |
+| How callers should use it    | The call                                                                                       |
+| The algorithm, not its place | The logic written inside the test, extracted once its home is clear ("TDD as if you meant it") |
+
+- **A surprising red is not always the code.** By Beck's own estimate, about a third of the time the test
+  is wrong. Check both.
+- **Property-based tests come later.** Up front they demand a finished implementation. Discover with
+  concrete examples, then add properties and fuzzing; shrink any failing sequence into a normal test.
+- **Check invariants through a wrapper** with the same API as the data structure: it delegates, then
+  verifies the invariants after every operation
+  ([session](https://www.youtube.com/watch?v=5vOXlOvN45Q)).
+
 ## When TDD does not fit
 
 [TDD Prerequisites](https://newsletter.kentbeck.com/p/tdd-prerequisites). All four must hold:
@@ -79,6 +99,10 @@ wiring (e.g. a thrown error is handled) and consider deleting the rest
 starts to drift after roughly 400 ms (a practical threshold, not a constant). Run new tests
 first, then recently failed ones, then the rest, and track **time to first failure**
 alongside total duration.
+
+Turn the question round: how much confidence fits in **one second**? If a failure nearly always shows up
+there, the two-hour suite is no longer the inner loop
+([source](https://www.youtube.com/watch?v=0T4PdLWDUJ0)).
 
 ## Saff Squeeze: from system failure to minimal test
 
