@@ -8,8 +8,8 @@ TestDesiderata identifies twelve properties that tests _should_ have. These prop
 
 | Property                     | What it means                                                              |
 | ---------------------------- | -------------------------------------------------------------------------- |
-| **Isolation**                | Tests run independently; one test's failure doesn't affect others          |
-| **Composability**            | Test logic can be reused & combined; patterns extracted into helpers       |
+| **Isolation**                | Tests run in any order with the same results                               |
+| **Composability**            | Test dimensions of variability separately; combine the results             |
 | **Determinism**              | Tests produce consistent results every time; no flakiness                  |
 | **Speed**                    | Tests run quickly; feedback is immediate                                   |
 | **Readability**              | Test intent is obvious; a reader understands it without deep investigation |
@@ -19,7 +19,7 @@ TestDesiderata identifies twelve properties that tests _should_ have. These prop
 | **Specificity**              | Each test validates one focused thing                                      |
 | **Predictiveness**           | Passing tests give confidence the code works in production                 |
 | **Inspirational Confidence** | Test results make developers want to refactor without fear                 |
-| **Clarity of Purpose**       | The "why" of the test is evident                                           |
+| **Writability**              | Tests are cheap to write relative to the code they cover                   |
 
 ### How to Review Against TestDesiderata
 
@@ -38,20 +38,20 @@ When a user shares test code and asks for a review, provide:
 #### Properties Support Each Other
 
 - **Isolation** + **Speed** — independent tests run in parallel
-- **Composability** + **Behavioral Sensitivity** — reusable helpers catch real behavior changes
+- **Composability** + **Specificity** — each test covers one dimension, so a failure points at it
 - **Readability** + **Specificity** — focused tests are easier to understand
 
 #### Properties Can Conflict
 
 - **Speed** vs. **Behavioral Sensitivity** — fast tests often mock more (reducing sensitivity)
 - **Structural Insensitivity** vs. **Specificity** — broad tests might ignore critical details
-- **Composability** vs. **Readability** — helper abstractions sometimes hide test intent
+- **Writability** vs. **Inspirational Confidence** — a snapshot is quick to write, but you never worked out the expected value yourself
 
 #### Design Wins Exist
 
 Smart design can resolve apparent conflicts. For example:
 
-- **Composability + Speed:** Extract setup into reusable, fast helper builders
+- **Composability + Speed:** Test N calculations and M formats as N + M + 1 wiring test instead of N x M (see [Canon TDD](canon-tdd.md))
 - **Behavioral Sensitivity + Structural Insensitivity:** Test behavior at the API boundary, not internals
 - **Readability + Specificity:** Name tests so they clearly state what one thing they validate
 
