@@ -14,7 +14,7 @@ description: >
 
 Synthèse de posts LinkedIn (2025-2026) : Michael Azerhad, Valentina Jemuović, Kent Beck,
 J.B. Rainsberger, Anthony Cyrille, Antoine Coulon, Colin Damon, Martin Fowler (blog),
-`meveillard`.
+`meveillard` ; plus la newsletter publique de Kent Beck.
 
 ## Pourquoi le TDD compte encore plus
 
@@ -50,6 +50,34 @@ Refactor, **pas le Red**. Faire passer un test est facile (feedback binaire) ; c
 prochain test, c'est spécifier, et un agent donne vite l'illusion que tout va bien
 (tout est vert, mauvais comportement). Écrire soi-même une partie du domaine entretient
 la compétence qui permet de contredire l'agent (`meveillard`).
+
+## Alterner fonctionnalités et options (Beck)
+
+Chaque fonctionnalité consomme des **options** (la facilité à faire la suivante). L'agent
+ajoute sans jamais restaurer, jusqu'à ne plus pouvoir avancer lui-même
+([source](https://newsletter.kentbeck.com/p/why-does-development-slow)).
+
+- **Alterner** : une fonctionnalité, puis un rangement qui facilite la suivante. Commits de
+  structure et de comportement séparés.
+- **Signaux d'arrêt** : l'agent tourne en boucle, ajoute ce qu'on n'a pas demandé, désactive
+  ou supprime un test ([source](https://newsletter.kentbeck.com/p/augmented-coding-beyond-the-vibes)).
+  Arrêter et simplifier, pas relancer.
+- **Ne donner que le contexte de la prochaine étape** : « stocker des clés et valeurs dans des
+  pages de taille fixe », pas « on écrit une base de données ». Il court moins devant
+  ([source](https://newsletter.kentbeck.com/p/augmented-coding-and-design)).
+- **Imposer le changement parallèle** : l'agent modifie tout sur place ou réécrit tout. Lui
+  dicter les étapes où l'ancien et le nouveau coexistent (voir
+  [Succession](../clean-code/refactoring/references/succession.md)).
+- **Séparer deux complexités** : bloqué par l'algorithme _et_ le langage (ex. ownership Rust) ?
+  Faire passer les tests dans un langage plus simple, puis faire traduire tests et code
+  ([source](https://newsletter.kentbeck.com/p/augmented-coding-technique-copy-from)).
+- **Persona ≠ architecture** : dans une petite expérience de Beck, « code comme X » améliorait
+  noms et tests, mais seule une contrainte explicite (« pattern Composite, petites classes »)
+  changeait la structure. Combiner les deux
+  ([source](https://newsletter.kentbeck.com/p/taming-the-genie-like-kent-beck)).
+- **Quel jeu ?** Une spec complète convient à un script jetable. Un produit qui doit financer
+  sa suite exige d'investir autant dans les options que dans les fonctionnalités
+  ([source](https://newsletter.kentbeck.com/p/earn-and-learn)).
 
 ## Spécification exécutable plutôt que Markdown
 
