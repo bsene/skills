@@ -14,6 +14,12 @@ would have written it — but working code that is unreadable, insecure, or
 structurally wrong is debt that compounds, and "we'll clean it up later" never
 comes. The review is the quality gate.
 
+**Should this change block on review?** Decide by reversibility and the odds of a harmful
+behaviour change: an easily reverted structural change can be reviewed after merge, a
+privacy, money or data change cannot. Slow reviews also feed themselves: waiting makes
+pull requests bigger, and bigger ones wait longer
+([Beck](https://newsletter.kentbeck.com/p/thinking-about-code-review)).
+
 ## The Five-Axis Review
 
 Walk each changed file through these axes:
