@@ -82,6 +82,21 @@ Events invert the dependency and remove temporal coupling; they don't remove cou
   context correlates its events on it. Each context keeps its own view of the entity; prefer
   that over fat events that copy all its data around.
 
+## Buy reversibility before prediction
+
+Scale brings many states, interdependencies, uncertainty and irreversibility. In software
+the last is usually the cheapest to attack
+([Beck](https://newsletter.kentbeck.com/p/taming-complexity-with-reversibility)):
+
+- Slice one big decision into several that can be undone: feature flags, staged rollout,
+  frequent deployment.
+- Change storage reversibly: write to old and new, backfill, read both and compare, then
+  switch.
+- Sort decisions early. Those touching privacy, trust or money are not reversible and need
+  up-front analysis; the others need a quick trial and a way back.
+- To find the next investment, list decisions you regret and ask what would have revealed
+  or reversed them sooner.
+
 ## Library vs framework
 
 The difference is **inversion of control**, not size: you call a library; a framework
