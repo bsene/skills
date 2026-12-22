@@ -25,6 +25,12 @@ what slows you down makes you slower.
 A session that only confirms the first hypothesis isn't wasted: you get an end-to-end
 understanding, reusable tools (`netstat`, `ps`), and a known way to verify the fix.
 
+## Isolate with a test
+
+When stepping through a debugger shows where the defect is but leaves nothing behind, use
+the Saff Squeeze: inline and prune a failing system-level test until only the faulty logic
+remains. Steps in [Canon TDD](../../testing/references/canon-tdd.md).
+
 ## Say "feedback", not "bug"
 
 A defect is the gap between the world in your head and the observed behaviour: the
