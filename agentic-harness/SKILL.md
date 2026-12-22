@@ -90,6 +90,13 @@ harness). Charger le « pourquoi » à chaque tâche coûte des tokens et dégra
   ([Hemery, HelloAsso](https://www.youtube.com/watch?v=e-wCvCStTm0)).
 - Garder la capacité de lire le code : le jour de l'incident, un humain devra le faire.
   Ne pas produire plus que ce qu'on peut garantir (Thibaut).
+- **La confiance est le goulot** : le code s'accumule plus vite qu'elle, et elle se perd d'un
+  coup. Préférer de petits pas vérifiés aux gros lots, et garder des échanges entre humains :
+  le mode « un dev seul avec son agent » supprime les occasions de la construire
+  (Beck, [Trust Factory](https://newsletter.kentbeck.com/p/trust-factory)).
+- **Seul avec un agent, la revue sert à deux choses** : le changement fait-il ce que j'ai
+  demandé, et la structure reste-t-elle modifiable, par moi comme par l'agent ? (Beck,
+  [Party of One](https://newsletter.kentbeck.com/p/party-of-one-for-code-review)).
 
 ## Travail parallèle
 
@@ -106,6 +113,12 @@ harness). Charger le « pourquoi » à chaque tâche coûte des tokens et dégra
   (archéologue en lecture seule → plan validé par l'humain → TDD → critique → CI), chacun
   dans un contexte neuf. Son contexte reste petit et ne se dégrade pas ; quatre points de
   validation humaine : plan, revue, commit/push, merge (Schwartz).
+- **Le multi-agent est un moyen** : si l'on passe son temps à surveiller qui fait quoi, on a
+  échangé un problème de code contre un problème de coordination. Revenir au résultat voulu
+  (Beck, [Nobody Wants Agents](https://newsletter.kentbeck.com/p/genie-lessons-nobody-wants-agents)).
+- **Passer des chemins, pas des contenus** : un sous-agent écrit sa grosse sortie sur disque et
+  rend le chemin ; le contexte principal reste petit
+  ([Beck et Barrett](https://newsletter.kentbeck.com/p/genie-lessons-from-genie-sessions)).
 
 ## Contexte et sessions
 
