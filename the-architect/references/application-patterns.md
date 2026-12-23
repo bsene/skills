@@ -66,7 +66,8 @@ the framework directly. Adopt them in the order below, only when the pain shows 
 - Cost: duplicated fields between model and events, flow that is harder to trace. Do not
   convert the whole app to a bus unless several flows already react to each other.
 - Between services, publish integration events through a thin outbound adapter on the
-  same bus; do not share the database.
+  same bus; do not share the database. Do not forward internal events as they are: see
+  [internal and external events](modularity.md#coupling-across-services).
 
 ## Read models (CQRS, light)
 

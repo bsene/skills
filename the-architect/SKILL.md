@@ -6,7 +6,7 @@ description: >
   inward dependencies, domain-centred layering (including .NET), inbound/outbound
   ports, adapters, and isolating business policy from frameworks and infrastructure.
   Also for cloud architecture styles, design principles, and cloud design patterns
-  such as circuit breaker.
+  such as circuit breaker, and for vertical slices and internal vs external events.
   Not for a local refactor without an architectural boundary or abstract OOP/SOLID questions.
 ---
 
@@ -43,17 +43,18 @@ when that makes the policy easier to locate.
 
 ## More references
 
-| Need                                                                                                                                  | Read                                                                                                      |
-| ------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| Test behaviour through use-case ports with fakes; test pyramid; test-first order                                                      | [Testing Through Ports](references/testing-through-ports.md)                                              |
-| Repository, Unit of Work, aggregates, commands vs events, message bus, read models                                                    | [Application Patterns](references/application-patterns.md)                                                |
-| Model-View-Controller roles, Smalltalk-80 origins and history, two meanings of controller, four-layer architecture, variants, testing | [Model-View-Controller](references/model-view-controller.md)                                              |
-| Fail fast on a failing dependency: Closed / Open / Half-Open, thresholds, when not to use                                             | [Circuit Breaker](references/circuit-breaker.md)                                                          |
-| Pick a distributed-system pattern by problem: catalog of 44 cloud design patterns                                                     | [Cloud Design Patterns](references/cloud-design-patterns.md)                                              |
-| Cloud architecture styles (N-tier, microservices, event-driven...), design principles, design sequence                                | [Cloud Application Architecture](references/cloud-application-architecture.md)                            |
-| Who owns port interfaces, configurator / composition root, cost of adopting                                                           | [Configurator and Required Interfaces](references/ports-adapters/configurator-and-required-interfaces.md) |
-| Record the chosen boundary and the rejected alternatives as an ADR                                                                    | [ADRs](../repo-docs/references/adrs.md)                                                                   |
-| Modularity first, bounded contexts, modular monolith rules, ORM vs hexagon, CQRS vs ES, walking skeleton, POC vs MVP                  | [Modularity](references/modularity.md)                                                                    |
+| Need                                                                                                                                                                        | Read                                                                                                      |
+| --------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| Test behaviour through use-case ports with fakes; test pyramid; test-first order                                                                                            | [Testing Through Ports](references/testing-through-ports.md)                                              |
+| Repository, Unit of Work, aggregates, commands vs events, message bus, read models                                                                                          | [Application Patterns](references/application-patterns.md)                                                |
+| Model-View-Controller roles, Smalltalk-80 origins and history, two meanings of controller, four-layer architecture, variants, testing                                       | [Model-View-Controller](references/model-view-controller.md)                                              |
+| Fail fast on a failing dependency: Closed / Open / Half-Open, thresholds, when not to use                                                                                   | [Circuit Breaker](references/circuit-breaker.md)                                                          |
+| Pick a distributed-system pattern by problem: catalog of 44 cloud design patterns                                                                                           | [Cloud Design Patterns](references/cloud-design-patterns.md)                                              |
+| Cloud architecture styles (N-tier, microservices, event-driven...), design principles, design sequence                                                                      | [Cloud Application Architecture](references/cloud-application-architecture.md)                            |
+| Who owns port interfaces, configurator / composition root, cost of adopting                                                                                                 | [Configurator and Required Interfaces](references/ports-adapters/configurator-and-required-interfaces.md) |
+| Record the chosen boundary and the rejected alternatives as an ADR                                                                                                          | [ADRs](../repo-docs/references/adrs.md)                                                                   |
+| Organise by feature: slice vs module vs context, dependencies between slices, cycles, what to share                                                                         | [Vertical Slices](references/vertical-slices.md)                                                          |
+| Modularity first, bounded contexts, modular monolith rules, ORM vs hexagon, CQRS vs ES, when not to event-source, internal vs external events, walking skeleton, POC vs MVP | [Modularity](references/modularity.md)                                                                    |
 
 ## Reference scope
 

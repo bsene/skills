@@ -65,6 +65,20 @@ write the SQL (the ORM's promise holds for the simple 80% anyway).
 - CQRS adds model-synchronisation complexity: use it only when the original problem is
   real and pressing.
 
+### When not to event-source
+
+Decide **per module**, never for the whole system
+([Dudycz](https://www.architecture-weekly.com/p/when-not-to-use-event-sourcing)).
+
+- **Poor fit:** a bag of data that is only stored, listed and edited (content, dictionaries,
+  configuration). First ask where it is heading: templates, approvals and hand-offs turn a
+  form into a workflow, which is a good fit.
+- **Team before domain:** if the current approach works, keep it; CRUD done well beats event
+  sourcing done badly. If only one person knows the pattern and cannot train the others, do
+  not start, even when the domain fits.
+- **Start small:** one simple, low-risk feature with an audit or diagnostics need. Learn from
+  it, then extend. The same goes for any pattern new to the team.
+
 ## Coupling across services
 
 Events invert the dependency and remove temporal coupling; they don't remove coupling
@@ -73,6 +87,16 @@ Events invert the dependency and remove temporal coupling; they don't remove cou
 - **Semantic coupling:** consumers depend on what an event _means_ and _when_ it fires.
   Moving `ShipmentArrived` from "at the gate" to "entered the geofence" breaks billing with
   no schema change. Changing meaning is a breaking change: publish a new event.
+- **Internal is not external.** Granular events are a module's implementation detail. If
+  others rebuild a total from `ItemAdded`, they will forget `ItemRemoved`. Publish a separate
+  **summary event** carrying the business fact and what consumers need, computed by the module
+  that owns the rule, on its own channel
+  ([Dudycz](https://www.architecture-weekly.com/p/internal-and-external-events-or-how)).
+  - Treat it as an API: ask for the consumer's scenario first, whether they need a copy of the
+    data or a trigger, and whether it holds personal data.
+  - Enrich from the state **as of that event**; loading current state may already include a
+    later change.
+  - One consumer that must act and answer back? That is a command, not an event.
 - **Schema and behavioral coupling** remain too: version contracts, and don't let consumers
   rely on ordering or side effects the publisher never promised.
 - **Generate identity before persisting**
