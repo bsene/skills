@@ -58,6 +58,41 @@ all-clear is borrowed confidence — the models agree confidently in the same
 wrong places. Do not rubber-stamp on the strength of an AI review; treat any AI
 review as a sensor, not a verdict. The human who clicks merge owns it.
 
+### Repeated finding (Concern)
+
+A comment the team has already made on earlier changes is a missing guardrail. Name the lint
+rule, architecture test, or hook that would catch it, not just the line to fix
+([Jain](https://www.youtube.com/watch?v=I83nsgFfhCU); Aviator sells a review product).
+
+## Review the Decision, Not Only the Diff
+
+A diff shows what changed, not what was decided. After the test and CI checks above, read in this
+order and stop descending once the risk is covered:
+
+1. **Intent and acceptance criteria**: one or two lines on why, plus how it should behave. Intent
+   without criteria cannot be checked; criteria without intent cannot be judged
+   ([Jain](https://www.youtube.com/watch?v=I83nsgFfhCU)).
+2. **Belongs in the product?** Correct code can still be the wrong change
+   ([Poll](https://www.youtube.com/watch?v=nMIWS42B0k8)).
+3. **Shape**: public API, module structure, external effects, long-stable code that moved.
+4. **Lines**: where a step above looked wrong, or the blast radius demands it.
+
+When two AI reviewers disagree, bring that disagreement to the human; it is where judgment is
+needed. Record what was settled and why in the pull request.
+
+A second human should challenge from their own background, not repeat the author's checks. Scale
+their involvement by **risk and by how many people must understand the change**: a low-risk edit
+that sets an architectural direction still needs the team
+([Greiler](https://www.youtube.com/watch?v=oUszgdHwhtE)).
+
+### Review surrender
+
+Greiler's term for keeping the ritual without the understanding. Signs: strings of silent
+approvals, or one token nit on a huge diff. Do not fake it: if the diff cannot be understood, say
+so and ask for a split, a walkthrough, or stronger evidence. If a team drops line-by-line review,
+it first needs behavior verification and another place to share knowledge
+([Code Review is Dead](https://www.youtube.com/watch?v=rlPqsCTonhY)).
+
 ## Risk-Tiered Depth
 
 Tier the review by blast radius, not by author:
