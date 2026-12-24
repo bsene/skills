@@ -6,6 +6,7 @@ description: >
   TRIGGER when: Elixir, .ex/.exs files, mix.exs, mix test, iex, `|>` pipe operator, pattern matching on tuples/maps/lists,
   with/case/cond, GenServer, Supervisor, Task, Agent, spawn/send/receive, let it crash, OTP application, ExUnit, doctest,
   Enum/Stream, protocols, behaviours, `{:ok, v}`/`{:error, r}` tuples, or "how do I do X in Elixir";
+  type warnings, `dynamic()`, set-theoretic types, Dialyzer;
   LiveView (Phoenix.LiveView, .heex/~H, mount/handle_event/handle_params, phx-click/phx-change/phx-submit, streams,
   assign_async, LiveComponent, function components, on_mount/live_session, LiveViewTest).
   DO NOT USE for Erlang-only code, non-LiveView Phoenix/Ecto specifics, or other BEAM languages (Gleam, LFE).
@@ -60,6 +61,8 @@ end
 
 Principles: let it crash (do not defensively rescue; supervisors restore a known-good state), keep GenServer state small, never do blocking work inside a callback that other callers wait on, and design the supervision tree so dependents restart together.
 
+Before adding a message broker so that nodes can talk to each other, check whether clustered processes and Phoenix PubSub already do the job: the same message passing works across nodes ([Valim, 2026](https://www.youtube.com/watch?v=H7A_KRRl3Fo)). Messages are lost if a node dies, so keep durable work in a database or a queue.
+
 ## Mix and ExUnit
 
 | Task                                | Command                                                 |
@@ -92,6 +95,7 @@ end
 3. No unsupervised long-lived `spawn`; GenServer calls have sane timeouts.
 4. Errors are tagged tuples at boundaries; `!` only where failure is a bug.
 5. `mix format` clean; specs (`@spec`) on public functions.
+6. On Elixir 1.20+, no type warnings: `mix compile --warnings-as-errors`.
 
 ## Read On Demand
 
@@ -99,4 +103,5 @@ end
 | -------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------- |
 | Map vs struct vs keyword list, error style, OTP app planning, restart options, macros/behaviours/protocols, tooling, stale 1.6-era parts                 | [Programming Elixir Notes](references/programming-elixir-notes.md)                                                         |
 | Which book for a need (OTP design, back-pressure pipelines, macros, adoption, production debugging), message copying and call deadlocks, Erlang pointers | [Elixir & Erlang Books](references/elixir-books.md) · [elixir-lang.org/learning](https://elixir-lang.org/learning/)        |
+| Type warnings, reading `dynamic(...)`, what 1.20 checks and misses, type signatures (not available yet)                                                  | [Type System](references/type-system.md)                                                                                   |
 | Phoenix LiveView: lifecycle, change tracking, streams/async, navigation, forms, security, JS hooks, LiveViewTest                                         | [Phoenix LiveView](references/phoenix-liveview.md) · [hexdocs.pm/phoenix_live_view](https://hexdocs.pm/phoenix_live_view/) |

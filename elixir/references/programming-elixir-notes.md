@@ -102,5 +102,5 @@ Set it on the module (`use GenServer, restart: :transient`) or override it with 
 
 - **Releases:** the book uses Distillery and hot upgrades. Since Elixir 1.9 use built-in `mix release` with `config/runtime.exs`; hot code upgrades are rarely worth the operational cost.
 - **Config:** `Mix.Config` became `import Config`; read environment-specific secrets at runtime.
-- **Types:** Elixir 1.17+ has a gradual set-theoretic type checker that warns on some type errors without specs. Dialyzer still adds value.
+- **Types:** since Elixir 1.20 the compiler infers types through all language constructs and warns on certain bugs, without annotations. See [Type System](type-system.md). Dialyzer still checks your `@spec`s.
 - **Libraries:** `HTTPoison`/`Poison` in the walk-through are superseded by `Req`/`Finch` and the stdlib `JSON` module (1.18+).
