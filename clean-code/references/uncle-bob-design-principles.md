@@ -56,3 +56,35 @@ Source: [Can code be too clean?](https://blog.cleancoder.com/uncle-bob/2018/08/1
 Code should be organized enough to find things and free of unneeded dependencies, yet allow small, transient
 mess that makes daily work easier (for example, merging presenter and view while tuning a screen, then
 re-separating). Fight the mess; do not outlaw it. Tidy before the mess spreads.
+
+## Discipline, not dogma
+
+Source: [The Clean Code Legacy](https://www.youtube.com/watch?v=kemGeJQzC94) (interview, December 2025),
+on the second edition of _Clean Code_.
+
+- **First principles, at every scale**: everything small, well named, organized, and ordered (callers above
+  what they call). "Small" is not a four-line rule.
+- **Pick a discipline and follow it.** The three laws of TDD, test && commit || revert, and Ousterhout's
+  bundling (a small batch of code, then its tests) can all work. Having none is the failure. Dogma is
+  refusing to ever question the one you chose.
+- **Refactor at the first pinch.** Designing for every pain you can foresee breaks YAGNI; waiting until it
+  really hurts is too late.
+- **Services are a deployment choice, not an architecture.** Data isolation comes from discipline, which a
+  monolith can have and microservices can violate by passing blobs around. Pay for a socket for throughput
+  or a security boundary. Contested: Mark Richards counts microservices as a style because each service must
+  own its data.
+
+## What changes when an agent writes the code
+
+Source: [Kent C. Dodds interview](https://www.youtube.com/watch?v=RxxxGkFIUJ0) (July 2026) and
+[Product Engineers](https://www.youtube.com/watch?v=rNdfQ6mRXAQ) (September 2026). The principles stay; the
+thresholds move.
+
+| Rule              | Human-written    | Agent-written                                              |
+| ----------------- | ---------------- | ---------------------------------------------------------- |
+| Complexity (CRAP) | 4 or less        | About 6, perhaps 8                                         |
+| Arguments         | 3 or fewer       | 4 or 5 tolerated, 8 is not                                 |
+| Comments          | A necessary evil | Allowed: agents read them and keep them up to date         |
+| Review            | Read the code    | Skim names, sizes, module shape; question the dependencies |
+
+These are one practitioner's settings on small projects, not measured limits.

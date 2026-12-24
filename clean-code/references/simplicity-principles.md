@@ -27,3 +27,25 @@ Distilled from the c2 wiki pages CodeSmell, OnceAndOnlyOnce, RuleOfThree, YouAre
 3. Does a test or story need this option? If not, delete it.
 
 Sources: https://wiki.c2.com/?CodeSmell, ?OnceAndOnlyOnce, ?RuleOfThree, ?YouArentGonnaNeedIt, ?DoTheSimplestThingThatCouldPossiblyWork, ?SimpleDesign
+
+## Simplicity as a practice (Dave Thomas)
+
+From the author of _Simplicity_ and co-author of _The Pragmatic Programmer_
+([GOTO Book Club, 2025](https://www.youtube.com/watch?v=qbtbh7dIUgo)). Simplicity is acquired through feedback
+on your own work, not applied from a list.
+
+- **Orient, step, learn**: before starting, state where you are, where you want to be, and how you will know
+  you got there. Take the smallest step, then ask what it taught you. Works for a function or a project.
+- **Test a practice by stopping it.** Suspend it for a month, decide beforehand what you will measure, then
+  keep, change or drop it. A team working exactly as it did a year ago is not adapting.
+- **Write things down as you go** (an engineering daybook): it is feedback now and memory later.
+- **A dependency is a time bomb.** Do not import thousands of lines for one short function you could write.
+  Do not rewrite a database either: weigh the size of the need against the size of the import.
+  Audit what you do import, as you would generated code
+  ([Risk-First, 2026](https://www.youtube.com/watch?v=C8BsnRS6yRk)).
+- **DRY is about ideas, not lines.** Two identical functions that express different things stay separate;
+  merge them only if they express the same knowledge
+  ([Tech Cafe, 2026](https://www.youtube.com/watch?v=gfBeOlwVQDk)).
+- **Ask why until a person appears.** DRY → one source of truth → change lands in one place → someone can
+  change this later. That last answer is the value; the rest are tactics you may trade away
+  ([GOTO Copenhagen 2026](https://www.youtube.com/watch?v=qIHmC_hohSY)).
