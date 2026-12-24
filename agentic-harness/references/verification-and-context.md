@@ -1,0 +1,130 @@
+# Vérifier sans tout relire, soigner le contexte
+
+Synthèse de conférences et d'entretiens de la chaîne
+[Aviator](https://www.youtube.com/@Aviator-Co) (podcast Hangar DX, 2026). Aviator vend une
+plateforme de vérification du code généré : ses chiffres et son « la revue est morte » sont à
+lire avec ce biais. Les seuils cités sont des retours d'expérience, pas des normes.
+
+## Contraintes mécaniques (Robert C. Martin)
+
+Trois contraintes ([entretien](https://www.youtube.com/watch?v=5kCISBJwoZo)) :
+
+1. **Tests unitaires** : comptabilité en partie double, l'agent doit tout dire deux fois.
+2. **CRAP** : combine complexité cyclomatique et couverture ; explose quand une fonction
+   complexe n'est pas testée. Il est passé d'un seuil de 4 à 6, puis environ 12.
+3. **Mutation testing** : la couverture dit ce qui est exécuté, pas ce qui est vérifié. L'agent
+   tue les mutants survivants, sauf ceux qui ne peuvent ou ne doivent pas l'être.
+
+- **Régler un seuil sur la confusion de l'agent** : quand il casse des tests ou une autre partie
+  du système, resserrer ; sinon, on peut relâcher. Contrepartie assumée : du code pensé pour des
+  agents, plus difficile à lire pour un humain.
+- **Contrôler juste au-dessus du code** : partitionnement, sens des dépendances, isolation de ce
+  qui change souvent. Martin inspecte un diagramme généré depuis le code et fait déplacer les
+  éléments par l'agent.
+- **La discipline est une décision d'équipe** : on suit les règles jusqu'à décider ensemble d'en
+  changer. L'agent n'est responsable de rien ; un humain signe.
+
+## Le harness doit gagner sa place
+
+Martin a construit pendant des mois une chaîne d'agents (spec, code, revue, architecture), puis
+s'en est détourné : inefficace, et il ne s'en était pas servi pour construire la chaîne elle-même.
+Un seul agent bien contraint lui suffisait.
+
+- Comparer la chaîne à **un seul agent avec les mêmes capteurs** avant de l'adopter.
+- Retester à chaque nouveau modèle : une contrainte utile hier peut être un frein aujourd'hui.
+- Garder les capteurs (tests, mutation, archi) même quand on simplifie l'orchestration.
+
+Contre-exemple : Cate Huston garde un second agent, dédié à la file de merge, parce qu'il
+attrape des défauts que l'orchestrateur laissait passer (ci-dessous). À retenir : séparer **qui
+produit** et **qui valide** avant de multiplier les rôles de production.
+
+## Usine logicielle : ce qui la rend fiable (Cate Huston)
+
+Équipe de deux personnes, 800 à 900 PR par mois
+([entretien](https://www.youtube.com/watch?v=E0tAxM2V6Nc)).
+
+- **Environ 30 % de la production est du garde-fou**, et la CI coûte plus que l'IA.
+- **Il n'y a pas de bug, seulement des classes de bugs** : corriger, puis rendre toute la classe
+  impossible (ex. erreurs 500 dues aux valeurs nulles en base → migration de tous les handlers,
+  avec gardes).
+- **Le validateur final n'est pas le producteur** : l'agent prouve ses tests par mutation, puis
+  l'agent de la file de merge refait les contrôles et vérifie que la description de la PR
+  correspond à ce qu'elle fait.
+- **Garde-fous surtout mécaniques** : seule la revue repose sur un LLM.
+- **L'humain débat la spec et l'architecture**, puis juge la sortie : que dit-elle de l'usine ?
+- **Goulots restants** : durée de la CI et attention humaine. Compter les epics terminés, pas
+  les PR.
+- **Codebase existante** : bien plus dur, et pas résolu. Les classes de bugs se cumulent et le
+  retard de garde-fous est grand. Augmenter le débit à qualité constante, pas du jour au lendemain.
+
+## Livrer une partie des commits sans validation humaine (Jade Rubick)
+
+Traiter le sujet comme le déploiement continu : quelles pratiques faut-il pour que ce soit sûr ?
+([entretien](https://www.youtube.com/watch?v=YH3OnNd0TNk))
+
+1. Commencer par viser **1 % des commits**, pas tous.
+2. Écrire la **liste des changements autorisés** (faible risque, couverts par des capteurs).
+   Tout le reste demande un humain.
+3. Élargir la liste seulement si les incidents restent stables.
+
+La liste appartient à l'équipe : l'agent ne s'accorde jamais ce droit lui-même. Placer les tests
+les plus rapides au plus près de l'agent. Un expert de la vérification travaille **dans** l'équipe,
+pas en aval : la qualité reste l'affaire de tous.
+
+## Jusqu'où arrêter de lire ? Le désaccord
+
+| Position                                                                        | Argument                                                                             |
+| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| [Martin](https://www.youtube.com/watch?v=5kCISBJwoZo) : 95 % du code jamais lu  | L'humain est trop lent ; il supervise structure et métriques. Contexte surtout solo. |
+| [Farley](https://www.youtube.com/watch?v=PkITOx9lIT8) : regarder l'architecture | Spécifier et vérifier le résultat compte plus que le détail de la solution.          |
+| [Poll](https://www.youtube.com/watch?v=nMIWS42B0k8) : diriger l'attention       | La question n'est pas lire ou non, mais où le jugement est utile.                    |
+| [Myers](https://www.youtube.com/watch?v=5TvlVFZkJ1o) : lire par défaut          | On règle ses garde-fous en lisant. Ne plus rien lire fait perdre la compréhension.   |
+
+Règle praticable : **lire par défaut, s'éloigner zone par zone**, quand on peut dire ce qui a
+réduit le risque (architecture stable, tests éprouvés, changement répétitif). Une PR de 50 000
+lignes est un symptôme du processus, pas un besoin métier. Pour une grosse migration mécanique,
+valider la **procédure** (en binôme ou en vidéo) plutôt que chaque ligne (Myers).
+
+## Qualité du contexte : CAFE(S)
+
+Grille présentée par Brian Houck et Max Kanat-Alexander
+([session](https://www.youtube.com/watch?v=3ljvIANwS0w)) :
+
+| Propriété         | Question                                     | Échec typique                                      |
+| ----------------- | -------------------------------------------- | -------------------------------------------------- |
+| **Clarity**       | L'agent comprend-il ce que je voulais dire ? | Il choisit une interprétation sans le signaler     |
+| **Actionability** | Sait-il quoi faire et quand c'est fini ?     | Il tourne tout le week-end et vide le quota        |
+| **Fidelity**      | Est-ce exact et à jour ?                     | Doc périmée prise pour vraie                       |
+| **Efficiency**    | Le rapport signal/bruit est-il bon ?         | Tout le repo ou tous les logs pour une seule cause |
+| **Security**      | Est-ce sûr et conforme ?                     | Commande injectée, secret en dur                   |
+
+- **D'abord l'accès** : l'information est-elle écrite, accessible, trouvable ? Avec dix outils MCP
+  nommés « search », l'agent renonce souvent à chercher.
+- **Sources primaires** plutôt que leurs transformations.
+- **Relire le contexte partagé comme du code** (skills, AGENTS.md), selon ses conséquences.
+- **Taille minimale** : donner le document à un sous-agent neuf, supprimer du texte tant que la
+  tâche réussit. Coûteux : réserver au contexte durable et très utilisé.
+- Les propriétés se compensent : trop préciser coûte des tokens et peut empêcher le modèle de
+  proposer mieux.
+
+Dans l'analyse de sessions de Houck, l'échec d'une seule propriété doublait en moyenne les tokens
+et baissait l'exactitude de 30 %. Résultat annoncé à l'oral, à prendre comme ordre de grandeur.
+
+## Dette cognitive et dette d'intention (Margaret-Anne Storey)
+
+Deux dettes que le code ne montre pas ([entretien](https://www.youtube.com/watch?v=tIPbqipc88U)) :
+
+- **Dette cognitive** : l'équipe ne sait plus ce que fait le système, ni qui sait quoi. Signe : « on
+  ne peut pas changer ça » alors que le code n'est pas en cause.
+- **Dette d'intention** : on ne sait plus pourquoi on construit ceci, pour qui, et ce qu'on a
+  choisi de ne pas faire. L'agent explique le code actuel, pas une raison jamais écrite.
+
+L'agent aide à rembourser la première, à condition de savoir quelles questions poser. En
+rétrospective, demander :
+
+1. Quel nom met-on à côté de chaque composant ? Où n'y en a-t-il aucun ?
+2. À quel besoin utilisateur correspond chaque fonctionnalité ?
+3. Quand a-t-on vérifié ce lien pour la dernière fois ?
+
+Chercher des signaux, pas un score : peu de questions posées peut aussi vouloir dire que personne
+ne voit le problème.

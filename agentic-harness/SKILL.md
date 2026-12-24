@@ -18,6 +18,10 @@ Marek Kalnik, Thomas Pierrain, Christophe Thibaut, `meveillard` ; plus le workfl
 Randal Schwartz ([gist](https://gist.github.com/RandalSchwartz/598a1f2b5760a23c1d70b57e9e85393f),
 [série](https://dev.to/randalschwartz/series/44156)).
 
+Pour aller plus loin : [vérification et contexte](references/verification-and-context.md)
+(CRAP et mutation testing, usine logicielle, livrer sans validation humaine, désaccord sur la
+relecture, grille CAFE(S), dette cognitive et d'intention).
+
 ## Principe central
 
 Un agent qui ne peut pas vérifier son propre travail crée du travail pour vous.
@@ -64,7 +68,8 @@ harness). Charger le « pourquoi » à chaque tâche coûte des tokens et dégra
   Ouvrir des fichiers au hasard, renommer, introduire des objets (Cyrille).
 - Ne pas relire ligne à ligne n'est acceptable que si : le **risque** est acceptable,
   l'agent est **contraint** (tests unitaires, intégration, archi, Gherkin) et la
-  sortie est **vérifiée** (QA, mutation testing) (Jovanović sur Uncle Bob).
+  sortie est **vérifiée** (QA, mutation testing) (Jovanović sur Uncle Bob). Seuils et
+  positions opposées : [référence](references/verification-and-context.md).
 - Revenir en phase 1 dès qu'on change un élément d'architecture.
 - **Critique adversarial en contexte vierge** : un agent neuf, qui n'a pas écrit le diff,
   cherche à le _rejeter_ (intention, tests, archi, rayon d'impact, ce qui n'a
@@ -100,6 +105,9 @@ harness). Charger le « pourquoi » à chaque tâche coûte des tokens et dégra
 
 ## Travail parallèle
 
+- **Un seul agent d'abord** : n'ajouter une chaîne d'agents que si elle bat un agent unique avec
+  les mêmes capteurs. Première séparation à tenter : le producteur et le validateur final
+  ([détails](references/verification-and-context.md)).
 - **Une tâche = une issue = un worktree = une PR** (Leroch, Jovanović, mathieuhq).
 - Cadrer avant de lancer : grill → spec → tickets avec dépendances ; label
   `agent-ready` quand un ticket est exécutable sans retour humain.
