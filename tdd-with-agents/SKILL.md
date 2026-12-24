@@ -14,7 +14,8 @@ description: >
 
 Synthèse de posts LinkedIn (2025-2026) : Michael Azerhad, Valentina Jemuović, Kent Beck,
 J.B. Rainsberger, Anthony Cyrille, Antoine Coulon, Colin Damon, Martin Fowler (blog),
-`meveillard` ; plus la newsletter publique de Kent Beck.
+`meveillard` ; plus la newsletter publique de Kent Beck et des entretiens avec Robert C. Martin
+et Dave Farley.
 
 ## Pourquoi le TDD compte encore plus
 
@@ -83,13 +84,21 @@ ajoute sans jamais restaurer, jusqu'à ne plus pouvoir avancer lui-même
 
 - Une spec Markdown n'est pas exécutable donc pas opposable : si l'agent l'ignore,
   rien ne rougit. Un test d'acceptation est spec **et** contrôle (Jemuović).
-- ATDD avec agent : Red = l'agent écrit le test d'acceptation + la plomberie
+- ATDD avec agent : Red = l'agent traduit le scénario en test d'acceptation + plomberie
   (DSL, drivers) ; Green = il implémente jusqu'au vert.
 - Garder des specs prose à côté du code et espérer les aligner via un LLM = trois
   artefacts à synchroniser avec un langage flou (critique du SDD par Damon). Un plan
   jetable, oui ; une spec maintenue à la main, non.
 - Un critère d'acceptation ne cite ni verbe HTTP, ni colonne, ni statut en base : sinon
   c'est une spec technique qui exclut le métier (Azerhad).
+- **L'humain écrit le scénario** (Gherkin), l'agent écrit la plomberie qui l'exécute. Rédigés par l'agent,
+  les scénarios se lisent bien mais finissent par ne plus rien vouloir dire, et la relecture ne
+  le rattrape pas ([Martin](https://www.youtube.com/watch?v=5kCISBJwoZo)).
+- **Un scénario à la fois**, avec des valeurs concrètes (« acheter _ce_ livre à _ce_ prix »), puis
+  la variante (« et si le montant est faux ? »). Tout spécifier d'avance ramène au cycle en
+  cascade ([Farley](https://www.youtube.com/watch?v=PkITOx9lIT8)).
+- **Éprouver les tests de l'agent par mutation** : la couverture prouve l'exécution, pas la
+  vérification. Un mutant survivant = un test à écrire (Martin).
 
 ## Legacy + IA
 
