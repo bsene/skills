@@ -49,3 +49,25 @@ on your own work, not applied from a list.
 - **Ask why until a person appears.** DRY → one source of truth → change lands in one place → someone can
   change this later. That last answer is the value; the rest are tactics you may trade away
   ([GOTO Copenhagen 2026](https://www.youtube.com/watch?v=qIHmC_hohSY)).
+
+## Information, mechanism and change (Rich Hickey)
+
+From [In Context](https://www.youtube.com/watch?v=P5eO7BNyJao) (Clojure/Conj 2026), unless noted.
+
+- **Separate information from mechanism.** A hash table is a mechanism: you invent it, so you define every rule.
+  An order or a medical record is information: a fact about a world you do not control. Fixed shapes suit the first;
+  the second keeps changing. Do not build a new class for each new piece of information.
+- **Correct has two meanings**: consistent with itself, and true to the outside world. Compilers check the first. Users
+  pay for the second: right query, right database, right party, right time.
+- **Expect to be wrong.** Large systems that last can bend without breaking, and let you see what they are doing while
+  they run.
+- **Take what you need, let the rest flow.** Rejecting unknown fields makes every producer a potential breakage.
+- **Breaking callers is bad even when a tool automates the fix.** Try hard to grow by addition first.
+- **Refuse good ideas too.** A design that accepts every good idea stops making sense as a whole
+  ([Clojure documentary](https://www.youtube.com/watch?v=Y24vK_QDLFg), a colleague of Hickey).
+- **Say the idea out loud to someone who asks questions.** Explaining forces you to own it. Works best with
+  trust, and right after sleeping on the problem
+  ([documentary Q&A](https://www.youtube.com/watch?v=hc112UhpHow)).
+
+Hickey speaks for people writing information systems, and says so: for compilers, drivers and other mechanisms, he
+considers static types a good fit.
