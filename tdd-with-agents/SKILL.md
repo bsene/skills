@@ -14,8 +14,8 @@ description: >
 
 Synthèse de posts LinkedIn (2025-2026) : Michael Azerhad, Valentina Jemuović, Kent Beck,
 J.B. Rainsberger, Anthony Cyrille, Antoine Coulon, Colin Damon, Martin Fowler (blog),
-`meveillard` ; plus la newsletter publique de Kent Beck et des entretiens avec Robert C. Martin
-et Dave Farley.
+`meveillard` ; plus la newsletter publique de Kent Beck et des entretiens avec Robert C. Martin,
+Dave Farley et Dave Thomas.
 
 ## Pourquoi le TDD compte encore plus
 
@@ -99,6 +99,21 @@ ajoute sans jamais restaurer, jusqu'à ne plus pouvoir avancer lui-même
   cascade ([Farley](https://www.youtube.com/watch?v=PkITOx9lIT8)).
 - **Éprouver les tests de l'agent par mutation** : la couverture prouve l'exécution, pas la
   vérification. Un mutant survivant = un test à écrire (Martin).
+
+## Explorer, jeter, recommencer
+
+Quand on ne sait pas encore ce qu'on veut, ni la spec complète ni le TDD pas à pas n'aident.
+
+- **Prototype jetable** : Dave Thomas a produit environ 40 000 lignes en trois jours avec un agent, a compris
+  ce qu'il voulait, a tout supprimé, puis a refait la bonne version en deux jours
+  ([entretien, 2026](https://www.youtube.com/watch?v=E4ewRTi66m8)). Un prototype d'apparence finie reçoit des
+  critiques plus utiles, mais risque de partir en production : fixer la suppression **avant** de commencer.
+- **Petites boucles plutôt que grand plan** : si chaque modification d'une maison coûtait un dollar, on ne
+  paierait pas un architecte pour un plan parfait. Une story ou deux, regarder la structure, corriger
+  ([Martin, 2026](https://www.youtube.com/watch?v=zcLPGC-tvgk)). Les plans des agents sont beaux et tiennent mal.
+- **L'excès inverse échoue aussi** : enchaîner les prompts sans contrôle empile du code jusqu'à
+  l'effondrement. Il faut les disciplines internes, portées par des outils
+  ([Martin, 2026](https://www.youtube.com/watch?v=u85ZrRfZDyE)).
 
 ## Legacy + IA
 
