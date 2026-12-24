@@ -54,6 +54,33 @@ Architect agent — mutation testing, kill survivors, run full suite
 
 Humans stay in the loop at spec approval and spot-checks of Gherkin/code — not line-by-line code review. Keep each pass small; multi-agent doesn't excuse Big Up-Front Design.
 
+### Update, autumn 2026: try one agent first
+
+Models improved and Martin backed away from this pipeline. He now reports that a single agent finishes the
+same task in about a third of the time with no visible quality difference
+([AI DevOps, September](https://www.youtube.com/watch?v=DGMhbBfbkFE)), and calls his swarm "kind of a failed
+experiment" ([The Index, October](https://www.youtube.com/watch?v=506-GpafMko)). Keep the checks, drop the
+hand-offs, and add an agent only when it beats a single one on your own work.
+
+He still wants three streams of tests, though he is asking whether two would do:
+
+| Stream     | Written from the viewpoint of     | Human review                             |
+| ---------- | --------------------------------- | ---------------------------------------- |
+| Unit       | The code                          | None; mutation testing checks them       |
+| Acceptance | The business rule (Gherkin)       | Yes, at least spot checks                |
+| QA script  | A person using the real interface | Yes; agents do not notice what users see |
+
+**Watch for theater.** He found agent-written Gherkin that tested nothing. For each scenario, break the
+behavior on purpose and confirm that it fails.
+
+**Discipline versus value.** Agents write a batch of tests and then make them pass, whatever the prompt says.
+He accepts that: tests written first still force testable code. Impose the value (covered, decoupled code),
+not the human ritual.
+
+**Counter-view.** Dave Thomas rejects strict TDD here: small mechanical steps wander, and with an agent you
+make the same mistakes faster. He prefers to build a throwaway prototype, learn from it, and restart
+([Code for Thought, 2026](https://www.youtube.com/watch?v=E4ewRTi66m8)).
+
 ---
 
 ## Acceptance Tests as Guardrails, Not Suggestions
