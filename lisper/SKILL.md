@@ -29,6 +29,8 @@ For another Lisp dialect, identify its implementation and consult its language m
 
 For Clojure/ClojureScript aggregation, merging, `reduce`/`fold`, empty collections, or partitioned/parallel summaries, read [Monoids](references/monoids.md). Check associativity and a natural identity before using partitioned reduction; prefer core functions over a new abstraction.
 
+For required map keys, `:keys!`, `:select`/`:excess`/`:missing`, `selector`, or passing data through without breaking on unknown keys, read [Checked keys and selection](references/checked-keys-and-selection.md) (Clojure 1.13, alpha in December 2026).
+
 ## Scheme implementation reference
 
 Use [Scheme Implementations — get.scheme.org](https://get.scheme.org/) to discover implementations and their reported R5RS, R6RS, or R7RS support. It includes CHICKEN, Chez, Chibi, Gambit, Gauche, Guile, MIT/GNU Scheme, Racket, and others.

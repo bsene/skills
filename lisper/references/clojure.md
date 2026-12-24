@@ -51,7 +51,7 @@ For `.clj` code, prefer the official Clojure CLI and `deps.edn` for a new projec
 
 - Give each file a namespace and use `:require` aliases (`[my.app.orders :as orders]`) to make a function's origin clear. Avoid broad `:refer` imports outside narrowly justified cases.
 - Use `clojure.test` for focused behavior checks: name the behavior with `deftest`, state outcomes with `is`, and add a `testing` label when it makes failures clearer. Test pure transformations directly; test I/O through a thin adapter.
-- Validate untrusted input at its boundary with an explicit predicate or `clojure.spec.alpha`; return or report data that identifies the bad field. Do not spread validation checks throughout downstream transformations.
+- Validate untrusted input at its boundary with an explicit predicate or `clojure.spec.alpha`; return or report data that identifies the bad field. Do not spread validation checks throughout downstream transformations. On Clojure 1.13+, `:keys!` and `:missing` cover missing keys ([checked keys and selection](checked-keys-and-selection.md)).
 - Use `ex-info` with useful `ex-data` for expected domain failures; preserve causes when wrapping exceptions.
 
 ### State, polymorphism, and metaprogramming
@@ -116,7 +116,7 @@ For the full list of compiler options (`:optimizations`, `:target`, `:main`, `:n
 - **Immutability and pure functions first.** Reach for persistent data structures (maps, vectors, sets) and pure transformations over mutable state, `atom`s, or `set!`. Only use an `atom`/`volatile!` for genuine local mutable state (e.g. component-local UI state), not as a default variable substitute.
 - **Data over classes.** Model domain data as plain maps/records rather than JS-style classes with methods, unless polymorphism genuinely calls for `defprotocol`/`deftype`/`defrecord` or a JS class is required at an interop boundary (e.g. a React component).
 - **Sequence/threading idioms over loops.** Prefer `map`/`filter`/`reduce`/`keep`/`for` and `->`/`->>` threading over `for`/`while`-style imperative loops, index juggling, or manual accumulation. This is a style preference, not a stack-safety rule: `loop`/`recur` is the _correct_ (not just a perf-justified) choice for genuinely tail-recursive, scalar-producing logic — see Recursion above — reach for a transient only when profiling justifies it.
-- **Destructuring over manual accessors.** Use `let`/fn-arg destructuring (`{:keys [...]}`, `[a b & rest]`) instead of repeated `(get m :k)` or positional indexing.
+- **Destructuring over manual accessors.** Use `let`/fn-arg destructuring (`{:keys [...]}`, `[a b & rest]`) instead of repeated `(get m :k)` or positional indexing. On Clojure 1.13+, state required keys there too: see [checked keys and selection](checked-keys-and-selection.md).
 - **Small composed functions over long procedural bodies.** Break logic into small, named, testable functions and compose them, rather than one large function with sequential mutation-heavy steps.
 - **Idiomatic control flow.** Prefer `cond`/`case`/`condp` and `when`/`if-let`/`when-let` over nested `if`s or JS-style early-return chains; prefer `^:async`/`await` or `core.async` (per the async section above) over manual `.then` chains.
 - **Namespaced keywords and data-driven design** where they fit naturally (e.g. `:person/name` in shared/library code) rather than plain strings for map keys.
