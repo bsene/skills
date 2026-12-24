@@ -30,6 +30,17 @@ la vidéo, il demande à l'agent de pousser sur la branche principale, à retire
 - **Contrôler juste au-dessus du code** : partitionnement, sens des dépendances, isolation de ce
   qui change souvent. Martin inspecte un diagramme généré depuis le code et fait déplacer les
   éléments par l'agent.
+- **Un outil, pas une consigne** : une règle placée dans le prompt s'efface quand le contexte grossit ou que
+  l'agent se concentre. Un programme qui répond oui ou non, lui, ne s'oublie pas. Prompt initial minimal,
+  contrôles après coup ([Martin et Pocock](https://www.youtube.com/watch?v=zcLPGC-tvgk)).
+- **Dépendances déclarées** : un petit fichier dit quel module peut dépendre de quel autre ; un outil échoue
+  avec un diagnostic, et l'agent inverse la dépendance ou coupe le module
+  ([Martin](https://www.youtube.com/watch?v=rNdfQ6mRXAQ)).
+- **Un seuil respecté n'est pas une bonne conception** : pour faire baisser la complexité, l'agent extrait des
+  méthodes privées et laisse la classe énorme. Contrôler aussi la taille des modules.
+- **Interroger au lieu de lire** : demander les modules, leurs dépendances, le trajet des données, puis
+  contester. L'agent critique bien son code quand on le lui demande, jamais de lui-même
+  ([Martin](https://www.youtube.com/watch?v=RxxxGkFIUJ0)).
 - **La discipline est une décision d'équipe** : on suit les règles jusqu'à décider ensemble d'en
   changer. L'agent n'est responsable de rien ; un humain signe.
 
@@ -38,6 +49,11 @@ la vidéo, il demande à l'agent de pousser sur la branche principale, à retire
 Martin a construit pendant des mois une chaîne d'agents (spec, code, revue, architecture), puis
 s'en est détourné : inefficace, et il ne s'en était pas servi pour construire la chaîne elle-même.
 Un seul agent bien contraint lui suffisait.
+
+À l'automne 2026, il précise : un agent seul finit en un tiers du temps, sans différence de qualité visible
+([septembre](https://www.youtube.com/watch?v=DGMhbBfbkFE)) ; sa chaîne prenait une à deux heures là où un
+modèle récent rendait mieux en cinq minutes ([octobre](https://www.youtube.com/watch?v=506-GpafMko)). Il
+s'agit de petits projets personnels, sans mesure publiée.
 
 - Comparer la chaîne à **un seul agent avec les mêmes capteurs** avant de l'adopter.
 - Retester à chaque nouveau modèle : une contrainte utile hier peut être un frein aujourd'hui.
@@ -93,6 +109,28 @@ Règle praticable : **lire par défaut, s'éloigner zone par zone**, quand on pe
 réduit le risque (architecture stable, tests éprouvés, changement répétitif). Une PR de 50 000
 lignes est un symptôme du processus, pas un besoin métier. Pour une grosse migration mécanique,
 valider la **procédure** (en binôme ou en vidéo) plutôt que chaque ligne (Myers).
+
+## Que déléguer : rituels, tactiques, valeurs (Dave Thomas)
+
+Grille de sa conférence à [GOTO Copenhagen 2026](https://www.youtube.com/watch?v=qIHmC_hohSY) :
+
+| Niveau       | Nature                                     | Qui                                                   |
+| ------------ | ------------------------------------------ | ----------------------------------------------------- |
+| **Rituel**   | Procédure toujours identique               | L'agent, avec un second agent critique                |
+| **Tactique** | Approche choisie pour un problème          | L'humain et l'agent ensemble                          |
+| **Valeur**   | Jugement : pourquoi, pour qui, à quel prix | L'humain seul ; l'agent ne subit pas les conséquences |
+
+- **Classer par « pourquoi ? »** : répéter la question jusqu'à ce qu'une personne apparaisse dans la réponse.
+  Avant, c'est une tactique ; là, c'est une valeur. Le niveau dépend de l'expérience de chacun.
+- **Interrompre à l'intuition** : quand quelque chose cloche dans le flux, arrêter, puis chercher pourquoi. Si
+  la raison revient, elle devient une règle ou un contrôle.
+- **Cette intuition s'acquiert en écrivant du code.** Martin propose de traiter un débutant comme un agent
+  pendant quelques mois (mêmes tâches, mêmes outils de contrôle) avant de lui en confier un
+  ([entretien](https://www.youtube.com/watch?v=zcLPGC-tvgk)). Piste non éprouvée, de son propre aveu.
+- **Écrire pour le prochain agent** : lors d'essais de Thomas avec Claude, fonctions courtes et noms longs et
+  parlants aidaient, comme pour un humain ; un commentaire par fonction et par module aussi, ce qu'il juge
+  inutile pour un humain ([entretien](https://www.youtube.com/watch?v=-rGMJdbH-yA)). Expérience
+  personnelle, non publiée.
 
 ## Qualité du contexte : CAFE(S)
 

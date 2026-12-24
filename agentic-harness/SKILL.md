@@ -20,7 +20,7 @@ Randal Schwartz ([gist](https://gist.github.com/RandalSchwartz/598a1f2b5760a23c1
 
 Pour aller plus loin : [vérification et contexte](references/verification-and-context.md)
 (CRAP et mutation testing, usine logicielle, livrer sans validation humaine, désaccord sur la
-relecture, grille CAFE(S), dette cognitive et d'intention).
+relecture, grille CAFE(S), rituels/tactiques/valeurs, dette cognitive et d'intention).
 
 ## Principe central
 
