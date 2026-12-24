@@ -121,3 +121,21 @@ end with `nil`. `cljd.flutter.alpha` and `alpha2` are deprecated, so use `cljd.f
   the alias's `:dart-test-args`.
 - **Samples:** the repo's `samples/` folder ports many Flutter cookbook recipes. Check there
   before inventing interop.
+
+## Mutation testing
+
+[cljd-mutant](https://github.com/bsene/cljd-mutant) changes one `.cljd` form at a time in a copy of the
+project, runs the tests, and lists the changes they miss. Use it rather than running dart_mutant on
+`lib/cljd-out`, where most mutants land in compiler plumbing. Copy the `:mutant` alias from its README,
+then:
+
+```sh
+clj -M:mutant acme.price --dry-run    # list the mutants first: each one costs a full test run
+clj -M:mutant acme.price --min 80     # exit 1 below 80%
+clj -M:mutant --since main            # only code changed on this branch
+```
+
+- The tests must already pass, and `rsync` must be installed.
+- If every mutant in a namespace survives, probably no test reaches it. Write one test that does before
+  studying individual survivors.
+- Skip survivors that only change appearance, such as `.bold true` → `.bold false`.
