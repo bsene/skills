@@ -1,7 +1,7 @@
 # Vérifier sans tout relire, soigner le contexte
 
 Synthèse de conférences et d'entretiens de la chaîne
-[Aviator](https://www.youtube.com/@Aviator-Co) (podcast Hangar DX, 2026). Aviator vend une
+[Aviator](https://www.youtube.com/@Aviator-Co) (podcast Hangar DX, 2026), sauf mention. Aviator vend une
 plateforme de vérification du code généré : ses chiffres et son « la revue est morte » sont à
 lire avec ce biais. Les seuils cités sont des retours d'expérience, pas des normes.
 
@@ -11,9 +11,18 @@ Trois contraintes ([entretien](https://www.youtube.com/watch?v=5kCISBJwoZo)) :
 
 1. **Tests unitaires** : comptabilité en partie double, l'agent doit tout dire deux fois.
 2. **CRAP** : combine complexité cyclomatique et couverture ; explose quand une fonction
-   complexe n'est pas testée. Il est passé d'un seuil de 4 à 6, puis environ 12.
+   complexe n'est pas testée. Il est passé d'un seuil de 4 à 6, puis environ 12 ; son skill
+   publié fixe **moins de 10**. À couverture complète, le score égale le nombre de chemins : une
+   fonction de 10 chemins ou plus doit donc être découpée, aucun test ne la rattrape.
 3. **Mutation testing** : la couverture dit ce qui est exécuté, pas ce qui est vérifié. L'agent
    tue les mutants survivants, sauf ceux qui ne peuvent ou ne doivent pas l'être.
+
+Son skill pour Claude Code ajoute un contrôle de **duplication** : supprimer tout couple de blocs
+dont la similarité atteint 0,8, même après renommage
+([présentation par Bitwise AI](https://www.youtube.com/watch?v=s6f5mX4pC7Y)). Un score élevé
+signale un candidat : garder la règle de trois avant d'extraire. Aucun gain mesuré n'est publié, et
+ces outils relancent souvent les tests (temps, tokens). Lire le skill avant de l'installer : selon
+la vidéo, il demande à l'agent de pousser sur la branche principale, à retirer ici.
 
 - **Régler un seuil sur la confusion de l'agent** : quand il casse des tests ou une autre partie
   du système, resserrer ; sinon, on peut relâcher. Contrepartie assumée : du code pensé pour des
