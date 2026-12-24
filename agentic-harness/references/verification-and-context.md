@@ -132,6 +132,44 @@ Grille de sa conférence à [GOTO Copenhagen 2026](https://www.youtube.com/watch
   inutile pour un humain ([entretien](https://www.youtube.com/watch?v=-rGMJdbH-yA)). Expérience
   personnelle, non publiée.
 
+## Donner prise à l'agent (José Valim)
+
+Du créateur d'Elixir ([GOTO 2025](https://www.youtube.com/watch?v=VZcDxkFj_9E)). Il vend Tidewave, un agent intégré
+au navigateur : sa préférence pour les environnements intégrés est à lire avec ce biais.
+
+- **AGENTS.md par l'observation** : noter l'erreur vue deux fois, et ce que le modèle ignore de la version utilisée.
+  Ne pas lui expliquer un framework qu'il connaît. L'équipe Phoenix a généré une centaine d'applications pour
+  repérer les erreurs récurrentes avant d'écrire le sien.
+- **Une seule commande de fin de tâche**, pour les humains comme pour l'agent : format corrigé
+  automatiquement, lint, tests, sécurité.
+- **L'agent vérifie là où le résultat se voit** : navigateur, base de données, REPL, logs. Sinon il annonce « fini »
+  et c'est l'humain qui découvre l'exception.
+- **Moins de MCP, plus de code** : une CLI, la doc et les sources déjà installées donnent la bonne version sans
+  nouvelle couche.
+- **Trois accès à ne jamais réunir** (« lethal trifecta », Simon Willison) : données privées, contenu non fiable,
+  communication vers l'extérieur. Un message d'erreur ou un identifiant saisi par un utilisateur est déjà du contenu
+  non fiable. Retirer au moins un des trois, par exemple le réseau avec un bac à sable.
+- **Ce qui aide l'humain aide l'agent** : messages d'erreur clairs, doc accessible par commande, état explicite,
+  API stables ([entretien](https://www.youtube.com/watch?v=2zkDtgLeU14)). Son avis, pas une mesure : il précise que
+  personne ne sait vraiment pourquoi un langage réussit mieux qu'un autre.
+- **Tout ne se délègue pas** : plus de 80 % de son code pour une application web, presque rien sur le système de
+  types. Sur une petite bibliothèque, il a fini avant l'agent, avec quatre fois moins de code
+  ([ElixirConf EU 2026](https://www.youtube.com/watch?v=Ay-gnCqDw9o)).
+
+## Outil ou automatisation ? (Rich Hickey)
+
+Dans un [texte d'octobre 2026](https://gist.github.com/richhickey/a2e19ef3f6f69ca0cca617a8a0da2268), le créateur de
+Clojure soutient qu'un LLM n'est pas un outil. Un outil se manie avec contrôle et retour immédiat, et ce retour
+construit l'expertise. Une automatisation sert à **éviter** le travail. La position est tranchée et contestée, mais elle
+donne deux questions utiles avant de déléguer :
+
+1. Est-ce un travail que je veux éviter, ou un travail qui m'apprend quelque chose ? Garder le second.
+2. Qui contrôle le résultat, puisque je ne contrôle plus le geste ? Sans réponse, ne pas déléguer.
+
+Il rappelle aussi que le temps passé avec un robot est pris sur les échanges entre personnes, qui forment les moins
+expérimentés comme celui qui explique
+([Clojure/Conj 2025](https://www.youtube.com/watch?v=MLDwbhuNvZo)).
+
 ## Qualité du contexte : CAFE(S)
 
 Grille présentée par Brian Houck et Max Kanat-Alexander
