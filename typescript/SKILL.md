@@ -7,7 +7,8 @@ description: >
   TRIGGER when: TS/JS code; discriminated unions, generics, narrowing, any vs unknown; Zod
   parse/safeParse; Result types; readonly, `as const`, modules; destructuring, optional
   chaining; pipe/compose/currying; unit tests, mock vs stub; Deno (deno.json, permissions,
-  JSR, Deno.serve, Node-to-Deno migration); or "is this idiomatic JS/TS".
+  JSR, Deno.serve, Node-to-Deno migration); TypeScript interview questions or mock interview;
+  or "is this idiomatic JS/TS".
 
   DO NOT USE for advanced generic/conditional/mapped types or compiler-error puzzles
   (`typescript-magician`), class/SOLID design (`object-oriented-programming`), or
@@ -39,6 +40,7 @@ Read its agent instructions and configuration before changing tooling or introdu
 → **ES features by edition** (ES2015–ES2025 additions, modern replacements, `target`/`lib` guidance) → [references/es-features-by-edition.md](references/es-features-by-edition.md)
 → **Domain modeling** (workflows as pipelines, state machines by type, Result errors, DTO boundaries, persistence at the edges) → [references/domain-modeling-functional.md](references/domain-modeling-functional.md)
 → **TS language gaps** (variance, overloads, assertion functions, module resolution, type-driven design) → [references/ts-language-gaps.md](references/ts-language-gaps.md)
+→ **Interview prep** (50 questions with 2026 answers, drills, mock interview) → [fundamentals and what changed through TypeScript 7.1](references/interview-prep.md), [core topics](references/interview-prep-core.md), [advanced topics and type-challenges exercises](references/interview-prep-advanced.md)
 → **Deno runtime** (runtime sunset notice; maintain existing projects only: configuration, permissions, dependencies, HTTP, tests, Node compatibility) → [references/deno.md](references/deno.md)
 → **Design patterns** (Strategy, Factory, Builder, Decorator, Mixin…) → `object-oriented-programming` skill
 → **SOLID principles** (SRP, OCP, LSP, ISP, DIP) → `object-oriented-programming` skill
@@ -155,7 +157,15 @@ export function toDomain(dto: UserDTO): User {
 
 ## Benchmark
 
-This router has no scenario of its own. Gate data lives in the leaf footers:
+Scenario: `.benchmarks/scenarios/typescript-004-interview-answers.md` · Run: 2026-12-25, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-25-typescript-interview/out/typescript-004-interview-answers.*`
+
+| Model                    | Without | Previous skill | With | Delta vs without |
+| ------------------------ | ------- | -------------- | ---- | ---------------- |
+| deepseek-v4.1-flash-1214 | 57%     | 71%            | 100% | +43%             |
+
+> **PASS (run 2026-12-25)**. Only the current skill reliably covers `strict` by default since 6.0, the released Go compiler, and upgrading through 6.0. Scenario `typescript-003-router`: 100% with the previous and current skill (3 runs each), unchanged.
+
+Other gate data lives in the leaf footers:
 
 - `type-system/SKILL.md` → `## Benchmark` (scenarios `typescript-001` PASS and `typescript-002` SOFT PASS, run 2026-08-31).
 - `composition/SKILL.md` → `## Benchmark` (scenario `composing-software-001`, run 2026-08-31, PASS).
