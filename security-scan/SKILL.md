@@ -3,7 +3,7 @@ name: security-scan
 description: >
   Security review of a repo or diff using Trivy (vulnerabilities, secrets, misconfigurations, licenses) and ggshield (GitGuardian secret scanning).
 
-  TRIGGER when: security review, security scan, audit dependencies, find leaked secrets/credentials/API keys, CVE check, scan Dockerfile/Terraform/Kubernetes manifests, scan container image, pre-release or pre-commit security gate, mentions trivy or ggshield, audit a CI/CD pipeline (GitHub Actions, GitLab CI), supply chain security, pin actions, pull_request_target, masked secrets.
+  TRIGGER when: security review, security scan, audit dependencies, find leaked secrets/credentials/API keys, CVE check, scan Dockerfile/Terraform/Kubernetes manifests, scan container image, pre-release or pre-commit security gate, mentions trivy or ggshield, audit a CI/CD pipeline (GitHub Actions, GitLab CI), supply chain security, pin actions, pull_request_target, masked secrets, poisoned repository, malicious agent config or hooks (.claude, .cursor, .mcp.json), npm/pnpm worm, minimum release age.
   DO NOT USE for manual code-level vulnerability review (use the built-in security-review) or pentesting.
 ---
 
@@ -25,7 +25,7 @@ Two tools, two jobs: **Trivy** = vulns, misconfig, secrets in files/images. **gg
 
 ## Rules
 
-- A leaked secret is compromised even if deleted from HEAD: **rotate first**, then clean history. Never print the secret value in the report.
+- A leaked secret is compromised even if deleted from HEAD: **rotate first**, then clean history. Exception: if malware ran on the machine, follow the [compromised-machine order](references/poisoned-repos-and-agents.md#compromised-machine-order-matters) before revoking. Never print the secret value in the report.
 - Empty Trivy table (`-` columns) means nothing scannable was found, not proof of safety (e.g. no lockfiles → no vuln scan). Say so.
 - Suppress false positives only with a reason: `.trivyignore` (CVE id + comment) or `.gitguardian.yaml` (`ggshield secret ignore --last-found`).
 - Do not paste scanner output containing secrets into commits, PRs, or issues.
@@ -39,7 +39,19 @@ Two tools, two jobs: **Trivy** = vulns, misconfig, secrets in files/images. **gg
 
 Scanners do not see pipeline design flaws. When the target includes `.github/workflows/`, `.gitlab-ci.yml`, Kubernetes Secrets or Terraform state, also apply [ci-supply-chain](references/ci-supply-chain.md): masked ≠ protected, pin by SHA/digest, least-privilege tokens, pwn requests, scan the toolchain itself.
 
+When the target includes agent settings (`.claude/`, `.cursor/`, `.gemini/`, `.vscode/`, `.mcp.json`), a JavaScript lockfile, published releases, an MCP server, or a suspected compromise, apply [poisoned-repos-and-agents](references/poisoned-repos-and-agents.md): review agent config as code, delay new package versions, and check the machine before revoking tokens.
+
 ## Docs
 
 - Trivy: https://trivy.dev/
 - ggshield: https://docs.gitguardian.com/ggshield-docs/
+
+## Benchmark
+
+Scenario: `.benchmarks/scenarios/security-scan-001-poisoned-pull.md` · Run: 2026-12-25, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-25-deepseek-v4.1-flash/out/security-scan-001-poisoned-pull.*`
+
+| Model                    | Without | Previous skill | With | Delta vs without |
+| ------------------------ | ------- | -------------- | ---- | ---------------- |
+| deepseek-v4.1-flash-1214 | 57%     | 57%            | 100% | +43%             |
+
+> **PASS (run 2026-12-25)**. Only the current skill checks the machine before revoking, stops `claude -p` loading repository settings, and spots that pnpm 10.14 ignores `minimumReleaseAge`.
