@@ -151,3 +151,5 @@ Scenario: `.benchmarks/scenarios/golang-web-001-handler-audit.md` · Run: 2026-0
 | claude-haiku-4-5  | 100%    | 100% | +0%   |
 
 > **NEUTRAL (run 2026-08-31)**. All models 100% with and without — handler-audit criteria at ceiling. Gate per `.agents/skills/skill-optimizer/rules/release-gates.md`.
+
+> **NEUTRAL**. Run 2026-12-24 with `deepseek/deepseek-v4.1-flash-1214`, 3 runs per condition: 100% → 100%.

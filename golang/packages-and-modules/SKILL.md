@@ -128,3 +128,5 @@ Scenario: `.benchmarks/scenarios/golang-packages-and-modules-001-module-mechanic
 | claude-haiku-4-5  | 100%    | 100% | +0%   |
 
 > **NEG (run 2026-08-31)**. Opus −17 (100→83): MVS version selection missed. The MVS rule was added above on 2026-10-01; this historical result still needs a re-run. Gate per `.agents/skills/skill-optimizer/rules/release-gates.md`.
+
+> **NEUTRAL**. Run 2026-12-24 with `deepseek/deepseek-v4.1-flash-1214`, 3 runs per condition: 100% → 100%. The earlier version-selection miss did not reappear.

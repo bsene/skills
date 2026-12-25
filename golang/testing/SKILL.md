@@ -109,12 +109,13 @@ for _, tt := range tests {
 
 ## Anti-patterns
 
-| Anti-pattern                         | Problem                          | Fix                                                 |
-| ------------------------------------ | -------------------------------- | --------------------------------------------------- |
-| Testing implementation, not behavior | Tests break on refactor          | Assert on outputs, not internal state               |
-| Excessive mocking                    | Mocks pass while real code fails | Use interfaces + fakes; integration-test boundaries |
-| No `t.Helper()` in helpers           | Error points to wrong line       | Add `t.Helper()` as first line                      |
-| Benchmark without `b.ResetTimer()`   | Setup time skews results         | Call `b.ResetTimer()` after setup                   |
+| Anti-pattern                         | Problem                          | Fix                                                                                                                 |
+| ------------------------------------ | -------------------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| Testing implementation, not behavior | Tests break on refactor          | Assert on outputs, not internal state                                                                               |
+| Excessive mocking                    | Mocks pass while real code fails | Use interfaces + fakes; integration-test boundaries                                                                 |
+| Mocking the SQL driver or ORM        | Real query bugs stay hidden      | Run queries on the real engine (container or local); fake the business-level interface to test timeouts and retries |
+| No `t.Helper()` in helpers           | Error points to wrong line       | Add `t.Helper()` as first line                                                                                      |
+| Benchmark without `b.ResetTimer()`   | Setup time skews results         | Call `b.ResetTimer()` after setup                                                                                   |
 
 ---
 
@@ -137,3 +138,5 @@ Scenario: `.benchmarks/scenarios/golang-testing-001-table-driven.md` · Run: 202
 | claude-haiku-4-5  | 100%    | 100% | +0%   |
 
 > **NEUTRAL (run 2026-08-31)**. All models 100% with and without — table-driven tests are default behavior at this task size. Gate per `.agents/skills/skill-optimizer/rules/release-gates.md`.
+
+> **PASS**. Run 2026-12-24 with `deepseek/deepseek-v4.1-flash-1214`, 3 runs per condition: 83% → 100%.

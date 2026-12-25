@@ -31,6 +31,7 @@ Before approving any goroutine-spawning code, confirm all of these:
 5. **Errors** — propagate goroutine errors and cancel siblings with **`errgroup.Group`**; don't silently drop them.
 6. **Loop-variable capture** — pre-Go 1.22, a goroutine closing over a `range` variable captures the _shared_ var. See [Closures](../references/functions-methods-pointers.md#closures) for the pin fix and Go 1.22+ per-iteration scoping.
 7. **No shared mutable state** without a `sync.Mutex`/atomic — and prove it with **`go test -race ./...`**.
+8. **Lock choice** — for a short critical section (a map lookup, a counter) use a plain **`sync.Mutex`**, not `sync.RWMutex`. With frequent writes, `RWMutex` can collapse while CPU is still free. If you see that, swap in `Mutex` first and measure; shard or use atomics only if that is not enough. Read [Sync & Context](references/sync-context.md#syncmutex--syncrwmutex) for the known Go issue.
 
 ---
 
@@ -126,10 +127,10 @@ default:
 
 ## Read On Demand
 
-| Read When                                                                    | File                                                       |
-| ---------------------------------------------------------------------------- | ---------------------------------------------------------- |
-| Goroutine lifecycle, channel patterns, fan-in/fan-out, pipeline, worker pool | [Goroutines & Channels](references/goroutines-channels.md) |
-| sync.Mutex, WaitGroup, Once, sync.Map, context, errgroup, -race flag         | [Sync & Context](references/sync-context.md)               |
+| Read When                                                                       | File                                                       |
+| ------------------------------------------------------------------------------- | ---------------------------------------------------------- |
+| Goroutine lifecycle, channel patterns, fan-in/fan-out, pipeline, worker pool    | [Goroutines & Channels](references/goroutines-channels.md) |
+| sync.Mutex, RWMutex stalls, WaitGroup, Once, sync.Map, context, errgroup, -race | [Sync & Context](references/sync-context.md)               |
 
 ---
 
@@ -144,3 +145,5 @@ Scenario: `.benchmarks/scenarios/golang-concurrency-001-goroutine-leak.md`
 | claude-haiku-4-5  | 50%     | 78%  | +28%  |
 
 > **PASS** (run 2026-06-25, N=3 averages). First pass was NEUTRAL (zero lift) — the leak/race/errgroup guidance was buried in tables. After front-loading the **"Reviewing concurrent Go — check every time"** checklist, the skill lifts every model — haiku 50→78 (+28). Imperative top-level checklist > buried table for salience (per `activation-design`). Gate per `.agents/skills/skill-optimizer/rules/release-gates.md`.
+
+> **PASS (run 2026-12-24, `deepseek/deepseek-v4.1-flash-1214`, 3 runs without, 6 with)**. `golang-concurrency-001`: 78% → 94%. `golang-concurrency-002-rwmutex-stall`: 44% → 94%. In the first pass the second scenario reached only 56%, because the model did not open `sync-context.md`; checklist item 8 fixed that.

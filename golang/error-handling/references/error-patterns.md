@@ -157,6 +157,10 @@ Each layer adds its own context. The chain reads like a stack trace but with bus
 - Initialization failures in `main()` that make the program useless
 - **Never** for expected runtime errors (network, I/O, user input)
 
+**`MustX` functions** panic instead of returning an error. Use them for constant input, in package variables, `init` or tests: `var re = regexp.MustCompile("^a+$")`. For anything from a user or a file, call the version that returns an error.
+
+**A published function without an `error` result now has a failure case?** Do not add a silent panic. In order: make the case valid (a no-op, or replace the old value); otherwise add a new function that returns an error and mark the old one `// Deprecated:`. Changing the signature breaks callers, but at least at compile time.
+
 ### Recover Pattern
 
 ```go

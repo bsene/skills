@@ -116,3 +116,5 @@ Scenario: `.benchmarks/scenarios/golang-router-001-idiomatic.md` · Run: 2026-08
 | claude-haiku-4-5  | 67%     | 83%  | +16%  |
 
 > **PASS (run 2026-08-31)**. Over-broad-'simplicity' regression cleared after the intro edit ('idioms ARE the clarity', wf_9a5588bc): opus's lost `defer f.Close()` criterion is back with-skill on all models. Supersedes the 2026-06-26 NEUTRAL run. Gate per `.agents/skills/skill-optimizer/rules/release-gates.md`.
+
+> Run 2026-12-24 with `deepseek/deepseek-v4.1-flash-1214`, 3 runs per condition: `golang-router-001` 100% → 100% (**NEUTRAL**); `golang-002-tls-order` 22% → 100% (**PASS**).

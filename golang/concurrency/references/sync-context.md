@@ -27,7 +27,8 @@ func (c *Cache) Set(key string, item Item) {
 **Rules:**
 
 - Always `defer Unlock()` immediately after `Lock()` — prevents forgetting unlock on early return
-- Use `RWMutex` when reads vastly outnumber writes
+- Start with `Mutex`. Use `RWMutex` only when reads vastly outnumber writes **and** the locked section is long enough to matter; confirm with a benchmark under load
+- Short sections with frequent writes can collapse on `RWMutex` while CPU is still free: the woken writer waits about 60µs for a processor, still holding the lock ([go#83472](https://github.com/golang/go/issues/83472)). Fixed on Go's main branch in December 2026, not in 1.27.5. `Mutex` does not stall
 - Never copy a mutex (pass by pointer, embed by value only in structs used by pointer)
 
 ---

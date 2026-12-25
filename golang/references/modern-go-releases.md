@@ -42,5 +42,7 @@ Run `go fix ./...` (modernizers, Go 1.26+) to apply many of these automatically.
 - **Nil-check fix (1.25)**: using a result before checking `err` now panics correctly.
 - **`ServeMux` redirects (1.26)**: trailing-slash redirects use 307, not 301.
 - **HTTP/1 body drain on close (1.27)**: improves connection reuse; keep `defer resp.Body.Close()`.
-- **Stay on supported patches**: 1.26.9 and 1.27.2 (2026-10-08) carry security fixes for `crypto/tls`, `net/http`, `html/template`, `os`.
+- **Stay on supported patches**: 1.27.5 and 1.26.12 (2026-12-08) carry security fixes for `mime`, `mime/multipart` and `net/http` (1.27.5 also for `encoding/json`). Check [the release history](https://go.dev/doc/devel/release) for newer ones.
+- **TLS key exchange order changed in a patch (1.27.5, 1.26.12)**: P-384 and P-521 now come before X25519 and P-256, whatever `go.mod` says. Hybrid post-quantum groups stay first. Leave `CurvePreferences` unset to get this default. If a peer breaks, `GODEBUG=tlsdemote256ecc=0` restores the old order while you fix it ([GODEBUG history](https://go.dev/doc/godebug)).
+- **`filepath.IsLocal` accepts NUL bytes**: `IsLocal("..\x00/a")` is true. Go's own file calls then fail with `EINVAL`, but cgo or another program may cut the path at the NUL. Reject NUL first if the path leaves Go.
 - **Experimental, do not recommend for production**: `simd`, `simd/archsimd`, `runtime/secret`.

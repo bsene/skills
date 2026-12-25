@@ -137,3 +137,5 @@ Scenario: `.benchmarks/scenarios/golang-types-and-interfaces-001-consumer-interf
 | claude-haiku-4-5  | 100%    | 100% | +0%   |
 
 > **SOFT PASS (run 2026-08-31)**. Opus/sonnet +17; haiku at ceiling. Consumer-side interface definition is half-default already. Gate per `.agents/skills/skill-optimizer/rules/release-gates.md`.
+
+> **PASS**. Run 2026-12-24 with `deepseek/deepseek-v4.1-flash-1214`, 3 runs per condition: 67% → 94%.

@@ -45,6 +45,16 @@ go build -gcflags='-m=2' ./...   # why
 - Common escape triggers: storing in an interface, calling through a function value or variable that the compiler can't resolve, sending a pointer on a channel, capturing it in a goroutine closure, and slices whose size is unknown at compile time.
 - Upgrades to Go can move allocations in both directions. Re-run benchmarks after bumping the toolchain.
 
+## Bounds Checks
+
+Only for a hot loop that a CPU profile points to:
+
+```bash
+go build -gcflags='-d=ssa/check_bce/debug=1' ./...   # lists the bounds checks that remain
+```
+
+For two slices walked together, `b = b[:len(a)]` before `for i := range a` replaces one check per iteration with a single check. Check `len(b) >= len(a)` first: the slice expression only checks capacity, so a short `b` can panic or expose old data beyond its length. Keep it only if benchstat shows a gain.
+
 ## Allocation Habits
 
 - **Hoist constant errors.** `errors.New("x")` inside a hot function allocates on every call. Make it a package-level sentinel, which also makes `errors.Is` work (see `error-handling/`).
