@@ -163,6 +163,33 @@ comparable weight. Don't obsess over exact percentages; just know all three coun
 
 ---
 
+## 8. Same word, two universes
+
+Kent Beck, [The Forest & The Desert](https://www.youtube.com/watch?v=YDaoNX8-YT4). Some teams assume
+scarcity and control (the desert), others assume there is enough and people want to do well (the forest).
+Both are coherent, so the same word can mean opposite things and each side hears bad faith.
+
+| Word           | Heard in the desert             | Heard in the forest                        |
+| -------------- | ------------------------------- | ------------------------------------------ |
+| Estimate       | A date to be held to            | A guess, useless if it changes no decision |
+| Metric         | A ranking of people             | A mirror for improving our own work        |
+| Accountability | Who takes the blame             | Giving an honest account of what happened  |
+| Status         | Exposure; green gets you raided | A check-in with peers                      |
+
+Applying it (coaching moves, not quotes from the talk):
+
+- **Diagnose before rewording.** If a reply seems absurd, ask what the word costs that person.
+- **Ask what the answer is for.** _"What will you decide with the date?"_ opens more than "we don't do
+  estimates".
+- **Say it in their terms.** To a budget holder, "refactoring" is a cost; "being able to add a country in
+  a day" is an option worth paying for.
+- **Name the trade** when someone wants the results without the conditions: _"We can give you a fixed
+  date or a fixed scope. Which matters more here?"_
+
+**Limit:** it is a lens, not a label. Calling a colleague "desert" ends the conversation.
+
+---
+
 ## Conclusion
 
 It's not the best ideas that win — it's the ones **communicated best**. That can feel unfair, but it's
