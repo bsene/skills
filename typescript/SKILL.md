@@ -157,7 +157,15 @@ export function toDomain(dto: UserDTO): User {
 
 ## Benchmark
 
-This router has no scenario of its own. Gate data lives in the leaf footers:
+Scenario: `.benchmarks/scenarios/typescript-004-interview-answers.md` · Run: 2026-12-25, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-25-typescript-interview/out/typescript-004-interview-answers.*`
+
+| Model                    | Without | Previous skill | With | Delta vs without |
+| ------------------------ | ------- | -------------- | ---- | ---------------- |
+| deepseek-v4.1-flash-1214 | 57%     | 71%            | 100% | +43%             |
+
+> **PASS (run 2026-12-25)**. Only the current skill reliably covers `strict` by default since 6.0, the released Go compiler, and upgrading through 6.0. Scenario `typescript-003-router`: 100% with the previous and current skill (3 runs each), unchanged.
+
+Other gate data lives in the leaf footers:
 
 - `type-system/SKILL.md` → `## Benchmark` (scenarios `typescript-001` PASS and `typescript-002` SOFT PASS, run 2026-08-31).
 - `composition/SKILL.md` → `## Benchmark` (scenario `composing-software-001`, run 2026-08-31, PASS).
