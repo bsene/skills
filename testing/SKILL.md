@@ -188,3 +188,11 @@ Scenario: `.benchmarks/scenarios/testing-001-agent-test-strategy.md` · Run: 202
 | claude-haiku-4-5  | 67%     | 100% | +33%  |
 
 > **PASS (run 2026-08-31)**. Opus and haiku +33; sonnet at ceiling. Gate per `.agents/skills/skill-optimizer/rules/release-gates.md`.
+
+Scenario: `.benchmarks/scenarios/testing-001-agent-test-strategy.md` · Run: 2026-12-24, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-24-deepseek-v4.1-flash/out/testing-001-agent-test-strategy.*`
+
+| Model                    | Without | With | Delta |
+| ------------------------ | ------- | ---- | ----- |
+| deepseek-v4.1-flash-1214 | 72%     | 94%  | +22%  |
+
+> **PASS (run 2026-12-24)**. Baselines never name the shifted trust signal (coverage, mutation testing, complexity).

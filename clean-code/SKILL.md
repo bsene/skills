@@ -115,6 +115,14 @@ Scenario: `.benchmarks/scenarios/clean-code-001-agent-code-review.md` · Run: 20
 
 > **PASS (run 2026-08-31)**. Opus +33 (67→100); sonnet +17 (83→100); haiku at ceiling. No regressions. Gate per `.agents/skills/skill-optimizer/rules/release-gates.md`.
 
+Scenario: `.benchmarks/scenarios/clean-code-001-agent-code-review.md` · Run: 2026-12-24, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-24-deepseek-v4.1-flash/out/clean-code-001-agent-code-review.*`
+
+| Model                    | Without | With | Delta |
+| ------------------------ | ------- | ---- | ----- |
+| deepseek-v4.1-flash-1214 | 61%     | 100% | +39%  |
+
+> **PASS (run 2026-12-24)**. Baselines miss the agent complexity budget and the stale comment.
+
 Scenario: `.benchmarks/scenarios/simple-001-root-cause-fix.md` · Run: 2026-08-31 · Log: `.benchmarks/runs/2026-08-31/simple-001-root-cause-fix.json`
 
 | Model             | Without | With | Delta |

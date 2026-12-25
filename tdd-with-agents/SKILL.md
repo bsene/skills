@@ -160,3 +160,11 @@ Scenario: `.benchmarks/scenarios/tdd-with-agents-001-test-first-plan.md` · Run:
 | haiku-5.5  | 33%     | 100% | +67%  |
 
 > **PASS (run 2026-12-07)**. Baselines accept the coverage target and the technical acceptance criteria.
+
+Scenario: `.benchmarks/scenarios/tdd-with-agents-001-test-first-plan.md` · Run: 2026-12-24, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-24-deepseek-v4.1-flash/out/tdd-with-agents-001-test-first-plan.*`
+
+| Model                    | Without | With | Delta |
+| ------------------------ | ------- | ---- | ----- |
+| deepseek-v4.1-flash-1214 | 39%     | 89%  | +50%  |
+
+> **PASS (run 2026-12-24)**. Weak spot: two runs in three did not say to delete a test that is already green when written.

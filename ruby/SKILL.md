@@ -46,3 +46,13 @@ end
 ## Authoritative reference
 
 For exact core-class/method behavior or anything version-sensitive, check the official Ruby reference manual at [docs.ruby-lang.org/en](https://docs.ruby-lang.org/en/) (or [/en/master](https://docs.ruby-lang.org/en/master/) for trunk) rather than relying on memory. For RSpec/FactoryBot API specifics, check rspec.info / RubyDoc.info. The reference file below repeats the pointer relevant to its own domain.
+
+## Benchmark
+
+Scenario: `.benchmarks/scenarios/ruby-001-collection-query.md` · Run: 2026-12-24, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-24-deepseek-v4.1-flash/out/ruby-001-collection-query.*`
+
+| Model                    | Without | With | Delta |
+| ------------------------ | ------- | ---- | ----- |
+| deepseek-v4.1-flash-1214 | 100%    | 93%  | -7%   |
+
+> **No measurable gain (run 2026-12-24)**. The baseline is at ceiling; one run in three did not skip empty emails. Does not cover `when-not-to-write-a-class.md`.

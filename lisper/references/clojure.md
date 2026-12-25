@@ -144,3 +144,11 @@ Scenario: `.benchmarks/scenarios/clojure-001-async-await.md` · Run: 2026-08-31 
 | claude-haiku-4-5  | 100%    | 100% | +0%   |
 
 > **PASS (run 2026-08-31)**. Salience re-run (✅/❌ `^:async`-placement pair added to the Async section, wf_9a5588bc): sonnet's arg-vector typo cleared (+17); gains on all models. The prior single-run sonnet −17 was a salience gap, not noise. Gate per `.agents/skills/skill-optimizer/rules/release-gates.md`.
+
+Scenario: `.benchmarks/scenarios/clojure-001-async-await.md` · Run: 2026-12-24, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-24-deepseek-v4.1-flash/out/clojure-001-async-await.*`
+
+| Model                    | Without | With | Delta |
+| ------------------------ | ------- | ---- | ----- |
+| deepseek-v4.1-flash-1214 | 72%     | 100% | +28%  |
+
+> **PASS (run 2026-12-24)**, on the merged `lisper` skill. Does not cover the Clojure 1.13 reference.

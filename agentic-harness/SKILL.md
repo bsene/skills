@@ -206,3 +206,11 @@ Scenario: `.benchmarks/scenarios/agentic-harness-001-overnight-agents.md` · Run
 | haiku-5.5  | 66%     | 100% | +34%  |
 
 > **PASS (run 2026-12-07)**. Baselines miss calibration-before-skipping-review and the full sensor set / per-context concurrency limit.
+
+Scenario: `.benchmarks/scenarios/agentic-harness-001-overnight-agents.md` · Run: 2026-12-24, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-24-deepseek-v4.1-flash/out/agentic-harness-001-overnight-agents.*`
+
+| Model                    | Without | With | Delta |
+| ------------------------ | ------- | ---- | ----- |
+| deepseek-v4.1-flash-1214 | 44%     | 94%  | +50%  |
+
+> **PASS (run 2026-12-24)**. One run in three left out the conditions for stopping code review.
