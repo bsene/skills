@@ -8,10 +8,17 @@ Every coding assistant is broad by default; to be sharp on a specific craft you 
 
 **Install → describe your problem → get a tailored workflow.** No manual loading, no configuration.
 
+Not sure which ones you need? Install the router, then run `/setup-agentic` in your project:
+
+```sh
+npx skills add bsene/skills --skill setup-agentic
+```
+
 ## Available skills
 
 | Why?                                      | Skill                                                                                                                                                                                                                          | What it does in 7 words                                                                                                      |
 | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------- |
+| Set up your project with these skills     | [setup-agentic](/skills/setup-agentic/SKILL.md)                                                                                                                                                                                | Recommend, install and map relevant skills; route questions                                                                  |
 | Should I build this?                      | [kano](/skills/kano/SKILL.md)                                                                                                                                                                                                  | Classify features by user benefit, refuse waste                                                                              |
 | Apply Lean to software delivery           | [lean-sensei](/skills/lean-sensei/SKILL.md)                                                                                                                                                                                    | Improve flow, adapt coaching, encourage design discovery                                                                     |
 | Build with hacker ethos                   | [hacker-manifesto](/skills/clean-code/references/hacker-manifesto.md)                                                                                                                                                          | Solve, share, automate drudgery, earn competence                                                                             |
