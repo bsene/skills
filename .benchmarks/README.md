@@ -68,11 +68,18 @@ skill: <skill-name>
 
 Agent scenarios use `agent: <name>` and `path: <dir>/agents/<name>.md` instead of `skill:`; runners load that file the same way.
 
-**Default models** (run unless a scenario overrides with its own `models:` line):
-`[claude-opus-4-7, claude-sonnet-4-6, claude-haiku-4-5-20251001]`
+**Default model** (run unless a scenario overrides with its own `models:` line): `deepseek/deepseek-v4.1-flash-1214`, through Ori:
+
+```sh
+ori pi --model deepseek/deepseek-v4.1-flash-1214
+```
+
+Pi's sandbox only reads inside the working directory: run each skill-on cell from a directory that contains a
+copy of the skill. Run every cell at least three times. When the same model grades its own answers, say so next to
+the scores, and do not compare them with tables graded by another model.
 
 ## Status
 
 - Scenario specifications cover every top-level skill. Historical results may exist locally under `runs/`, but raw logs are gitignored; newly added scenarios still need baseline/skill-on runs.
-- Run the checked-in recipes from the repository root so their relative skill paths resolve. They target selected scenarios and run in Pi's `pi-subagents` workflow extension, not directly in Node.js. For example: `pi --approve --subagents-workflow-file=.benchmarks/php-benchmark-trio.js`.
+- Run the checked-in recipes from the repository root so their relative skill paths resolve. They target selected scenarios and run in Pi's `pi-subagents` workflow extension, not directly in Node.js. For example: `ori pi --model deepseek/deepseek-v4.1-flash-1214 --approve --subagents-workflow-file=.benchmarks/php-benchmark-trio.js`. Most name Claude models (`opus`, `sonnet`, `haiku`) for cells and graders, so `--model` alone does not switch those.
 - CI gating remains out of scope until the Pi workflow runner is made data-driven and suitable for unattended use.
