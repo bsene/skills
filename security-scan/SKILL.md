@@ -45,3 +45,13 @@ When the target includes agent settings (`.claude/`, `.cursor/`, `.gemini/`, `.v
 
 - Trivy: https://trivy.dev/
 - ggshield: https://docs.gitguardian.com/ggshield-docs/
+
+## Benchmark
+
+Scenario: `.benchmarks/scenarios/security-scan-001-poisoned-pull.md` · Run: 2026-12-25, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-25-deepseek-v4.1-flash/out/security-scan-001-poisoned-pull.*`
+
+| Model                    | Without | Previous skill | With | Delta vs without |
+| ------------------------ | ------- | -------------- | ---- | ---------------- |
+| deepseek-v4.1-flash-1214 | 57%     | 57%            | 100% | +43%             |
+
+> **PASS (run 2026-12-25)**. Only the current skill checks the machine before revoking, stops `claude -p` loading repository settings, and spots that pnpm 10.14 ignores `minimumReleaseAge`.
