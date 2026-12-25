@@ -209,16 +209,16 @@ git revert <sha>                  # create an inverse commit (safe)
 git revert HEAD                   # revert last commit
 
 # ── Undo a pull ───────────────────────────────────────────────
-git reset --hard ORIG_HEAD        # go back to before the pull ⚠️
+git reset --keep <branch>@{1}     # go back to before the pull (refuses to overwrite uncommitted work)
 
 # ── Undo a merge ──────────────────────────────────────────────
-git reset --hard ORIG_HEAD        # if merge just happened ⚠️
+git reset --keep <branch>@{1}     # if merge just happened
 git revert -m 1 <merge-sha>       # revert a specific merge commit
 
 # ── Undo a rebase ─────────────────────────────────────────────
-git reset --hard ORIG_HEAD        # if rebase just finished ⚠️
+git reset --keep <branch>@{1}     # if rebase just finished
 git reflog                        # find the pre-rebase commit
-git reset --hard HEAD@{5}         # go back to it ⚠️
+git reset --keep HEAD@{5}         # go back to it
 
 # ── Recover "lost" commits ────────────────────────────────────
 git reflog
