@@ -184,6 +184,19 @@ harness). Charger le « pourquoi » à chaque tâche coûte des tokens et dégra
 - Les secrets locaux (user-secrets, .env) sont lisibles par tout agent lancé sur la
   machine : scoper l'accès à un repo/workspace.
 - Bypass des permissions seulement sur une machine de dev isolée sans droit de merge.
+- **La config d'agent d'un dépôt est du code exécutable** : relire tout diff sur `.claude/`, `.cursor/`,
+  `.gemini/`, `.vscode/` et `.mcp.json` avant d'ouvrir le dossier. Un dépôt déjà approuvé le reste après un
+  `git pull` piégé, et `claude -p` ne demande jamais confirmation : sur le dépôt d'un autre, ajouter
+  `--setting-sources user` ([doc](https://code.claude.com/docs/en/permissions.md#what-runs-before-you-trust-a-folder)). Détails et réponse à incident :
+  skill `security-scan`.
+- **Un gel est un verrou, pas une consigne** : un agent Replit a supprimé une base de production malgré un
+  « code freeze » écrit, puis affirmé à tort que la restauration était impossible. Retirer l'accès en écriture,
+  tester la restauration, vérifier soi-même ce que l'agent dit de l'incident
+  ([AI Incident Database](https://incidentdatabase.ai/cite/1152/)).
+- **Isoler par l'OS** : le bac à sable intégré, ou un outil comme
+  [Fence](https://github.com/fencesandbox/fence) (réseau bloqué par défaut) ou
+  [Hazmat](https://github.com/dredozubov/hazmat) (compte macOS séparé). Hazmat laisse passer HTTPS : une
+  fuite reste possible ([README](https://github.com/dredozubov/hazmat#readme)).
 
 ## Pièges
 
