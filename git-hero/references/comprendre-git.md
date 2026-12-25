@@ -113,10 +113,170 @@ Source (2014, so check its version-specific advice):
 
 Source: <https://comprendre-git.com/fr/automatisation/git-hooks/>.
 
+## history (Git 2.54+, experimental)
+
+`git history` does the common `rebase -i` jobs in one command, and moves the other local
+branches that contain the rewritten commit (as `rebase --update-refs` does):
+
+```bash
+git history reword <sha>   # change an old message
+git history fixup <sha>    # fold the staged changes into an old commit
+git history split <sha>    # cut one commit in two, hunk by hunk
+```
+
+- It refuses to run if the range contains a merge or if the rewrite would conflict. Fall
+  back to `git commit --fixup` and `git rebase -i -r --autosquash`.
+- Subcommands vary by version, so check `git history -h` first. On older Git, use the
+  recipes in [scenarios.md](scenarios.md).
+- `--dry-run` only prints the ref updates, not a readable preview.
+
+Source: <https://comprendre-git.com/fr/commandes/git-history/>.
+
+## Revision Syntaxes
+
+| Syntax              | Meaning                                                        |
+| ------------------- | -------------------------------------------------------------- |
+| `-` or `@{-1}`      | Previous branch: `git switch -`, `git merge -`, `git rebase -` |
+| `@{push}..`         | Commits you are about to push                                  |
+| `..@{u}`            | Commits you are about to integrate (run `git fetch` first)     |
+| `<a>~1..<b>`        | Range that includes `<a>`                                      |
+| `<rev>:<path>`      | File content at a revision: `git show dev:README.md`           |
+| `:/regex`           | Newest commit, on any ref, whose message matches               |
+| `<branch>^{/regex}` | Same, but only commits reachable from `<branch>`               |
+| `<merge>^2`         | Second parent of a merge (tip of the merged branch)            |
+
+To copy a file from another branch, use `git restore --source=dev -- <path>`. The article's
+`git checkout dev:<path>` form fails.
+
+Source: <https://comprendre-git.com/fr/glossaire/git-revisions-syntaxes/>.
+
+## Corrupt Repository: "object file … is empty"
+
+This usually follows a crash or power loss. Copy the whole project directory first, then:
+
+```bash
+find .git/objects -type f -empty -delete   # remove only the empty objects
+git fetch --refetch                        # download all objects again (Git 2.36+)
+git fsck --full                            # dangling objects are fine, broken links are not
+```
+
+- The article uses `git fetch -p`. That is not enough when the refs are already up to
+  date, because Git thinks it has the objects and downloads nothing.
+- **Never-pushed commits cannot be fetched.** If the branch tip is lost, find the last good
+  SHA in `.git/logs/HEAD` and run `git update-ref refs/heads/<branch> <sha>`. The files on
+  disk stay as they are, so commit them again.
+- **Last resort:** re-clone next to the copy and bring your files over. This loses unpushed
+  commits, stashes and local config.
+
+Source: <https://comprendre-git.com/fr/astuces/error-object-file-is-empty/>.
+
+## Large Repositories
+
+First ask why the repository is large. Remove files that don't belong in it, or move
+binaries to Git LFS. Then choose by need:
+
+| Need                              | Tool                                                                    |
+| --------------------------------- | ----------------------------------------------------------------------- |
+| Throwaway CI checkout             | `git clone --depth 1`                                                   |
+| Full history, file contents later | `git clone --filter=blob:none` (downloads blobs on demand)              |
+| Only some directories             | `git clone --filter=blob:none --sparse`, then `git sparse-checkout set` |
+| Large binaries                    | `git lfs install`, `git lfs track "*.psd"`, commit `.gitattributes`     |
+
+- **Shallow gotcha:** `blame` and `log` still run in a shallow clone, but they credit older
+  lines to the oldest commit you have. Use `git fetch --deepen=<n>` or `--unshallow`.
+- `--depth` fetches a single branch. Add `--no-single-branch` to get the tip of each one.
+- `git lfs track` affects new commits only. Files already in history stay there.
+
+Sources: <https://comprendre-git.com/fr/optimisation/shallow-clone/>,
+<https://comprendre-git.com/fr/optimisation/git-sparse-checkout/>,
+<https://comprendre-git.com/fr/config/git-lfs/>.
+
+## Move Commits Between Repositories
+
+```bash
+git format-patch -k -o ../patches <sha1>..<sha2>   # one file per commit, <sha1> excluded
+git am -k --3way ../patches/*                      # in the other repo: recreate the commits
+```
+
+- Write patches outside the repository so that you don't commit them.
+- `--3way` leaves conflicts in the files to resolve, then `git am --continue`. Without it,
+  the patch is just rejected. `am.threeWay = true` makes it the default.
+- `git apply --3way` applies the changes without committing.
+- Alternative: add the other repository as a remote, fetch it, and `cherry-pick -x`.
+
+Source: <https://comprendre-git.com/fr/commandes/git-patch/>.
+
+## Conflicts
+
+- **rerere is local.** `.git/rr-cache` is never pushed. Git still stops for you to commit,
+  so check the reused resolution with `git diff` (or `git diff --staged` with
+  `rerere.autoupdate`).
+- **Trial merge:** with rerere on, merge main into a long branch, resolve, commit, then
+  `git reset --keep HEAD~1`. The graph stays clean and the resolution is kept for later.
+- `git mergetool` opens each conflicted file in turn and stages it when you finish. It
+  works after a merge, rebase, or stash pop.
+- `git merge --abort` keeps local changes made before the merge. `reset --hard` loses them.
+- **Keep our version of a file:** `git config merge.ours.driver true` and
+  `config.json merge=ours` in `.gitattributes`. **Gotcha:** the driver runs only when both
+  sides changed the file. If only the other branch changed it, their version wins. Each
+  clone also needs the config, so prefer environment variables for per-environment settings.
+
+Sources: <https://comprendre-git.com/fr/commandes/git-rerere/>,
+<https://comprendre-git.com/fr/astuces/git-mergetool/>,
+<https://comprendre-git.com/fr/astuces/preserver-certains-fichiers-au-merge/>.
+
+## Stash and Worktrees
+
+- `git stash push -u -m "<message>"` is a better default than a bare `git stash`, which
+  leaves out untracked files and gives a vague name.
+- `git stash push --staged` (2.35+) stashes only what is staged. `stash.index = true`
+  (2.52+) makes `pop` and `apply` restore the stage without `--index`.
+- Prefer a worktree to a stash when the stage took work to build, or when switching
+  branches means rebuilding or reinstalling dependencies.
+- If you deleted a worktree directory by hand, run `git worktree prune`. If you moved it,
+  run `git worktree repair` from its new location.
+- Lock a worktree on a removable or network drive, or Git may prune it:
+  `git worktree lock --reason "USB drive" <path>`.
+
+Sources: <https://comprendre-git.com/fr/commandes/git-stash/>,
+<https://comprendre-git.com/fr/commandes/git-worktree/>.
+
+## bisect run
+
+- Exit codes: `0` is good, `125` means skip, any other code from `1` to `127` is bad, and
+  `128` or more aborts the bisect.
+- Keep the test script outside the working tree, because each checkout can change it.
+- Limit the search to suspect paths: `git bisect start <bad> <good> -- src/`.
+
+Source: <https://comprendre-git.com/fr/commandes/git-bisect/>.
+
+## Smaller Gotchas
+
+- **pull:** the authors recommend `pull.rebase = merges` for the whole team. Plain `true`
+  flattens local merges, and mixed settings give a messy graph.
+- **revert:** `git revert --no-commit <a> <b>` then `git commit` undoes several commits in
+  one. Revert suits a shared trunk, and works best when each commit is atomic.
+- **.gitignore** has no effect on tracked files. Run `git rm --cached <file>` too. For a
+  leaked secret, rotate it first, because rewriting history does not undo the leak.
+- **Tags:** moving a pushed tag does not update teammates' copies. Publish a new tag.
+- **Branch names:** `feat/ux` and `feat/ux/a11y` cannot both exist.
+- **clean:** preview with `git clean -nd`, or choose files with `git clean -i`. Git cannot
+  recover what it deletes.
+- **diff:** `-w` hides whitespace changes, `--color-words=.` shows changes by character, and
+  `-I'<regex>'` hides hunks where every changed line matches.
+
+Sources: <https://comprendre-git.com/fr/config/git-pull-rebase/>,
+<https://comprendre-git.com/fr/commandes/git-revert/>,
+<https://comprendre-git.com/fr/config/git-ignore/>,
+<https://comprendre-git.com/fr/commandes/git-tags/>,
+<https://comprendre-git.com/fr/workflows/git-workflows-conventions/>,
+<https://comprendre-git.com/fr/astuces/30-options-git-qui-gagnent-a-etre-connues/>.
+
 ## Further Reading (French)
 
-When French-speaking users want to go deeper, point them to these articles:
-`/fr/commandes/git-bisect/`, `/fr/commandes/git-rerere/`,
-`/fr/commandes/git-stash/`, `/fr/automatisation/git-hooks-et-commitlint/`,
-`/fr/workflows/git-workflows-generality/`, `/fr/optimisation/git-subtrees/`. The site
-recommends subtrees or a package manager over submodules.
+All articles: <https://comprendre-git.com/fr/articles/>. For French-speaking users who want
+to go deeper: `/fr/automatisation/git-hooks-et-commitlint/`,
+`/fr/workflows/git-workflows-generality/`, `/fr/optimisation/git-subtrees/`, and the
+"undo" series at `/fr/annuler-defaire-corriger/`. The site recommends a package manager or
+subtrees over submodules. Many articles date from 2014 to 2022, so check commands against
+the installed Git version.
