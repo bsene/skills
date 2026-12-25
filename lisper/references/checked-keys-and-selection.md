@@ -5,8 +5,8 @@ Say which map keys a function needs, at the point where it uses them. From Rich 
 
 **Status, December 2026: alpha.** Every example below was run on JVM Clojure `1.13.0-alpha12`. Check
 [Clojure news](https://clojure.org/news/news) for the final release, and check the project's version before using any
-of this. Support in ClojureScript, ClojureDart and Babashka was not checked. On 1.12 and earlier, validate at the
-boundary with a predicate or spec instead.
+of this. ClojureScript has the port on its main branch, but not in a release: 1.12.145 is still the
+latest. ClojureDart and Babashka were not checked. On 1.12 and earlier, validate at the boundary with a predicate or spec instead.
 
 ## Required keys
 

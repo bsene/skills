@@ -96,6 +96,9 @@ symbol between them (`.home`, `.body`):
 | `:context ctx`, `:vsync clock`                     | `BuildContext` and `TickerProvider`                                                                                                                                            |
 | `:padding`, `:height`, `:width`, `:color`, `:when` | Layout shorthands and a conditional                                                                                                                                            |
 
+A namespaced keyword is your own directive: `::card {:title "Hi"}` followed by more body calls
+`(card {:title "Hi"} .child <rest of the body>)`. Write one before asking for a missing shorthand.
+
 `:watch` only rebuilds when the destructured value changes. Leaving an unused `:as` on the whole
 map brings back extra rebuilds. Event handlers that return a value Flutter doesn't expect should
 end with `nil`. `cljd.flutter.alpha` and `alpha2` are deprecated, so use `cljd.flutter`.
@@ -121,3 +124,10 @@ end with `nil`. `cljd.flutter.alpha` and `alpha2` are deprecated, so use `cljd.f
   the alias's `:dart-test-args`.
 - **Samples:** the repo's `samples/` folder ports many Flutter cookbook recipes. Check there
   before inventing interop.
+- **Flutter 3.50 / Dart 3.14:** older ClojureDart hangs at "Compiling cljd.core" or fails with "Faulty form".
+  [Support](https://github.com/Tensegritics/ClojureDart/pull/390) was merged on 2026-12-11, after the 0.9.20261002
+  release. Use a later commit, or stay on Flutter 3.47.
+- **Several `:summon` bindings can go stale** ([#387](https://github.com/Tensegritics/ClojureDart/issues/387), open in
+  December 2026): with `:summon [x :k/x y :k/y]`, a change to `x` alone may not show. Check that each value updates.
+- **No hot reload?** It only works in debug mode. Check that the app was not started with `--profile` or `--release`.
+- **Portable macros:** prefer a reader conditional that defines a different macro per dialect over inspecting `&env`.

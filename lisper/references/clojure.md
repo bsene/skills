@@ -54,6 +54,14 @@ For `.clj` code, prefer the official Clojure CLI and `deps.edn` for a new projec
 - Validate untrusted input at its boundary with an explicit predicate or `clojure.spec.alpha`; return or report data that identifies the bad field. Do not spread validation checks throughout downstream transformations. On Clojure 1.13+, `:keys!` and `:missing` cover missing keys ([checked keys and selection](checked-keys-and-selection.md)).
 - Use `ex-info` with useful `ex-data` for expected domain failures; preserve causes when wrapping exceptions.
 
+### JVM traps
+
+- **`with-redefs` ends when its body returns.** If the body returns a function or a lazy seq, later calls see the original. Call the handler inside the `with-redefs`; wrapping a middleware constructor in it stubs nothing.
+- **Can I attach metadata? Test `IObj`, not `IMeta`.** An atom has metadata (`IMeta`), but `with-meta` on it throws `ClassCastException`. Use `(instance? clojure.lang.IObj x)`, or `(satisfies? IWithMeta x)` in CLJS, on the value that receives the metadata.
+- **"Manifest file not found" on a git dep** means the repo has no `deps.edn` or `pom.xml`, often because it uses Leiningen. Use the Maven coordinate from Clojars. For a pure-source library with no dependencies, `:deps/manifest :deps` also works.
+- **Printing EDN for a machine to read:** `*print-length*`, `*print-level*` and similar vars leak in from the REPL and cut the output silently. Bind them, plus `*out*`, around `pr`: `(binding [*print-length* nil *print-level* nil *print-meta* false *print-namespace-maps* false *out* w] (pr x))`.
+- **`assoc-some` (1.13 alpha)** skips the key when the value is `nil`; `false` is still added. On older versions, use `cond->`.
+
 ### State, polymorphism, and metaprogramming
 
 - Default to no shared mutable state. Use an `atom` with `swap!` for one independent identity; never split a read/compute/write update across `@` and `reset!`. Use `ref` and `dosync` only for coordinated, retry-safe changes to several identities.

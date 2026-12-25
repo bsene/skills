@@ -11,19 +11,23 @@ Identify the dialect and implementation before applying Lisp idioms. Shared pare
 
 Inspect source headers, imports, project manifests, and the documented run command. A `.lisp` or `.scm` extension alone does not establish the implementation. Ask which runtime is intended when the available evidence cannot resolve a consequential choice.
 
-| Dialect or runtime           | Evidence to inspect                                                           | Guidance to load                                                                                                                                               |
-| ---------------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| JVM Clojure / ClojureScript  | `.clj`, `.cljs`, `.cljc`, `deps.edn`, `project.clj`, `shadow-cljs.edn`        | [Clojure & ClojureScript guidance](references/clojure.md); for promises or async code, also read [Async functions](references/async-functions.md)              |
-| ClojureDart                  | `.cljd`, `deps.edn` with `:cljd/opts`, `"package:..."` requires               | [ClojureDart guidance](references/clojuredart.md); for Flutter widgets and Dart semantics also load the `flutter` skill                                        |
-| Babashka / nbb               | `bb.edn`, `nbb.edn`, script shebang or invocation                             | [Babashka](https://babashka.org/) or [nbb documentation](https://github.com/babashka/nbb); check interpreter support before assuming JVM or compiled CLJS APIs |
-| CHICKEN Scheme               | CHICKEN imports, eggs, `csi`, `csc`, `chicken-install`                        | [CHICKEN Scheme guidance](references/chicken-scheme.md)                                                                                                        |
-| Other Scheme implementations | Imports, library declarations, executable name, required Scheme report        | [Scheme implementation reference](#scheme-implementation-reference), then the implementation's manual                                                          |
-| Racket                       | `.rkt`, `#lang`, `info.rkt`                                                   | [Racket Guide](https://docs.racket-lang.org/guide/); honor the actual `#lang`, including teaching and typed languages                                          |
-| Common Lisp                  | `.lisp`, `.cl`, `.asd`, `defpackage`, `in-package`, implementation invocation | [Common Lisp guidance](#common-lisp)                                                                                                                           |
-| Emacs Lisp                   | `.el`, file-local variables, `require`, `provide`                             | [Emacs Lisp manual](https://www.gnu.org/software/emacs/manual/html_node/elisp/); inspect lexical binding and the supported Emacs version                       |
-| Hy                           | `.hy`, Python project configuration                                           | [Hy documentation](https://hylang.org/); preserve Python runtime and interop constraints                                                                       |
-| Fennel                       | `.fnl`, Lua host configuration                                                | [Fennel reference](https://fennel-lang.org/reference); preserve Lua host constraints                                                                           |
-| Janet                        | `.janet`, project run command                                                 | [Janet documentation](https://janet-lang.org/); use Janet's own collection and runtime semantics                                                               |
+| Dialect or runtime           | Evidence to inspect                                                                      | Guidance to load                                                                                                                                                                                        |
+| ---------------------------- | ---------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| JVM Clojure / ClojureScript  | `.clj`, `.cljs`, `.cljc`, `deps.edn`, `project.clj`, `shadow-cljs.edn`                   | [Clojure & ClojureScript guidance](references/clojure.md); for promises or async code, also read [Async functions](references/async-functions.md)                                                       |
+| ClojureDart                  | `.cljd`, `deps.edn` with `:cljd/opts`, `"package:..."` requires                          | [ClojureDart guidance](references/clojuredart.md); for Flutter widgets and Dart semantics also load the `flutter` skill                                                                                 |
+| Babashka / nbb               | `bb.edn`, `nbb.edn`, script shebang or invocation                                        | [Babashka guidance](references/babashka.md) or [nbb documentation](https://github.com/babashka/nbb); check interpreter support before assuming JVM or compiled CLJS APIs                                |
+| Squint / Cherry              | `squint.edn`, `squint-cljs` or `cherry-cljs` in `package.json`                           | [Squint](https://github.com/squint-cljs/squint): CLJS syntax over mutable JS objects and arrays, keywords are strings. [Cherry](https://github.com/squint-cljs/cherry) keeps CLJS data structures       |
+| ClojureNative (was jank)     | `.cljn` or older `.jank`, `cljn` or `jank` binary, `:cljn` or `:jank` reader conditional | [ClojureNative](https://jank-lang.org/): Clojure on C++. The [rename](https://jank-lang.org/blog/2026-12-11-clojurenative) from jank is in progress, so check which names the installed version accepts |
+| Jolt                         | `jolt` command or shebang                                                                | [Jolt](https://github.com/jolt-lang/jolt): Clojure on Chez Scheme; check its library list before assuming a JVM library works                                                                           |
+| Phel                         | `.phel`, `phel-lang/phel-lang` in `composer.json`                                        | [Phel documentation](https://phel-lang.org/): Clojure-like, compiles to PHP; keep PHP runtime constraints                                                                                               |
+| CHICKEN Scheme               | CHICKEN imports, eggs, `csi`, `csc`, `chicken-install`                                   | [CHICKEN Scheme guidance](references/chicken-scheme.md)                                                                                                                                                 |
+| Other Scheme implementations | Imports, library declarations, executable name, required Scheme report                   | [Scheme implementation reference](#scheme-implementation-reference), then the implementation's manual                                                                                                   |
+| Racket                       | `.rkt`, `#lang`, `info.rkt`                                                              | [Racket Guide](https://docs.racket-lang.org/guide/); honor the actual `#lang`, including teaching and typed languages                                                                                   |
+| Common Lisp                  | `.lisp`, `.cl`, `.asd`, `defpackage`, `in-package`, implementation invocation            | [Common Lisp guidance](#common-lisp)                                                                                                                                                                    |
+| Emacs Lisp                   | `.el`, file-local variables, `require`, `provide`                                        | [Emacs Lisp manual](https://www.gnu.org/software/emacs/manual/html_node/elisp/); inspect lexical binding and the supported Emacs version                                                                |
+| Hy                           | `.hy`, Python project configuration                                                      | [Hy documentation](https://hylang.org/); preserve Python runtime and interop constraints                                                                                                                |
+| Fennel                       | `.fnl`, Lua host configuration                                                           | [Fennel reference](https://fennel-lang.org/reference); preserve Lua host constraints                                                                                                                    |
+| Janet                        | `.janet`, project run command                                                            | [Janet documentation](https://janet-lang.org/); use Janet's own collection and runtime semantics                                                                                                        |
 
 For another Lisp dialect, identify its implementation and consult its language manual before proposing dialect-specific code. Do not silently substitute Common Lisp or Scheme.
 
@@ -70,3 +74,18 @@ Read only the relevant section of [Lisp programming from the bookshelf](referenc
 - State, delayed evaluation, or interpreters: environment models and abstraction boundaries from _SICP_.
 - Portable Scheme: truthiness, operand order, proper tail calls, and hygienic macros checked against R7RS-small.
 - Clojure laziness, concurrency primitives, transients/performance, and macro hygiene: [Clojure idioms and performance](references/clojure-idioms-and-performance.md), from _The Joy of Clojure_ and _Living Clojure_.
+
+## Benchmark
+
+Run 2026-12-24 with `deepseek/deepseek-v4.1-flash-1214`, 3 runs per condition. Mean share of criteria met:
+
+| Scenario (`.benchmarks/scenarios/`)     | Without | With | Delta |
+| --------------------------------------- | ------- | ---- | ----- |
+| `babashka-001-ship-cli`                 | 67%     | 100% | +33%  |
+| `clojuredart-001-upgrade-and-stale-ui`  | 73%     | 93%  | +20%  |
+| `clojure-001-async-await`               | 89%     | 100% | +11%  |
+| `monoids-001-parallel-merge`            | 89%     | 100% | +11%  |
+| `clojure-002-jvm-traps`                 | 100%    | 100% | +0%   |
+| `chicken-scheme-001-chicken5-migration` | 100%    | 100% | +0%   |
+
+> **PASS**. The Babashka score was 83% before the page explained why processes fail in a shutdown hook. Older per-model results are in the matching reference files.

@@ -150,6 +150,12 @@ SomeGlobal.doThing = function (x) {};
   2. Switch the interop to string-keyed access (`goog.object/get obj "doThing"`),
      which is immune to renaming because it's not a static property reference at
      all.
+- Browser APIs (`.-target`, `.-result`, ...) already have externs in the Closure Compiler and are never renamed. No
+  wrapper library or string access is needed for them.
+- shadow-cljs checks interop in your own files by default and warns when it cannot tell JS from CLJS. Fix those
+  warnings with a `^js` hint before writing externs
+  ([externs inference](https://shadow-cljs.github.io/docs/UsersGuide.html#infer-externs)). Do not reach one property
+  by both dot and string: only the dot form can be renamed.
 - `:infer-externs` (alpha) can auto-generate externs for interop call sites, but
   don't rely on it for anything beyond a quick sanity check — hand-written externs
   are still the reliable path for a library you'll ship.

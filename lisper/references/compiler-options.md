@@ -105,14 +105,16 @@ Options live under `:cljsbuild :builds <build> :compiler` in `project.clj` (or a
 
 ## Common failure patterns (cross-reference)
 
-| Symptom                                        | Option at fault                                       | Fix                                                                     |
-| ---------------------------------------------- | ----------------------------------------------------- | ----------------------------------------------------------------------- |
-| Works in dev, breaks under `:advanced`         | `:optimizations :advanced` renaming un-extern'd JS    | Add `:externs`, or string-keyed access                                  |
-| Side-effect namespace never runs under `:none` | `:main` only loads transitive `:require`s             | Add explicit `:require`, or `:preloads`                                 |
-| `:output-to` + `:modules` both set → error     | mutually exclusive                                    | Drop top-level `:output-to`; per-module `:output-to` in each module map |
-| npm dep not found under stock CLJS             | `:npm-deps` defaults to `false`                       | Set `:npm-deps` + `:install-deps true`, or switch to `:target :bundle`  |
-| Large-integer precision loss                   | (not an option) CLJS numbers are JS `number` (double) | Use a bigint lib; no JVM BigDecimal in CLJS                             |
-| `:static-fns` changes dispatch                 | `:static-fns` defaults false except `:advanced`       | Don't toggle without profiling; check whether `:advanced` turned it on  |
+| Symptom                                        | Option at fault                                       | Fix                                                                          |
+| ---------------------------------------------- | ----------------------------------------------------- | ---------------------------------------------------------------------------- |
+| Works in dev, breaks under `:advanced`         | `:optimizations :advanced` renaming un-extern'd JS    | Add `:externs`, or string-keyed access                                       |
+| Side-effect namespace never runs under `:none` | `:main` only loads transitive `:require`s             | Add explicit `:require`, or `:preloads`                                      |
+| `:output-to` + `:modules` both set → error     | mutually exclusive                                    | Drop top-level `:output-to`; per-module `:output-to` in each module map      |
+| npm dep not found under stock CLJS             | `:npm-deps` defaults to `false`                       | Set `:npm-deps` + `:install-deps true`, or switch to `:target :bundle`       |
+| Large-integer precision loss                   | (not an option) CLJS numbers are JS `number` (double) | Use a bigint lib; no JVM BigDecimal in CLJS                                  |
+| `:static-fns` changes dispatch                 | `:static-fns` defaults false except `:advanced`       | Don't toggle without profiling; check whether `:advanced` turned it on       |
+| Syntax level looks wrong                       | `:language-in` defaults to `:ecmascript-next`         | The official page may still say `:ecmascript5`; the compiler source is right |
+| Vararg multimethod fails with 21+ args         | (not an option) shadow-cljs before 3.4.12             | Upgrade shadow-cljs                                                          |
 
 ## Further reading
 
