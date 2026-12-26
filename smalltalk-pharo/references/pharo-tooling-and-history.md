@@ -4,13 +4,13 @@ Paraphrased from _Pharo by Example_, _Enterprise Pharo_ (Teapot chapter), _Spec 
 
 ## Spec (UI framework)
 
-| Idea            | Note                                                                                                     |
-| --------------- | -------------------------------------------------------------------------------------------------------- |
-| Presenter class | Subclass of `ComposableModel` (older Spec) or `SpPresenter` (Spec 2); owns widgets and domain wiring     |
-| Widgets         | Created in an init method (`self newButton`, `self newList`); store in instance variables with accessors |
-| Layout          | Declared separately (`SpecLayout composed` / Spec 2 `SpBoxLayout`), composing rows and columns           |
-| Behaviour       | Register actions in an init-presenters step (`button action: [ ... ]`), not inside the layout            |
-| Open            | `MyPresenter new openWithSpec` (Spec 2: `open`)                                                          |
+| Idea            | Note                                                                                                                        |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Presenter class | Subclass of `SpPresenter` (Spec 2; `ComposableModel` in Spec 1 is gone from current images); owns widgets and domain wiring |
+| Widgets         | Created in an init method (`self newButton`, `self newList`); store in instance variables with accessors                    |
+| Layout          | Declared separately (`SpecLayout composed` / Spec 2 `SpBoxLayout`), composing rows and columns                              |
+| Behaviour       | Register actions in an init-presenters step (`button action: [ ... ]`), not inside the layout                               |
+| Open            | `MyPresenter new openWithSpec` (Spec 2: `open`)                                                                             |
 
 Keep domain logic in the model; the presenter only translates between widgets and model.
 
@@ -23,7 +23,7 @@ Teapot on
   start.
 ```
 
-Teapot sits on Zinc HTTP; routes map patterns to blocks or static values, with converters, response codes, and JSON output helpers. Stop with `teapot stop`.
+Teapot sits on Zinc HTTP; routes map patterns to blocks or static values, with converters, response codes, and JSON output helpers. Stop with `teapot stop`. Teapot is not in the base image: load it through your baseline.
 
 ## Version control and packaging
 
