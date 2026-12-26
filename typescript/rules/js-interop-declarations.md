@@ -25,9 +25,10 @@ legacyClient.doAnything();
 // types/legacy-client.d.ts
 declare module "legacy-client" {
   interface LegacyClient {
-    getUser(id: string): Promise<UserDTO>;
+    getUser(id: string): Promise<{ user_id: string }>;
   }
-  export default LegacyClient;
+  const client: LegacyClient;
+  export default client; // the value, not the interface
 }
 ```
 

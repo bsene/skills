@@ -7,7 +7,7 @@ description: >
   TRIGGER when: TS/JS code; discriminated unions, generics, narrowing, any vs unknown; Zod
   parse/safeParse; Result types; readonly, `as const`, modules; destructuring, optional
   chaining; pipe/compose/currying; unit tests, mock vs stub; Deno (deno.json, permissions,
-  JSR, Deno.serve, Node-to-Deno migration); TypeScript interview questions or mock interview;
+  JSR, Deno.serve, Node-to-Deno migration); tsconfig options, upgrading to TypeScript 6 or 7; TypeScript interview questions or mock interview;
   or "is this idiomatic JS/TS".
 
   DO NOT USE for advanced generic/conditional/mapped types or compiler-error puzzles
@@ -37,9 +37,10 @@ Read its agent instructions and configuration before changing tooling or introdu
 → **Node.js design patterns** (async control flow, streams, EventEmitter, DI, batching, workers, scaling) → [references/node-patterns.md](references/node-patterns.md)
 → **JS runtime mechanics** (`this`, closures, prototypes, generators, event-loop order, promises) → [references/js-runtime-mechanics.md](references/js-runtime-mechanics.md)
 → **JS pitfalls & idioms** (coercion, dictionaries, array/iteration, API design, async discipline, surviving patterns) → [references/js-pitfalls-and-idioms.md](references/js-pitfalls-and-idioms.md)
-→ **ES features by edition** (ES2015–ES2025 additions, modern replacements, `target`/`lib` guidance) → [references/es-features-by-edition.md](references/es-features-by-edition.md)
+→ **ES features by edition** (ES2015–ES2026 additions, modern replacements, `target`/`lib` guidance) → [references/es-features-by-edition.md](references/es-features-by-edition.md)
 → **Domain modeling** (workflows as pipelines, state machines by type, Result errors, DTO boundaries, persistence at the edges) → [references/domain-modeling-functional.md](references/domain-modeling-functional.md)
 → **TS language gaps** (variance, overloads, assertion functions, module resolution, type-driven design) → [references/ts-language-gaps.md](references/ts-language-gaps.md)
+→ **tsconfig and upgrades** (defaults since 6.0, options removed in 7.0, 5.x → 7.x path, tool compatibility) → [references/tsconfig-and-upgrades.md](references/tsconfig-and-upgrades.md)
 → **Interview prep** (50 questions with 2026 answers, drills, mock interview) → [fundamentals and what changed through TypeScript 7.1](references/interview-prep.md), [core topics](references/interview-prep-core.md), [advanced topics and type-challenges exercises](references/interview-prep-advanced.md)
 → **Deno runtime** (runtime sunset notice; maintain existing projects only: configuration, permissions, dependencies, HTTP, tests, Node compatibility) → [references/deno.md](references/deno.md)
 → **Design patterns** (Strategy, Factory, Builder, Decorator, Mixin…) → `object-oriented-programming` skill
@@ -95,7 +96,7 @@ else res.status(200).json(result);
 
 ## TypeScript at Scale
 
-1. Enable `"strict": true` globally; enforce in CI ([Compiler Options](https://www.typescriptlang.org/tsconfig/#strict)); layer on the flags not included in strict: [`noUncheckedIndexedAccess`](https://www.typescriptlang.org/tsconfig/#noUncheckedIndexedAccess), [`noImplicitReturns`](https://www.typescriptlang.org/tsconfig/#noImplicitReturns), [`noFallthroughCasesInSwitch`](https://www.typescriptlang.org/tsconfig/#noFallthroughCasesInSwitch), [`noUnusedLocals`](https://www.typescriptlang.org/tsconfig/#noUnusedLocals), [`noUnusedParameters`](https://www.typescriptlang.org/tsconfig/#noUnusedParameters)
+1. Keep [`strict`](https://www.typescriptlang.org/tsconfig/#strict) on and enforce it in CI. It is the default since 6.0; set `"strict": true` explicitly on 5.x. Layer on the flags not included in strict: [`noUncheckedIndexedAccess`](https://www.typescriptlang.org/tsconfig/#noUncheckedIndexedAccess), [`noImplicitReturns`](https://www.typescriptlang.org/tsconfig/#noImplicitReturns), [`noFallthroughCasesInSwitch`](https://www.typescriptlang.org/tsconfig/#noFallthroughCasesInSwitch), [`noUnusedLocals`](https://www.typescriptlang.org/tsconfig/#noUnusedLocals), [`noUnusedParameters`](https://www.typescriptlang.org/tsconfig/#noUnusedParameters)
 2. Use `@ts-expect-error` over `@ts-ignore`
 3. Track `any` usage via `@typescript-eslint/no-explicit-any`
 4. Keep API/DTO types separate from domain types — map at boundaries (example below)
@@ -127,7 +128,7 @@ export function toDomain(dto: UserDTO): User {
 
 - Zod boundary-validation example: `zod/SKILL.md`.
 - Node.js runtime topics (event loop/libuv, core modules, CJS/ESM, debugging & profiling, HTTP ecosystem, npm/packaging, security): see the free ebook ["Become a Node.js developer"](https://github.com/fraxken/ebook_nodejs) ([online](https://fraxken.github.io/ebook_nodejs/)). Note: French edition is complete; English edition is partial.
-- ECMAScript edition history (ES1 1997 → ES2025): see [MDN's JavaScript editions timeline](https://developer.mozilla.org/en-US/docs/Web/JavaScript/New_in_JavaScript). Use when judging which edition first shipped a feature, what needs a polyfill on older runtimes, which syntax is safe for a target environment, or choosing `tsconfig` `target`/`lib`.
+- ECMAScript edition history (ES1 1997 → ES2026): see [MDN's JavaScript editions timeline](https://developer.mozilla.org/en-US/docs/Web/JavaScript/New_in_JavaScript). Use when judging which edition first shipped a feature, what needs a polyfill on older runtimes, which syntax is safe for a target environment, or choosing `tsconfig` `target`/`lib`.
 
 ## Rules (JavaScript & TypeScript, always apply)
 
@@ -164,6 +165,14 @@ Scenario: `.benchmarks/scenarios/typescript-004-interview-answers.md` · Run: 20
 | deepseek-v4.1-flash-1214 | 57%     | 71%            | 100% | +43%             |
 
 > **PASS (run 2026-12-25)**. Only the current skill reliably covers `strict` by default since 6.0, the released Go compiler, and upgrading through 6.0. Scenario `typescript-003-router`: 100% with the previous and current skill (3 runs each), unchanged.
+
+Scenario: `.benchmarks/scenarios/typescript-005-upgrade-tsconfig.md` · Run: 2026-12-26, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-26-c4-ts-update/out/typescript-005-upgrade-tsconfig.*`
+
+| Model                    | Without | Previous skill | With | Delta vs without |
+| ------------------------ | ------- | -------------- | ---- | ---------------- |
+| deepseek-v4.1-flash-1214 | 62%     | 100%           | 100% | +38%             |
+
+> **PASS (run 2026-12-26)**. No gain over the previous skill, which reached the same answer through `interview-prep.md`. Scenarios `typescript-003-router` and `typescript-004-interview-answers` stay at 100%.
 
 Other gate data lives in the leaf footers:
 

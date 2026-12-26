@@ -25,7 +25,7 @@ export default class UserService {}
 export class Ship {}
 
 // shipping/dock.ts
-import { Ship } from "./ship";
+import { Ship } from "./ship.js"; // extension required by Node ESM; optional with a bundler
 
 export class Dock {
   dock(ship: Ship): void {}
@@ -37,4 +37,5 @@ export class Dock {
 - Prefer named exports so imports survive refactoring and are searchable.
 - Use `export default` only when a framework convention requires it (for example, a page component) and there is exactly one natural entry point.
 - Do not mix namespaces with modules for application organization.
+- Write `namespace`, never `module Foo {}`: that form is an error since TypeScript 7.0.
 - Reserve `namespace` for legacy/ambient declarations and type augmentation, not as an application-scale container.

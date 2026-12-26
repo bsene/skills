@@ -52,7 +52,7 @@ export function findRole(userId: string): Role | undefined {
 // tsconfig.json
 {
   "compilerOptions": {
-    "strict": true // includes noImplicitAny
+    "strict": true // includes noImplicitAny; the default since TypeScript 6.0
   }
 }
 ```

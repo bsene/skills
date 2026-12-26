@@ -1,6 +1,6 @@
 # ECMAScript Features by Edition
 
-Source: [ECMA-262](https://tc39.es/ecma262/) 16th edition (ES2025), Introduction. Use to decide what is safe to use per target (`tsconfig` `target`/`lib`, Node version, browserslist). Features are in the spec once they reach stage 4; runtime support still varies, so check the project's engines before adopting.
+Sources: [ECMA-262](https://tc39.es/ecma262/), up to the [17th edition (ES2026)](https://tc39.es/ecma262/2026/), and the TC39 [finished proposals](https://github.com/tc39/proposals/blob/HEAD/finished-proposals.md). Use to decide what is safe to use per target (`tsconfig` `target`/`lib`, Node version, browserslist). Features are in the spec once they reach stage 4; runtime support still varies, so check the project's engines before adopting.
 
 | Edition     | Added                                                                                                                                                                                                                                             |
 | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -15,6 +15,7 @@ Source: [ECMA-262](https://tc39.es/ecma262/) 16th edition (ES2025), Introduction
 | ES2023 (14) | Non-mutating `toSorted`/`toReversed`/`toSpliced`/`with`, `findLast`/`findLastIndex`, `#!` hashbang, symbols as `WeakMap` keys                                                                                                                     |
 | ES2024 (15) | `Object.groupBy`/`Map.groupBy`, `Promise.withResolvers`, resizable/transferable `ArrayBuffer`, regex `/v` flag, `Atomics.waitAsync`, `isWellFormed`/`toWellFormed`                                                                                |
 | ES2025 (16) | `Iterator` helpers (`map`, `filter`, `take`, `drop`, `flatMap`, `toArray`, `Iterator.from`), `Set` methods (`union`, `intersection`, …), JSON modules + import attributes, `RegExp.escape`, inline regex modifiers, `Promise.try`, `Float16Array` |
+| ES2026 (17) | `Map`/`WeakMap` `getOrInsert` and `getOrInsertComputed`, `Iterator.concat`, `Array.fromAsync`, `Uint8Array` base64/hex (`toBase64`, `fromHex`, …), `Error.isError`, `Math.sumPrecise`, `JSON.rawJSON` and source text in `JSON.parse`             |
 
 ## Use instead of
 
@@ -32,10 +33,13 @@ Source: [ECMA-262](https://tc39.es/ecma262/) 16th edition (ES2025), Introduction
 | `[...it].map(f).slice(0, n)` on big/lazy iterables | `it.map(f).take(n).toArray()`                                  | ES2025 |
 | `new Promise(r => r(fn()))` to unify sync/async    | `Promise.try(fn)`                                              | ES2025 |
 | hand-escaping a string for `new RegExp`            | `RegExp.escape(s)`                                             | ES2025 |
+| `if (!m.has(k)) m.set(k, []); m.get(k)`            | `m.getOrInsertComputed(k, () => [])`                           | ES2026 |
+| `for await` loop pushing into an array             | `await Array.fromAsync(it)`                                    | ES2026 |
 
 ## TypeScript notes
 
 - `target` controls syntax down-leveling; `lib` controls which built-ins type-check. Set `lib` to match the runtime (e.g. `"ES2024"`, or `"ESNext"` only if the engine is current), otherwise `toSorted` or `Object.groupBy` fail to type-check or fail at runtime.
 - Prefer `--target` at the runtime's level over transpiling: native `async`, classes, and `?.` are faster and smaller than helpers.
-- Features not yet in ECMA-262 (Temporal, `using`/explicit resource management, `Array.fromAsync`, `Uint8Array` base64) are not in this edition of the spec; verify engine support before using, polyfill or avoid.
+- TypeScript 7.1 has `es2026` for `target` and `lib`. The default `target` is the latest stable edition, so set both explicitly when the runtime is older.
+- Finished, expected in ES2027: Temporal, `using`/explicit resource management, `Iterator.zip`, iterator `chunks`/`join`/`includes`. Their types are in `lib: ["esnext"]`; verify engine support before using.
 - Pair with [js-pitfalls-and-idioms.md](js-pitfalls-and-idioms.md) for what to avoid and [js-runtime-mechanics.md](js-runtime-mechanics.md) for semantics.
