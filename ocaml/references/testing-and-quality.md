@@ -25,7 +25,7 @@ let test_rev_rev =
     (fun l -> List.rev (List.rev l) = l)
 ```
 
-`QCheck.(list int)` builds the arbitrary; `count` is how many random cases to run; the property is `('a -> bool)`. Built-in arbitraries already shrink. For a custom structured value, provide a printer and shrinker in classic `QCheck`; otherwise a failure remains reproducible but may be hard to diagnose. Wire the resulting `QCheck.Test.t` into your Alcotest suite via `Alcotest.with_tests`/the qcheck-alcotest shim, or run directly with `QCheck_base_runner.run_tests [test]`.
+`QCheck.(list int)` builds the arbitrary; `count` is how many random cases to run; the property is `('a -> bool)`. Built-in arbitraries already shrink. For a custom structured value, provide a printer and shrinker in classic `QCheck`; otherwise a failure remains reproducible but may be hard to diagnose. Wire the resulting `QCheck.Test.t` into your Alcotest suite with `QCheck_alcotest.to_alcotest test` (package `qcheck-alcotest`), which returns an Alcotest test case, or run directly with `QCheck_base_runner.run_tests [test]`.
 
 The newer `QCheck2` API takes a `QCheck2.Gen.t` generator directly and shrinks automatically (no hand-written shrinker) — useful for recursive/structured data like trees. It is less battle-tested than classic `QCheck`; prefer classic unless shrinking is painful to write by hand.
 
