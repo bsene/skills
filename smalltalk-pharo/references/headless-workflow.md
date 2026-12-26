@@ -23,16 +23,16 @@ curl -L https://get.pharo.org/vm140 | bash   # ./pharo (headless) and ./pharo-ui
 
 `Bank` is the name after `BaselineOf`. For a GitHub repository use `github://user/repo:branch/src`.
 
-| Trap                                                                   | Do this                                                                   |
-| ---------------------------------------------------------------------- | ------------------------------------------------------------------------- |
-| `install` exits 0 with undeclared variables or unparsable methods      | Always pass `--strict`                                                    |
-| `install` saves the image; `eval` and `st` do not                      | Work on a copy; pass `--no-save` to `install`, `--save` to `eval`/`st`    |
-| `test` exits 0 when tests fail                                         | Pass `--fail-on-failure` (covers errors too)                              |
-| `test` exits 0 when no package matches ("0 run")                       | Check the run count; the argument is a package name or regex, not a class |
-| Console output names failing tests without the reason                  | `--junit-xml-output` writes `<Package>-Test.xml` with message and stack   |
-| `st file.st` keeps the image running                                   | Pass `--quit`                                                             |
-| Loading the same baseline from another path fails with a conflict      | Start again from a fresh copy of the image                                |
-| First runs started in parallel in one directory race on `pharo-local/` | Give each parallel job its own directory                                  |
+| Trap                                                                   | Do this                                                                                                                                    |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| `install` exits 0 with undeclared variables or unparsable methods      | Always pass `--strict`                                                                                                                     |
+| `install` saves the image; `eval` and `st` do not                      | Work on a copy. Keep that save: with `install --no-save`, a later `test` finds no code. Pass `--save` to `eval`/`st` to keep their changes |
+| `test` exits 0 when tests fail                                         | Pass `--fail-on-failure` (covers errors too)                                                                                               |
+| `test` exits 0 when no package matches ("0 run")                       | Check the run count; the argument is a package name or regex, not a class                                                                  |
+| Console output names failing tests without the reason                  | `--junit-xml-output` writes `<Package>-Test.xml` with message and stack                                                                    |
+| `st file.st` keeps the image running                                   | Pass `--quit`                                                                                                                              |
+| Loading the same baseline from another path fails with a conflict      | Start again from a fresh copy of the image                                                                                                 |
+| First runs started in parallel in one directory race on `pharo-local/` | Give each parallel job its own directory                                                                                                   |
 
 ## Evaluate code
 

@@ -39,7 +39,20 @@ Account >> deposit: amount
   balance := (balance ifNil: [ 0 ]) + amount
 ```
 
-This is the fluid class syntax, the default since Pharo 12. Optional parts are cascaded: `traits: { TFoo + TBar }`, `sharedVariables: { #Registry }`, `tag: 'Model'`. In a script or `eval`, `<<` only returns a builder: wrap it and send `install`. The older `subclass:instanceVariableNames:classVariableNames:package:` raises `doesNotUnderstand` in Pharo 14.
+This is the fluid class syntax, the default since Pharo 12. Optional parts are cascaded: `traits: { TFoo + TBar }`, `sharedVariables: { #Registry }`, `tag: 'Model'`. `Account >> deposit:` above is notation for "method of Account", not code to evaluate. The older `subclass:instanceVariableNames:classVariableNames:package:` raises `doesNotUnderstand` in Pharo 14.
+
+To create a class by evaluation (Playground, `eval`, `.st`), send `install` to the builder and cascade `compile:classified:` on the result. Naming `Account` later in the same script fails: the whole script is compiled before the class exists.
+
+```smalltalk
+(Object << #Account
+	slots: { #balance };
+	package: 'Bank') install
+	compile: 'initialize
+	super initialize.
+	balance := 0' classified: 'initialization';
+	compile: 'balance
+	^ balance' classified: 'accessing'
+```
 
 ## Image-based workflow
 
@@ -71,3 +84,13 @@ Reenskaug's 1979 note frames Thing, Model, View, Editor: the model is the user's
 2. No type tests (`isKindOf:`) where polymorphism fits.
 3. Class-side constructors validate and initialise; `initialize` is called by `new`.
 4. Every new behaviour has an SUnit test; baseline lists dependencies.
+
+## Benchmark
+
+Scenario: `.benchmarks/scenarios/smalltalk-pharo-001-headless-ci.md` · Run: 2026-12-26, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-26-pharo-headless/out/smalltalk-pharo-001-headless-ci.*`
+
+| Model               | Without | With | Delta |
+| ------------------- | ------- | ---- | ----- |
+| deepseek-v4.1-flash | 79%     | 100% | +21%  |
+
+> **PASS (run 2026-12-26)**. Baselines use the removed `subclass:…package:` message. The answers were also executed on Pharo 14 against a good, a missing-class, a failing-test, and a no-test project: scripts that pass only the good project went from 1/3 to 3/3, class snippets that run went from 0/3 to 3/3. One with-skill script went red without printing the reason because of an `awk` error.
