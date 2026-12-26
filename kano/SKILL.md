@@ -148,3 +148,11 @@ Scenario: `.benchmarks/scenarios/kano-001-feature-triage.md` · Run: 2026-06-14
 | claude-haiku-4-5  | 80%     | 100% | +20%  |
 
 > **PASS.** Uniform +20%; load-bearing lift is forcing explicit Kano classification (all baselines skipped the vocabulary). Gate per `.agents/skills/skill-optimizer/rules/release-gates.md`.
+
+Scenario: `.benchmarks/scenarios/kano-001-feature-triage.md` · Run: 2026-12-26, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-26-end-of-an-era/out/kano-001-feature-triage.*`
+
+| Model                    | Without | Previous skill | With | Delta vs without |
+| ------------------------ | ------- | -------------- | ---- | ---------------- |
+| deepseek-v4.1-flash-1214 | 80%     | 100%           | 100% | +20%             |
+
+> **PASS (run 2026-12-26)**. Regression check after the "End Of An Era" additions; the scenario does not exercise them.

@@ -256,3 +256,19 @@ Scenario: `.benchmarks/scenarios/agentic-harness-002-freeze-and-foreign-repo.md`
 | deepseek-v4.1-flash-1214 | 67%     | 78%            | 100% | +33%             |
 
 > **PASS (run 2026-12-25)**. Only the current skill says that `claude -p` shows no trust prompt and gives `--setting-sources user`. Scenario 001 re-run with this version: 94%, unchanged.
+
+Scenario: `.benchmarks/scenarios/agentic-harness-001-overnight-agents.md` · Run: 2026-12-26, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-26-end-of-an-era/out/agentic-harness-001-overnight-agents.*`
+
+| Model                    | Without | Previous skill | With | Delta vs without |
+| ------------------------ | ------- | -------------- | ---- | ---------------- |
+| deepseek-v4.1-flash-1214 | 61%     | 94%            | 100% | +39%             |
+
+> **PASS (run 2026-12-26)**. Regression check after the "End Of An Era" additions; the scenario does not exercise them. The gap with the previous skill is one criterion in one run, within noise.
+
+Scenario: `.benchmarks/scenarios/agentic-harness-002-freeze-and-foreign-repo.md` · Run: 2026-12-26, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-26-end-of-an-era/out/agentic-harness-002-freeze-and-foreign-repo.*`
+
+| Model                    | Without | Previous skill | With | Delta vs without |
+| ------------------------ | ------- | -------------- | ---- | ---------------- |
+| deepseek-v4.1-flash-1214 | 67%     | 100%           | 100% | +33%             |
+
+> **PASS (run 2026-12-26)**. Regression check after the "End Of An Era" additions; the scenario does not exercise them.
