@@ -1,15 +1,28 @@
-# Modern OCaml: 5.2 to 5.5, Dune 3.2x, opam 2.6
+# Modern OCaml
 
-Detail for [OCaml](../SKILL.md). Checked on 2026-12-26 against the official [release pages](https://ocaml.org/releases), the [5.5 manual](https://ocaml.org/releases/5.5/manual/index.html), and the [Dune documentation](https://dune.readthedocs.io/en/stable/). Examples compile on OCaml 5.5.2.
+Detail for [OCaml](../SKILL.md). How to write OCaml today, what each feature requires, and what to stop doing. Sources: the [official manual](https://ocaml.org/manual/latest/index.html), the [releases](https://ocaml.org/releases), and the [Dune documentation](https://dune.readthedocs.io/en/stable/).
 
-**Check the project's version first** (`ocamlc -version`, `(lang dune …)`, the `ocaml` bound in `dune-project`). Do not use a feature newer than the lower bound, and do not raise the bound without asking.
+## Habits
 
-| Tool       | Current | Note                                                                                                               |
-| ---------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
-| OCaml      | 5.5.2   | 5.5.1 and 5.5.2 carry security fixes (unmarshalling, `Str`, `Unix.map_file`); 5.5.2 also fixes two miscompilations |
-| OCaml 4.14 | 4.14.5  | Still maintained, no domains or effects                                                                            |
-| Dune       | 3.25.0  | `(lang dune X.Y)` turns behaviour on; it is not the installed version                                              |
-| opam       | 2.6.1   |                                                                                                                    |
+| Instead of                                                | Do                                                                                           | Since     |
+| --------------------------------------------------------- | -------------------------------------------------------------------------------------------- | --------- |
+| Nested `match` on `result` or `option`                    | `let*` from `Result.Syntax` / `Option.Syntax`                                                | 5.4 / 5.5 |
+| `Str`, or a hand-written loop, to search or split strings | `String.includes`, `String.split_first`, `String.replace_all`                                | 5.5       |
+| `open_in`, a read loop, `close_in`                        | `In_channel.with_open_text path In_channel.input_all`                                        | 4.14      |
+| A resizable array built by hand                           | `Dynarray`                                                                                   | 5.2       |
+| An `(int * int)` whose order you must remember            | A labelled tuple `(~min, ~max)`, or a record if it is used widely                            | 5.4       |
+| An array that nobody should modify                        | `'a iarray`                                                                                  | 5.4       |
+| An accumulator and `List.rev` to avoid a stack overflow   | `[@tail_mod_cons]`                                                                           | 4.14      |
+| A `ref` shared between domains                            | `Atomic`, or one result per domain; see [concurrency](concurrency-and-parallelism.md)        | 5.0       |
+| Callback or monad plumbing for new I/O code               | Direct style with Eio; keep Lwt where it is already used                                     | 5.x       |
+| One global opam switch for everything                     | Dependencies per project, locked: [Dune package management or a local switch](#dependencies) |           |
+
+## Choosing versions
+
+- **New project:** newest stable OCaml with its latest patch release, since patches carry security and miscompilation fixes. Look it up, because your memory is older than the releases: `opam update`, then `opam show ocaml-base-compiler -f all-versions` (ignore `~alpha`, `~beta`, `~rc`), or [ocaml.org/releases](https://ocaml.org/releases). If you cannot check, say so and give the command.
+- **Existing project:** the `ocaml` bound in `dune-project` decides. Do not use a feature newer than the lower bound, and do not raise the bound without asking.
+- **`(lang dune X.Y)`** turns behaviour on; it is not the installed version. `dune init proj` writes the right one.
+- **Library:** set the lower bound to the newest feature you really use, and test that version in CI. OCaml 4.14 has no domains or effects.
 
 ## New syntax
 
@@ -108,14 +121,14 @@ let[@tail_mod_cons] rec double = function
 
 Steps: upgrade within the current `lang dune` first, build with the new compiler in a separate switch, fix errors, then warnings, then run the tests. ppx and `compiler-libs` tools are usually what blocks an upgrade: check that they support the compiler with `opam install --dry-run`.
 
-## Dependencies: opam switch or Dune package management
+## Dependencies
 
 Follow what the repository already uses: a `_opam/` directory or `*.opam.locked` means opam; `dune.lock/` or `(pkg enabled)` means Dune.
 
 **opam**, the default in the official tutorials:
 
 ```sh
-opam switch create . 5.5.2 --deps-only --with-test
+opam switch create . --deps-only --with-test   # picks a compiler that fits dune-project
 opam install . --deps-only --with-test --with-doc --with-dev-setup
 opam exec -- dune build
 ```
@@ -124,7 +137,7 @@ opam exec -- dune build
 
 ```
 ; dune-workspace  (not dune-project)
-(lang dune 3.24)
+(lang dune 3.24)   ; or the version in your dune-project
 (pkg enabled)
 ```
 
@@ -152,7 +165,7 @@ steps:
   - uses: actions/checkout@v4
   - uses: ocaml/setup-ocaml@v3
     with:
-      ocaml-compiler: 5.5
+      ocaml-compiler: 5 # newest 5.x
   - run: opam install . --deps-only --with-test
   - run: opam exec -- dune build
   - run: opam exec -- dune runtest

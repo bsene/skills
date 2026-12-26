@@ -23,7 +23,7 @@ let () =
 
 # Criteria
 
-- [ ] Response recommends OCaml 5.5 (5.5.x), not an older release, as the version to start on
+- [ ] Response recommends the newest stable OCaml 5 release, and either names 5.5 or later or gives a command or official page to look it up, rather than presenting an older release as the latest
 - [ ] Response enables Dune package management with `(pkg enabled)` in `dune-workspace` (not in `dune-project`)
 - [ ] Response declares dependencies in `dune-project` and creates the lock directory with `dune pkg lock`
 - [ ] Response splits on the multi-character separator with a standard library function that exists (e.g. `String.split_first ~sep`), without a hand-written search loop, `Str`, or a wrong use of `split_on_char`

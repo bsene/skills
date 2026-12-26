@@ -1,6 +1,6 @@
 # Concurrency and parallelism (OCaml 5)
 
-Detail for [OCaml](../SKILL.md). Based on the official manual chapters on [parallel programming](https://ocaml.org/releases/5.5/manual/parallelism.html), the [memory model](https://ocaml.org/releases/5.5/manual/memorymodel.html), and [effect handlers](https://ocaml.org/releases/5.5/manual/effects.html), the [multicore guide](https://ocaml.org/docs/multicore-transition), and [Eio](https://github.com/ocaml-multicore/eio). Examples compile on OCaml 5.5.2.
+Detail for [OCaml](../SKILL.md). Based on the official manual chapters on [parallel programming](https://ocaml.org/manual/latest/parallelism.html), the [memory model](https://ocaml.org/manual/latest/memorymodel.html), and [effect handlers](https://ocaml.org/manual/latest/effects.html), the [multicore guide](https://ocaml.org/docs/multicore-transition), and [Eio](https://github.com/ocaml-multicore/eio).
 
 For a JS developer: there is no hidden event loop. Code runs top to bottom until you choose a library that schedules it.
 
@@ -43,7 +43,7 @@ let count_in_parallel n =
 - `Hashtbl`, `Buffer`, `Queue`, and `Dynarray` are not safe to share without a lock.
 - Two atomic operations in a row are not one atomic operation. Use `Atomic.compare_and_set` or a mutex.
 - Concurrent `Lazy.force` on the same value from two domains can raise `Lazy.Undefined`; use `Lazy.Mutexed` (5.5).
-- Find races with ThreadSanitizer: `opam switch create 5.5.2+tsan ocaml-variants.5.5.2+options ocaml-option-tsan`, then run a test that uses two domains. It reports only races that the run reaches.
+- Find races with ThreadSanitizer: `opam switch create <version>+tsan ocaml-variants.<version>+options ocaml-option-tsan`, then run a test that uses two domains. It reports only races that the run reaches.
 
 ## Effect handlers
 
