@@ -29,17 +29,17 @@ Rule of thumb: accept the widest type (`readonly` supertype), return the narrowe
 
 ## Types worth knowing
 
-| Type / feature              | Use                                                                                                           |
-| --------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| `unique symbol`             | Nominal-style brand key without runtime cost                                                                  |
-| `bigint`                    | Integers beyond 2^53; cannot mix with `number`; not JSON-serializable                                         |
-| Index signatures            | `{ [k: string]: V }`; with `noUncheckedIndexedAccess` reads become `V \| undefined`                           |
-| `Record<K, V>` with union K | Exhaustive object map; missing key is a compile error                                                         |
-| Tuples                      | Fixed-length positional data; variadic tuples type `[...A, ...B]`                                             |
-| `never`                     | Exhaustiveness checks and unreachable branches                                                                |
-| `enum`                      | Prefer string literal unions or `as const` objects; if used, `const enum` is disabled under `isolatedModules` |
-| Abstract class              | Shared implementation + required members; use an interface when no shared code                                |
-| Declaration merging         | Interfaces and namespaces merge; use to augment third-party types (`declare module`)                          |
+| Type / feature              | Use                                                                                                                                                          |
+| --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `unique symbol`             | Nominal-style brand key without runtime cost                                                                                                                 |
+| `bigint`                    | Integers beyond 2^53; cannot mix with `number`; not JSON-serializable                                                                                        |
+| Index signatures            | `{ [k: string]: V }`; with `noUncheckedIndexedAccess` reads become `V \| undefined`                                                                          |
+| `Record<K, V>` with union K | Exhaustive object map; missing key is a compile error                                                                                                        |
+| Tuples                      | Fixed-length positional data; variadic tuples type `[...A, ...B]`                                                                                            |
+| `never`                     | Exhaustiveness checks and unreachable branches                                                                                                               |
+| `enum`                      | Prefer string literal unions or `as const` objects; `isolatedModules` rejects using a `const enum` from a `.d.ts`; `erasableSyntaxOnly` rejects every `enum` |
+| Abstract class              | Shared implementation + required members; use an interface when no shared code                                                                               |
+| Declaration merging         | Interfaces and namespaces merge; use to augment third-party types (`declare module`)                                                                         |
 
 ## Classes
 
@@ -50,15 +50,17 @@ Rule of thumb: accept the widest type (`readonly` supertype), return the narrowe
 
 ## Modules and project setup
 
-| Topic                                    | Guidance                                                                                              |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------------------- |
-| Module resolution                        | `moduleResolution: "nodenext"` for Node (requires file extensions in ESM); `"bundler"` with a bundler |
-| `isolatedModules`/`verbatimModuleSyntax` | Use `import type` for type-only imports; required by most transpilers                                 |
-| `target` / `lib`                         | `target` decides emitted syntax, `lib` decides available APIs; polyfills are your job                 |
-| Source maps                              | Enable `sourceMap` so stack traces point at `.ts`                                                     |
-| Third-party types                        | `@types/*` as devDependency; ambient declarations in a `types/` dir listed in `include`               |
-| Incremental builds                       | `composite` + project references for monorepos; `tsc -b`                                              |
-| Gradual migration                        | `allowJs` + `checkJs`, convert leaf modules first, tighten flags last                                 |
+| Topic                                    | Guidance                                                                                                                                                                                          |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Module resolution                        | `module: "nodenext"` for Node (requires file extensions in ESM); `module: "preserve"` with a bundler. Each sets the matching `moduleResolution`. `node`/`node10` and `baseUrl` are removed in 7.0 |
+| `isolatedModules`/`verbatimModuleSyntax` | Use `import type` for type-only imports; required by most transpilers                                                                                                                             |
+| `target` / `lib`                         | `target` decides emitted syntax, `lib` decides available APIs; polyfills are your job                                                                                                             |
+| Source maps                              | Enable `sourceMap` so stack traces point at `.ts`                                                                                                                                                 |
+| Third-party types                        | `@types/*` as devDependency; since 6.0, list packages that add globals in `types` (`["node"]`); ambient declarations in a `types/` dir listed in `include`                                        |
+| Incremental builds                       | `composite` + project references for monorepos; `tsc -b`                                                                                                                                          |
+| Gradual migration                        | `allowJs` + `checkJs`, convert leaf modules first, tighten flags last                                                                                                                             |
+
+Defaults, removed options and the upgrade path: [tsconfig and upgrades](tsconfig-and-upgrades.md).
 
 ## Type-driven design (Programming with Types)
 

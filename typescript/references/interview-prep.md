@@ -251,7 +251,7 @@ A common senior question: "what is new in TypeScript?"
 | 7.0 (Jul 2026) | Compiler ported to Go, typically 8 to 12 times faster on full builds. Options deprecated in 6.0 become errors. No programmatic API          |
 | 7.1 (Dec 2026) | New programmatic API, content mappers for formats such as Vue or Svelte, `es2026` target, import attributes in ambient modules              |
 
-Removed in 7.0: `target: es5`, `baseUrl`, `moduleResolution: node` and `classic`, AMD/UMD/SystemJS output, and `esModuleInterop: false`. Use `nodenext` or `bundler` resolution, and relative `paths`.
+Removed in 7.0: `target: es5`, `baseUrl`, `moduleResolution: node` and `classic`, AMD/UMD/SystemJS output, and `esModuleInterop: false`. Use `nodenext` or `bundler` resolution, and relative `paths`. Full list and upgrade steps: [tsconfig and upgrades](tsconfig-and-upgrades.md).
 
 **"Did version 7 change the language?"** Barely. It is a faithful port, meant to give the same results as 6.0. One type-level exception: template literal inference now splits strings by Unicode code point, not UTF-16 unit.
 
