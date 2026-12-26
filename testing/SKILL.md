@@ -75,7 +75,7 @@ Strict red/green/refactor exists to manage _human_ short-term memory. Agents hav
 | Smaller diff is always better                | Prefer coherent test grouping over scattering tests for a smaller diff            |
 | Production checks are optional               | Monitor prompt/output quality, drift, latency, and failure modes continuously     |
 
-For the full pipeline and trust model, see [Testing With AI Coding Agents](references/ai-agent-testing.md). For LLM applications, also read [Martin Fowler's Testing Canon](references/martin-fowler-testing.md).
+For the full pipeline and trust model, see [Testing With AI Coding Agents](references/ai-agent-testing.md). For LLM applications, also read [Martin Fowler's Testing Canon](references/martin-fowler-testing.md); to build evals or calibrate an LLM judge, use the `llm-evals` skill.
 
 ---
 
