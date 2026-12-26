@@ -1,6 +1,6 @@
 ---
 name: ocaml
-description: Write, review, debug, and explain OCaml code and dune projects. Use whenever the user mentions OCaml, .ml/.mli files, dune, dune-project, opam, Alcotest, qcheck, shrinking, counterexamples, property-based testing, mutation testing, katas or exercises written in OCaml, or asks to convert JS/TS/PHP logic into OCaml. Trigger even if the user just pastes OCaml code with a compiler error and asks "what's wrong here", asks to set up a new dune project, or asks for the OCaml idiom for something they already know how to do in JS/TS. Also use for ReasonML (Reason syntax for OCaml), including .re/.rei files, refmt, rtop, Reason with dune or Melange, or converting between Reason and OCaml syntax. The user is an experienced JS/TS/PHP developer but a genuine OCaml beginner — explanations should assume strong general programming skill and zero OCaml-specific knowledge, never the reverse. DO NOT USE for F#, ReScript (.res), Standard ML, or other ML-family languages unless the user is explicitly comparing them to OCaml.
+description: Write, review, debug, and explain OCaml code and dune projects. Use whenever the user mentions OCaml, .ml/.mli files, dune, dune-project, dune pkg, opam, OCaml 5 domains, effects, Eio or Lwt, upgrading OCaml, Alcotest, qcheck, shrinking, counterexamples, property-based testing, mutation testing, katas or exercises written in OCaml, or asks to convert JS/TS/PHP logic into OCaml. Trigger even if the user just pastes OCaml code with a compiler error and asks "what's wrong here", asks to set up a new dune project, or asks for the OCaml idiom for something they already know how to do in JS/TS. Also use for ReasonML (Reason syntax for OCaml), including .re/.rei files, refmt, rtop, Reason with dune or Melange, or converting between Reason and OCaml syntax. The user is an experienced JS/TS/PHP developer but a genuine OCaml beginner — explanations should assume strong general programming skill and zero OCaml-specific knowledge, never the reverse. DO NOT USE for F#, ReScript (.res), Standard ML, or other ML-family languages unless the user is explicitly comparing them to OCaml.
 ---
 
 # OCaml
@@ -12,6 +12,12 @@ Default to explaining _why_ something is idiomatic, not just _that_ it is — th
 ## Type inference: don't annotate unless asked
 
 OCaml infers types almost always correctly. Unless the user asks for annotations (or a `.mli` requires them), write bindings and functions **without** type annotations, e.g. `let total_ttc price_ht tax_rate = price_ht *. (1. +. tax_rate)`. To see inferred types, use `ocamlc -i file.ml`, `dune utop`, or the toplevel. When reading an inference error, walk the constraints in order: the reported error is the _last_ unsatisfiable constraint, not necessarily the mistake site. Examples and the full method: [type inference and compiler errors](references/inference-and-compiler-errors.md).
+
+## Versions first
+
+Current stable: OCaml 5.5.2, Dune 3.25, opam 2.6 (checked 2026-12-26). Read the project's compiler bound and `(lang dune …)` before using a recent feature: `String.includes` and `Option.Syntax` need 5.5, `Result.Syntax`, `Pqueue`, and labelled tuples 5.4, `effect` patterns 5.3. New projects should start on 5.5.2, not an older 5.5 (security fixes). Features, standard library additions, upgrade traps, opam versus Dune package management, and CI: [modern OCaml](references/modern-ocaml.md).
+
+OCaml 5 has parallelism (`Domain`) and effect handlers, but no built-in event loop, and the type system does not catch data races. For anything with `Domain`, `Atomic`, `Mutex`, effects, Eio, or Lwt, read [concurrency and parallelism](references/concurrency-and-parallelism.md).
 
 ## Core language essentials
 
@@ -70,4 +76,6 @@ Treat `dune build` output as ground truth: type errors usually point at a real l
 | Katas, exercises, or a beginner-to-real-programs learning path    | [Learning resources](references/learning-resources.md)                                                                                                                  |
 | Concrete programs, data structures, or algorithms from the book   | [Learn Programming with OCaml](references/learn-programming-with-ocaml.md)                                                                                              |
 | Reading or writing ReasonML (.re), refmt, Reason↔OCaml syntax map | [ReasonML](references/reasonml.md) · [reasonml.github.io](https://reasonml.github.io/docs/en/what-and-why) · [install](https://reasonml.github.io/docs/en/installation) |
+| Choosing versions, new 5.x features, upgrading, dependencies, CI  | [Modern OCaml](references/modern-ocaml.md)                                                                                                                              |
+| Domains, data races, effects, Eio, Lwt                            | [Concurrency and parallelism](references/concurrency-and-parallelism.md)                                                                                                |
 | Benchmark results                                                 | [Benchmarks](references/benchmarks.md)                                                                                                                                  |

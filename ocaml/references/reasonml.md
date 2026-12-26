@@ -14,7 +14,7 @@ From the official [installation guide](https://reasonml.github.io/docs/en/instal
 
 ```sh
 opam init -y && eval $(opam env)         # once per machine
-opam switch create . 5.1.0 --deps-only   # local switch; any recent OCaml 5.x works
+opam switch create . 5.1.0 --deps-only   # version from the Reason guide; check which newer ones reason supports
 eval $(opam env)
 opam install reason dune                 # reason provides refmt and rtop
 ```
