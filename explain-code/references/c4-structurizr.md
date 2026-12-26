@@ -16,6 +16,8 @@ workspace "Name" "Description" {
 }
 ```
 
+The parser reads line by line: put one statement per line, end the opening line with `{`, and give `}` its own line. `element "X" { shape Cylinder }` on one line, or `;` between statements, is a syntax error.
+
 ---
 
 ## Model Elements
@@ -41,7 +43,7 @@ sys = softwareSystem "System" "Description" {
     db = container "Database" "Description" "PostgreSQL" {
         tags "Database"
     }
-    queue = container "Event Bus" "Description" "RabbitMQ" {
+    orders = container "orders queue" "Orders waiting to be processed" "RabbitMQ queue" {
         tags "Queue"
     }
 }
@@ -60,17 +62,21 @@ api = container "API" "Description" "Node.js" {
 ### Relationships
 
 ```
-user -> sys "Uses" "HTTPS"
+user -> sys "Places orders using"
 web -> api "Calls" "JSON/HTTPS"
 api -> db "Reads/writes" "SQL"
-api -> queue "Publishes events" "AMQP"
+api -> orders "Sends new orders to" "AMQP"
 controller -> service "Delegates to"
-service -> repo "Uses"
+service -> repo "Loads and saves orders using"
 ```
+
+Model each queue or topic as its own container, never the whole broker.
 
 ---
 
 ## View Types
+
+The first quoted string of a view is its **key**, used for file names: only letters, digits, `_` and `-`, no spaces. Set it yourself, since generated keys can change. The second string is the description; use a `title` statement for the text readers see.
 
 ### System Landscape (enterprise / organisation-wide)
 
@@ -136,6 +142,8 @@ views {
 }
 ```
 
+Every step is an instance of a relationship that already exists in the model, so `user -> web` must be declared there first. Prefix a step with `1:`, `2:`… to set the order explicitly. With scope `*` the view shows people and systems, with a container scope it shows components.
+
 ### Deployment (infrastructure)
 
 Deployment grammar:
@@ -200,7 +208,7 @@ styles {
 }
 ```
 
-Built-in shape names: `Box`, `Circle`, `Component`, `Cylinder`, `Ellipse`, `Hexagon`, `Person`, `Pipe`, `RoundedBox`, `WebBrowser`, `MobileDeviceLandscape`, `MobileDevicePortrait`
+Built-in shape names: `Box`, `RoundedBox`, `Circle`, `Ellipse`, `Hexagon`, `Diamond`, `Cylinder`, `Bucket`, `Pipe`, `Person`, `Robot`, `Folder`, `WebBrowser`, `Window`, `Terminal`, `Shell`, `MobileDevicePortrait`, `MobileDeviceLandscape`, `Component`
 
 ---
 
@@ -212,8 +220,7 @@ Tags enable grouping and targeted styling:
 db = container "Database" "Stores data" "PostgreSQL" {
     tags "Database" "Persistent"
 }
-# Then style by tag:
-# element "Database" { shape Cylinder }
+# Then style by tag, in views > styles: element "Database"
 ```
 
 Elements inherit a default tag matching their type (`Person`, `Software System`, `Container`, `Component`).
@@ -236,9 +243,9 @@ workspace "Online Banking" "System context view" {
         tags "External"
     }
 
-    customer -> banking "Views balances, makes payments" "HTTPS"
-    banking -> email "Sends notifications" "SMTP"
-    banking -> mainframe "Reads/writes account data" "XML/HTTPS"
+    customer -> banking "Views balances and makes payments using"
+    banking -> email "Sends notifications using"
+    banking -> mainframe "Reads and writes account data in"
   }
   views {
     systemContext banking "Context" {
@@ -246,8 +253,13 @@ workspace "Online Banking" "System context view" {
       autoLayout
     }
     styles {
-      element "External" { background "#999999"; color "#ffffff" }
-      element "Person" { shape Person }
+      element "External" {
+        background "#999999"
+        color "#ffffff"
+      }
+      element "Person" {
+        shape Person
+      }
     }
   }
 }
@@ -270,16 +282,16 @@ workspace "Online Banking" "Container view" {
       db = container "Database" "Stores users and transactions" "PostgreSQL" {
           tags "Database"
       }
-      queue = container "Event Bus" "Async event processing" "RabbitMQ" {
+      payments = container "payments topic" "Payment events for other services" "RabbitMQ exchange" {
           tags "Queue"
       }
     }
 
-    customer -> spa "Uses" "HTTPS"
+    customer -> spa "Views balances and makes payments using" "HTTPS"
     spa -> api "Calls" "JSON/HTTPS"
     api -> accounts "Routes requests" "gRPC"
     accounts -> db "Reads/writes" "SQL"
-    accounts -> queue "Publishes events" "AMQP"
+    accounts -> payments "Publishes payment events to" "AMQP"
     accounts -> mainframe "Syncs account data" "XML/HTTPS"
   }
   views {
@@ -288,10 +300,19 @@ workspace "Online Banking" "Container view" {
       autoLayout lr
     }
     styles {
-      element "Database" { shape Cylinder }
-      element "Queue" { shape Pipe }
-      element "External" { background "#999999"; color "#ffffff" }
-      element "Person" { shape Person }
+      element "Database" {
+        shape Cylinder
+      }
+      element "Queue" {
+        shape Pipe
+      }
+      element "External" {
+        background "#999999"
+        color "#ffffff"
+      }
+      element "Person" {
+        shape Person
+      }
     }
   }
 }
@@ -302,11 +323,14 @@ workspace "Online Banking" "Container view" {
 ```
 workspace "Accounts Service" "Component view" {
   model {
-    db = softwareSystem "Database" "PostgreSQL" { tags "External" }
-    queue = softwareSystem "Event Bus" "RabbitMQ" { tags "External" }
-
-    accounts = softwareSystem "Accounts Service" "Java Spring Boot" {
-      api = container "Accounts Service" "Business logic and data access" "Spring Boot" {
+    banking = softwareSystem "Online Banking System" "Online banking platform" {
+      db = container "Database" "Stores users and transactions" "PostgreSQL" {
+        tags "Database"
+      }
+      payments = container "payments topic" "Payment events for other services" "RabbitMQ exchange" {
+        tags "Queue"
+      }
+      accounts = container "Accounts Service" "Manages account logic" "Java Spring Boot" {
         controller = component "Account Controller" "Handles HTTP requests" "Spring MVC"
         service = component "Account Service" "Business logic and validation" "Spring Bean"
         repo = component "Account Repository" "Data access layer" "Spring Data JPA"
@@ -315,18 +339,23 @@ workspace "Accounts Service" "Component view" {
     }
 
     controller -> service "Delegates to"
-    service -> repo "Uses"
+    service -> repo "Loads and saves accounts using"
     service -> publisher "Publishes events via"
     repo -> db "Reads/writes" "JDBC"
-    publisher -> queue "Sends messages" "AMQP"
+    publisher -> payments "Publishes payment events to" "AMQP"
   }
   views {
-    component api "Components" {
+    component accounts "Components" {
       include *
       autoLayout
     }
     styles {
-      element "External" { background "#999999"; color "#ffffff" }
+      element "Database" {
+        shape Cylinder
+      }
+      element "Queue" {
+        shape Pipe
+      }
     }
   }
 }
@@ -345,17 +374,20 @@ End of life, never emit: `structurizr.sh`, `structurizr-cli`, `structurizr/cli`,
 
 Flags are long-form only (`-workspace`, `-format`, `-output`).
 
-### Validate
+### Validate and inspect
 
 ```bash
 java -jar structurizr.war validate -workspace workspace.dsl
+java -jar structurizr.war inspect -workspace workspace.dsl -severity error,warning
 ```
+
+`validate` checks the syntax. `inspect` reports modelling problems such as missing descriptions or technologies, and its exit code reflects the violations. It also flags missing docs and decisions, so treat its output as advice, not as a gate.
 
 ### Export
 
 Formats: `plantuml` (= `plantuml/structurizr`), `plantuml/c4plantuml`, `mermaid`, `websequencediagrams` (dynamic views), `static` (HTML site), `json`, `theme`, `png`, `svg`. `d2`, `dot` and `ilograph` are not in the vNext list.
 
-`png`/`svg` use the browser renderer (Playwright + headless Chromium, downloaded on first run) and only work from the preview `.war` or a source build — not the Docker image. Default to PlantUML/Mermaid and render with that tool.
+`png`/`svg` use a headless browser and need a build that includes Playwright: the versioned `structurizr-<version>-playwright.war` or the `structurizr/structurizr:<version>-playwright` image, listed on the [binaries page](https://docs.structurizr.com/binaries). The default `.war` and `latest` image cannot do it: export PlantUML or Mermaid and render with that tool. Structurizr's Mermaid export needs `"securityLevel": "loose"` to render correctly.
 
 ```bash
 java -jar structurizr.war export -workspace workspace.dsl -format plantuml -output out
@@ -366,6 +398,8 @@ java -jar structurizr.war export -workspace workspace.dsl -format mermaid -outpu
 `plantuml/c4plantuml` emits C4-PlantUML; since C4-PlantUML v2.14.0 (bundled with PlantUML) add `!NEW_C4_STYLE=1` for the new visual style.
 
 ### Docker (no Java)
+
+`latest` is a hardened image. If it reports that the mounted directory is not writable, use the `<version>-noble` tag.
 
 ```bash
 docker run --rm -v "$PWD":/usr/local/structurizr structurizr/structurizr \
@@ -383,13 +417,13 @@ docker run -it --rm -p 8080:8080 -v "$PWD":/usr/local/structurizr structurizr/st
 
 ## Mermaid vs Structurizr — When to Use
 
-| Need                                | Use                                                |
-| ----------------------------------- | -------------------------------------------------- |
-| Quick inline preview in chat        | Mermaid                                            |
-| Export PNG/SVG for docs/wiki        | Structurizr                                        |
-| Multiple views from one model       | Structurizr                                        |
-| Organisation-wide system landscape  | Structurizr (no Mermaid C4 equivalent)             |
-| Dynamic / numbered interaction flow | Either (`C4Dynamic` or Structurizr `dynamic`)      |
-| Deployment / infrastructure view    | Structurizr (Mermaid `C4Deployment` is limited)    |
-| Class/method level detail (Level 4) | Mermaid `classDiagram` — no Structurizr equivalent |
-| No tooling available                | Mermaid                                            |
+| Need                                | Use                                                 |
+| ----------------------------------- | --------------------------------------------------- |
+| Quick inline preview in chat        | Mermaid                                             |
+| Export PNG/SVG for docs/wiki        | Structurizr                                         |
+| Multiple views from one model       | Structurizr                                         |
+| Organisation-wide system landscape  | Structurizr (no Mermaid C4 equivalent)              |
+| Dynamic / numbered interaction flow | Structurizr `dynamic`; `C4Dynamic` numbers by order |
+| Deployment / infrastructure view    | Structurizr (Mermaid `C4Deployment` is limited)     |
+| Class/method level detail (Level 4) | Mermaid `classDiagram` — no Structurizr equivalent  |
+| No tooling available                | Mermaid                                             |

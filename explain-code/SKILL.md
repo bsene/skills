@@ -118,3 +118,14 @@ Scenario: `.benchmarks/scenarios/c4-diagram-001-container-view.md` · Run: 2026-
 | claude-haiku-4-5  | 100%    | 100% | +0%   |
 
 > **PASS (run 2026-08-31)**. Opus +33 (67→100); sonnet/haiku already at ceiling. No regressions. Gate per `.agents/skills/skill-optimizer/rules/release-gates.md`.
+
+### After the merge
+
+Run: 2026-12-26, mean of 3 runs, graded by the same model · Logs: `.benchmarks/runs/2026-12-26-c4-ts-update/out/` (with), `.benchmarks/runs/2026-12-26-pmd-and-c4-merge/out/` (without, separate skills)
+
+| Scenario (deepseek-v4.1-flash-1214)   | Without | Separate skills     | Merged | Delta vs without |
+| ------------------------------------- | ------- | ------------------- | ------ | ---------------- |
+| `explain-code-001-worker-walkthrough` | 61%     | 100% (2 valid runs) | 100%   | +39%             |
+| `c4-diagram-001-container-view`       | 89%     | 94%                 | 100%   | +11%             |
+
+> **PASS (run 2026-12-26)**. No regression from the merge. `structurizr validate` accepts all three merged-skill diagrams.
