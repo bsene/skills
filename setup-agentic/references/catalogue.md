@@ -12,7 +12,7 @@ Paths through several skills. Recommend only the steps the project needs.
 
 - **Idea → ship**: `kano` (worth building?) → `example-mapping` (rules and examples) →
   `ai-engineer` (spec, tickets, one per session) → `testing` → `review` → `git-hero`
-- **New system or domain**: `event-storming` → `the-architect` → `c4-diagram`
+- **New system or domain**: `event-storming` → `the-architect` → `explain-code` (C4 diagram)
 - **Something broke**: `dantotsu` (contain, find the cause, prevent) → `testing` (regression)
 - **Legacy code**: `large-scale-refactoring` (get it sponsored) → `mikado-method` (untangle
   dependencies) → `clean-code` (local smells)
@@ -56,7 +56,7 @@ Recommend when the language is a real part of the project, not one stray script.
 | Few, flaky or slow tests, or no CI gate                      | `testing`                     |
 | Heavy use of one library whose behaviour is hard to pin down | `vendor-reference`            |
 | Missing or stale README, bloated `AGENTS.md`, no ADRs        | `repo-docs`                   |
-| Undocumented architecture, people joining                    | `explain-code`, `c4-diagram`  |
+| Undocumented architecture, people joining                    | `explain-code`                |
 | GitLab CI file, inconsistent commit history                  | `git-hero`                    |
 
 ## By need

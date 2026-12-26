@@ -1,15 +1,6 @@
----
-name: c4-diagram
-description: >
-  Generates C4 model architecture diagrams using Structurizr DSL (primary) or Mermaid C4 (fallback).
-  Use when: user asks to "draw a diagram", "create a C4 diagram", "show architecture as a diagram",
-  "generate architecture diagram", "document the system".
-  DO NOT USE for code explanation or walkthroughs (use `explain-code`), class/sequence/ER diagrams
-  (C4 is system-architecture only), or when a diagram is incidental to a code change — only when
-  a C4 diagram is the primary deliverable.
----
-
 # C4 Diagram
+
+For a diagram that is the deliverable itself. C4 covers system architecture only, not sequence or ER diagrams.
 
 ## Workflow
 
@@ -32,16 +23,16 @@ description: >
 
 ## Tool Selector
 
-| Need                                | Use                                                |
-| ----------------------------------- | -------------------------------------------------- |
-| Quick inline preview in chat        | Mermaid → `references/c4-mermaid.md`               |
-| Export PNG/SVG for docs/wiki        | Structurizr → `references/c4-structurizr.md`       |
-| Multiple views from one model       | Structurizr                                        |
-| Organisation-wide system landscape  | Structurizr (no Mermaid C4 equivalent)             |
-| Dynamic / numbered interaction flow | Either (`C4Dynamic` or Structurizr `dynamic`)      |
-| Deployment / infrastructure view    | Structurizr (Mermaid `C4Deployment` is limited)    |
-| Class/method level detail (Level 4) | Mermaid `classDiagram` — no Structurizr equivalent |
-| No tooling available                | Mermaid                                            |
+| Need                                | Use                                                  |
+| ----------------------------------- | ---------------------------------------------------- |
+| Quick inline preview in chat        | Mermaid → [c4-mermaid.md](c4-mermaid.md)             |
+| Export PNG/SVG for docs/wiki        | Structurizr → [c4-structurizr.md](c4-structurizr.md) |
+| Multiple views from one model       | Structurizr                                          |
+| Organisation-wide system landscape  | Structurizr (no Mermaid C4 equivalent)               |
+| Dynamic / numbered interaction flow | Either (`C4Dynamic` or Structurizr `dynamic`)        |
+| Deployment / infrastructure view    | Structurizr (Mermaid `C4Deployment` is limited)      |
+| Class/method level detail (Level 4) | Mermaid `classDiagram` — no Structurizr equivalent   |
+| No tooling available                | Mermaid                                              |
 
 **Default to Structurizr DSL** unless the user explicitly wants a quick Mermaid preview.
 
@@ -80,19 +71,5 @@ Run in order, stop at first success. Structurizr is one tool now: `structurizr.w
 
 ---
 
-→ Structurizr DSL syntax: `references/c4-structurizr.md`
-→ Mermaid C4 syntax: `references/c4-mermaid.md`
-
----
-
-## Benchmark
-
-Scenario: `.benchmarks/scenarios/c4-diagram-001-container-view.md` · Run: 2026-08-31 · Log: `.benchmarks/runs/2026-08-31/c4-diagram-001-container-view.json`
-
-| Model             | Without | With | Delta |
-| ----------------- | ------- | ---- | ----- |
-| claude-opus-4-8   | 67%     | 100% | +33%  |
-| claude-sonnet-4-6 | 100%    | 100% | +0%   |
-| claude-haiku-4-5  | 100%    | 100% | +0%   |
-
-> **PASS (run 2026-08-31)**. Opus +33 (67→100); sonnet/haiku already at ceiling. No regressions. Gate per `.agents/skills/skill-optimizer/rules/release-gates.md`.
+→ Structurizr DSL syntax: [c4-structurizr.md](c4-structurizr.md)
+→ Mermaid C4 syntax: [c4-mermaid.md](c4-mermaid.md)

@@ -1,6 +1,6 @@
 ---
 id: c4-diagram-001-container-view
-skill: c4-diagram
+skill: explain-code
 ---
 
 # Prompt

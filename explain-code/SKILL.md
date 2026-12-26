@@ -1,21 +1,32 @@
 ---
 name: explain-code
 description: >
-  Explains code with C4 model diagrams, analogies, and step-by-step walkthroughs. Use when explaining how code works,
-  teaching about a codebase, onboarding to architecture, or when the user asks "how does this work?",
-  "explain this system", "walk me through this", "what does this code do?", "help me understand this",
-  "show me the architecture", "explain this service", "how is this structured?", "trace the flow",
-  "what happens when X calls Y?", or is new to a codebase and needs orientation.
-  DO NOT USE when: a one-sentence answer suffices — only invoke when an architecture overview, diagram,
-  or step-by-step code walkthrough is the actual need.
+  Explains code with analogies, ASCII diagrams and step-by-step walkthroughs, and generates C4 architecture
+  diagrams as Structurizr DSL or Mermaid.
+
+  TRIGGER when: explaining how code works, onboarding to a codebase, "how does this work?", "explain this system",
+  "walk me through this", "what does this code do?", "how is this structured?", "trace the flow",
+  "what happens when X calls Y?", "show me the architecture"; or "draw a diagram", "create a C4 diagram",
+  "generate architecture diagram", "document the system", Structurizr, Mermaid C4.
+  DO NOT USE when: a one-sentence answer suffices, or a sequence, class or ER diagram is the only deliverable.
 ---
 
 # Explain Code
 
-## Workflow
+## Pick the deliverable
+
+| The user wants                                         | Do                                                                |
+| ------------------------------------------------------ | ----------------------------------------------------------------- |
+| To understand code or a system                         | Follow the walkthrough workflow below, with an ASCII diagram      |
+| A diagram to keep: docs, wiki, C4, Structurizr, export | Read [C4 diagram](references/c4-diagram.md) and follow it instead |
+| Both                                                   | Walkthrough first, then the C4 source as a separate block         |
+
+"Show me the architecture" with no mention of a file or document means the walkthrough.
+
+## Walkthrough workflow
 
 1. **Start with an analogy** — compare the code to something from everyday life
-2. **Pick the right C4 level** — match diagram depth to the question; default Level 2 (Container)
+2. **Pick the right C4 level** — match diagram depth to the question; default Level 2 (Container). See the [level selector](references/c4-diagram.md#c4-level-selector)
 3. **Draw the diagram** — render it as an ASCII box diagram directly in the response (no external tooling). Pick the C4 level per step 2, then build boxes/arrows with plain characters (`+ - | v ^ <- ->`), keeping lines within ~80 columns so it stays readable in a terminal or chat window. Label each box with the component name (and a one-line responsibility if it fits), and label arrows with the action or event that flows along them.
 4. **Walk through the code** — trace inputs to outputs in narrative form: what enters, which functions/modules touch it in order, where state changes, what exits. Name the data, not just the steps.
 5. **Highlight a gotcha** — what's a common mistake or misconception?
@@ -82,6 +93,8 @@ Keep explanations conversational. For complex concepts, use multiple analogies.
 
 ## Benchmark
 
+### Walkthrough
+
 Scenario: `.benchmarks/scenarios/explain-code-001-worker-walkthrough.md` · Run: 2026-08-31 · Log: `.benchmarks/runs/2026-08-31/explain-code-001-worker-walkthrough.json`
 
 | Model             | Without | With | Delta |
@@ -91,3 +104,17 @@ Scenario: `.benchmarks/scenarios/explain-code-001-worker-walkthrough.md` · Run:
 | claude-haiku-4-5  | 50%     | 100% | +50%  |
 
 > **PASS (run 2026-08-31)**. Uniform +50 — largest floor lift in this cycle. Gate per `.agents/skills/skill-optimizer/rules/release-gates.md`.
+
+### C4 diagram
+
+Measured as the separate `c4-diagram` skill, before the merge.
+
+Scenario: `.benchmarks/scenarios/c4-diagram-001-container-view.md` · Run: 2026-08-31 · Log: `.benchmarks/runs/2026-08-31/c4-diagram-001-container-view.json`
+
+| Model             | Without | With | Delta |
+| ----------------- | ------- | ---- | ----- |
+| claude-opus-4-8   | 67%     | 100% | +33%  |
+| claude-sonnet-4-6 | 100%    | 100% | +0%   |
+| claude-haiku-4-5  | 100%    | 100% | +0%   |
+
+> **PASS (run 2026-08-31)**. Opus +33 (67→100); sonnet/haiku already at ceiling. No regressions. Gate per `.agents/skills/skill-optimizer/rules/release-gates.md`.
