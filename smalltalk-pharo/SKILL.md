@@ -87,10 +87,10 @@ Reenskaug's 1979 note frames Thing, Model, View, Editor: the model is the user's
 
 ## Benchmark
 
-Scenario: `.benchmarks/scenarios/smalltalk-pharo-001-headless-ci.md` · Run: 2026-12-26, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-26-pharo-headless/out/smalltalk-pharo-001-headless-ci.*`
+Scenario: `.benchmarks/scenarios/smalltalk-pharo-001-headless-ci.md` · Run: 2026-12-26, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-26-safe-install-and-pharo/out/smalltalk-pharo-001-headless-ci.*`
 
-| Model               | Without | With | Delta |
-| ------------------- | ------- | ---- | ----- |
-| deepseek-v4.1-flash | 79%     | 100% | +21%  |
+| Model                    | Without | With | Delta |
+| ------------------------ | ------- | ---- | ----- |
+| deepseek-v4.1-flash-1214 | 83%     | 100% | +17%  |
 
-> **PASS (run 2026-12-26)**. Baselines use the removed `subclass:…package:` message. The answers were also executed on Pharo 14 against a good, a missing-class, a failing-test, and a no-test project: scripts that pass only the good project went from 1/3 to 3/3, class snippets that run went from 0/3 to 3/3. One with-skill script went red without printing the reason because of an `awk` error.
+> **PASS (run 2026-12-26)**. The answers were also executed on Pharo 14 against a good, a missing-class, a failing-test, and a no-test project. CI scripts that pass only the good project: 0/3 without, 3/3 with. Class snippets that run: 0/3 without, 3/3 with. An earlier run the same day had one with-skill script fail on `save work.image`; that trap was added and checked on this same scenario.

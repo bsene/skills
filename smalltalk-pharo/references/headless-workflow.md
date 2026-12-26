@@ -11,7 +11,8 @@ Run in an empty directory; `140` means Pharo 14.
 ```bash
 curl -L https://get.pharo.org/140 | bash     # Pharo.image, .changes, .sources
 curl -L https://get.pharo.org/vm140 | bash   # ./pharo (headless) and ./pharo-ui
-./pharo --headless Pharo.image save work     # work.image: keep Pharo.image pristine
+./pharo --headless Pharo.image save work     # no extension; creates work.image, keeps Pharo.image pristine
+test -f work.image                           # a missing image would exit 0 later
 ```
 
 ## Edit, load, test
@@ -30,6 +31,8 @@ curl -L https://get.pharo.org/vm140 | bash   # ./pharo (headless) and ./pharo-ui
 | `test` exits 0 when tests fail                                         | Pass `--fail-on-failure` (covers errors too)                                                                                               |
 | `test` exits 0 when no package matches ("0 run")                       | Check the run count; the argument is a package name or regex, not a class                                                                  |
 | Console output names failing tests without the reason                  | `--junit-xml-output` writes `<Package>-Test.xml` with message and stack                                                                    |
+| `save work.image` creates `work.image.image`                           | Give `save` a name without extension: `save work`                                                                                          |
+| Starting an image file that does not exist exits 0                     | In scripts, check it first: `test -f work.image`                                                                                           |
 | `st file.st` keeps the image running                                   | Pass `--quit`                                                                                                                              |
 | Loading the same baseline from another path fails with a conflict      | Start again from a fresh copy of the image                                                                                                 |
 | First runs started in parallel in one directory race on `pharo-local/` | Give each parallel job its own directory                                                                                                   |
