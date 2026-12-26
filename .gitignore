@@ -52,3 +52,6 @@ _build/
 
 # Local agent settings
 .claude/settings.local.json
+
+# Local reference books (copyrighted, never push)
+/books/
