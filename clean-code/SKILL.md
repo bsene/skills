@@ -90,6 +90,8 @@ SOLID, repeated `if/else/switch`, objects vs data structures, livable code (Uncl
 
 Variable scope, strings vs real types, coding to interfaces, naming conventions (Effective Java): [general programming habits](references/general-programming-habits.md).
 
+Input validation and assertions, table-driven logic, variable live time, loops, debugging, performance tuning (Code Complete): [code construction](references/code-construction.md).
+
 Hacker ethos (curiosity- and craftsmanship-led engineering, open-source contribution approach; refuse unauthorized access): [hacker manifesto](references/hacker-manifesto.md).
 
 ## Gotchas
