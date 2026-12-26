@@ -85,6 +85,12 @@ Once classified:
 - **One-dimensional**: agree with the stakeholder on the target quality level. Document the trade-off.
 - **Attractive**: set a strict time-box. If it can't be built within the box, defer it.
 
+**Check how long an Attractive feature stays attractive.** Delight decays into an expectation, and coding agents may
+shorten the time a competitor needs to copy a feature. Before calling one "strategically differentiating", ask what
+remains once it is copied: data, distribution, trust, taste, audience. If nothing does, keep the time-box short. A
+competitor having a feature is not evidence that your users want it: still ask the question pair.
+(Prompted by [End Of An Era](https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era), Steve Troughton-Smith, 2026: one developer's opinion, not market data.)
+
 ### ROUTE — Hand off to implementation
 
 The Kano skill's output is a _decision_: build, refuse, or scope-down. Implementation method is a separate concern.
