@@ -85,6 +85,12 @@ Once classified:
 - **One-dimensional**: agree with the stakeholder on the target quality level. Document the trade-off.
 - **Attractive**: set a strict time-box. If it can't be built within the box, defer it.
 
+**Check how long an Attractive feature stays attractive.** Delight decays into an expectation, and coding agents may
+shorten the time a competitor needs to copy a feature. Before calling one "strategically differentiating", ask what
+remains once it is copied: data, distribution, trust, taste, audience. If nothing does, keep the time-box short. A
+competitor having a feature is not evidence that your users want it: still ask the question pair.
+(Prompted by [End Of An Era](https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era), Steve Troughton-Smith, 2026: one developer's opinion, not market data.)
+
 ### ROUTE — Hand off to implementation
 
 The Kano skill's output is a _decision_: build, refuse, or scope-down. Implementation method is a separate concern.
@@ -142,3 +148,11 @@ Scenario: `.benchmarks/scenarios/kano-001-feature-triage.md` · Run: 2026-06-14
 | claude-haiku-4-5  | 80%     | 100% | +20%  |
 
 > **PASS.** Uniform +20%; load-bearing lift is forcing explicit Kano classification (all baselines skipped the vocabulary). Gate per `.agents/skills/skill-optimizer/rules/release-gates.md`.
+
+Scenario: `.benchmarks/scenarios/kano-001-feature-triage.md` · Run: 2026-12-26, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-26-end-of-an-era/out/kano-001-feature-triage.*`
+
+| Model                    | Without | Previous skill | With | Delta vs without |
+| ------------------------ | ------- | -------------- | ---- | ---------------- |
+| deepseek-v4.1-flash-1214 | 80%     | 100%           | 100% | +20%             |
+
+> **PASS (run 2026-12-26)**. Regression check after the "End Of An Era" additions; the scenario does not exercise them.
