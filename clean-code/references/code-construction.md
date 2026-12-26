@@ -88,6 +88,10 @@ Test the boundaries of a stair-step table: `<` versus `<=`, and the top range. K
 5. **Verify** with the original failure, and add a regression test.
 6. **Search for siblings**: the same mistake is often made elsewhere.
 
+**In a review, reading the code gives you a hypothesis, not a proven cause.** Name the suspected cause, then say which
+reproduction or logged value would confirm it and which would rule it out. Ask for that evidence before the fix merges,
+even when the suspect is a real bug that needs fixing anyway.
+
 One study cited found that more than half of defect corrections were wrong the first time, so a fix deserves as much
 review as new code. For why the defect escaped, use [`dantotsu`](../../dantotsu/SKILL.md).
 

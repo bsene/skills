@@ -90,7 +90,7 @@ SOLID, repeated `if/else/switch`, objects vs data structures, livable code (Uncl
 
 Variable scope, strings vs real types, coding to interfaces, naming conventions (Effective Java): [general programming habits](references/general-programming-habits.md).
 
-Input validation and assertions, table-driven logic, variable live time, loops, debugging, performance tuning (Code Complete): [code construction](references/code-construction.md).
+When the code validates outside input, uses assertions, returns magic values such as `-1`, picks values through a long `if` chain, or carries a bug fix or a performance change, read [code construction](references/code-construction.md) before answering (Code Complete).
 
 Hacker ethos (curiosity- and craftsmanship-led engineering, open-source contribution approach; refuse unauthorized access): [hacker manifesto](references/hacker-manifesto.md).
 
@@ -134,5 +134,13 @@ Scenario: `.benchmarks/scenarios/simple-001-root-cause-fix.md` · Run: 2026-08-3
 | claude-haiku-4-5  | 83%     | 100% | +17%  |
 
 > **SOFT PASS (run 2026-08-31)**. Small uniform gains; no regressions. Gate per `.agents/skills/skill-optimizer/rules/release-gates.md`.
+
+Scenario: `.benchmarks/scenarios/clean-code-003-construction-review.md` · Run: 2026-12-26, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-26-deepseek-v4.1-flash/out/clean-code-003-construction-review.*`
+
+| Model                    | Without | With | Delta |
+| ------------------------ | ------- | ---- | ----- |
+| deepseek-v4.1-flash-1214 | 50%     | 96%  | +46%  |
+
+> **PASS (run 2026-12-26)**. Baselines keep the tier chain and never ask to reproduce the defect. The first draft scored 79%: two of three runs skipped the reference, so its routing line and debugging section were sharpened, then rerun on this same scenario. `clean-code-001` rerun with the final skill: 100%, no regression.
 
 Scenario: `.benchmarks/scenarios/clean-code-002-cupid-review.md` — pending a baseline/skill-on rerun after this merge.
