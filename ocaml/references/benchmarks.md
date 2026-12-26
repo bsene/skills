@@ -30,3 +30,12 @@ Scenarios: `ocaml-003-current-toolchain.md` and `ocaml-001-equality-semantics.md
 | ocaml-001-equality-semantics | 61%     | 83%  | +22%  |
 
 > **PASS (run 2026-12-26)**, after adding the modern OCaml and concurrency references. Without the skill, answers start on 5.4 or guess at 5.6, and write the string split by hand. All six `parse_line` answers and race fixes, with and without the skill, compile and run correctly on 5.5.2: the gain is current versions and shorter code, not correctness. On ocaml-001, runtime-model grounding is still missed in 2 of 3 runs. This run also clears the ocaml-001 rerun left pending on 2026-09-02.
+
+Same scenarios, after replacing the pinned version table with version-independent guidance · Run: 2026-12-26, mean of 3 runs, `deepseek-v4.1-flash-1214`, graded by the same model · Log: `.benchmarks/runs/2026-12-26-ocaml-modern-usage/out/`
+
+| Scenario                     | Without | With | Delta |
+| ---------------------------- | ------- | ---- | ----- |
+| ocaml-003-current-toolchain  | 71%     | 100% | +29%  |
+| ocaml-001-equality-semantics | 56%     | 89%  | +33%  |
+
+> **PASS (run 2026-12-26)**. The version criterion of ocaml-003 now accepts a lookup command or the official releases page, so its scores are not directly comparable with the run above. All three with-skill answers tell the user how to look up the newest release and require 5.5 for `String.split_first`. Runtime-model grounding on ocaml-001 is still missed in 2 of 3 runs.
