@@ -98,17 +98,40 @@ pas en aval : la qualité reste l'affaire de tous.
 
 ## Jusqu'où arrêter de lire ? Le désaccord
 
-| Position                                                                        | Argument                                                                             |
-| ------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| [Martin](https://www.youtube.com/watch?v=5kCISBJwoZo) : 95 % du code jamais lu  | L'humain est trop lent ; il supervise structure et métriques. Contexte surtout solo. |
-| [Farley](https://www.youtube.com/watch?v=PkITOx9lIT8) : regarder l'architecture | Spécifier et vérifier le résultat compte plus que le détail de la solution.          |
-| [Poll](https://www.youtube.com/watch?v=nMIWS42B0k8) : diriger l'attention       | La question n'est pas lire ou non, mais où le jugement est utile.                    |
-| [Myers](https://www.youtube.com/watch?v=5TvlVFZkJ1o) : lire par défaut          | On règle ses garde-fous en lisant. Ne plus rien lire fait perdre la compréhension.   |
+| Position                                                                                                                  | Argument                                                                                                                                    |
+| ------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| [Martin](https://www.youtube.com/watch?v=5kCISBJwoZo) : 95 % du code jamais lu                                            | L'humain est trop lent ; il supervise structure et métriques. Contexte surtout solo.                                                        |
+| [Farley](https://www.youtube.com/watch?v=PkITOx9lIT8) : regarder l'architecture                                           | Spécifier et vérifier le résultat compte plus que le détail de la solution.                                                                 |
+| [Poll](https://www.youtube.com/watch?v=nMIWS42B0k8) : diriger l'attention                                                 | La question n'est pas lire ou non, mais où le jugement est utile.                                                                           |
+| [Myers](https://www.youtube.com/watch?v=5TvlVFZkJ1o) : lire par défaut                                                    | On règle ses garde-fous en lisant. Ne plus rien lire fait perdre la compréhension.                                                          |
+| [Troughton-Smith](https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era) : ne rien lire sur ses projets d'agent | Le code se réécrit en quelques secondes et l'agent le teste mieux que lui. Projets solo ; ses apps en production restent écrites à la main. |
 
 Règle praticable : **lire par défaut, s'éloigner zone par zone**, quand on peut dire ce qui a
 réduit le risque (architecture stable, tests éprouvés, changement répétitif). Une PR de 50 000
 lignes est un symptôme du processus, pas un besoin métier. Pour une grosse migration mécanique,
 valider la **procédure** (en binôme ou en vidéo) plutôt que chaque ligne (Myers).
+
+## Code jetable, logiciel pilotable (Steve Troughton-Smith)
+
+Développeur d'apps Apple, il raconte une année de projets menés avec Codex : émulateurs, portages, jeux
+([billet de décembre 2026](https://www.highcaffeinecontent.com/blog/20261224-End-Of-An-Era)). Témoignage solo et tranché, sans mesure ni
+taux d'échec : ses prédictions (fin des IDE, du middleware, de l'open source) ne sont pas des faits. À retenir :
+
+- **Une référence exécutable sert d'oracle** : pour ses portages et ses émulateurs, l'original
+  montre le résultat attendu. Notre lecture : sans original (ses jeux inédits, par exemple), il faut écrire cet oracle (spec, tests d'acceptation).
+- **Contraintes posées d'emblée** : avertissements traités en erreurs, langage à mémoire sûre, aucune dépendance
+  tierce, aucune image générée. Il choisit aussi un langage qu'il accepterait de relire s'il devait reprendre le code.
+- **Préférer une source éditable à une sortie figée** : des scènes Blender produites par l'agent se corrigent plus
+  tard ; une image générée se refait. Vaut aussi pour les diagrammes et les documents.
+- **Rendre le produit pilotable sans interface** : CLI, API ou MCP. L'agent peut alors s'en servir et le vérifier
+  lui-même. Garder les contrôles d'accès : un agent reste un client non fiable.
+- **Retester les limites** : une tâche ratée par un modèle peut passer quelques semaines plus tard. Garder les échecs
+  comme cas d'essai.
+- **Réécrire n'est pas gratuit en production** (notre réserve) : données, contrats d'API, conformité et utilisateurs ne se régénèrent
+  pas. « Jetable » vaut pour un prototype. Se passer de dépendances aussi : garder les bibliothèques éprouvées pour la
+  cryptographie, l'authentification et les paiements.
+- **Techniquement possible ne veut pas dire permis** (notre réserve) : vérifier licence et droits avant de décompiler, porter ou
+  redistribuer le logiciel d'un autre.
 
 ## Que déléguer : rituels, tactiques, valeurs (Dave Thomas)
 
