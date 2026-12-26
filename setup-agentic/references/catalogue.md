@@ -82,6 +82,7 @@ Only when the user states the need; the repo alone doesn't show it.
 | Keep a log of shipped work                               | `logging-daily-progress`  |
 | Improve a message, pitch or technical document           | `communication`           |
 | GitHub Markdown syntax                                   | `markdown`                |
+| `.pmd` documents, Portable Markdown                      | `portable-markdown`       |
 
 ## Not project setup
 
