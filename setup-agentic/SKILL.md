@@ -2,14 +2,14 @@
 name: setup-agentic
 description: >
   Set up a project with the relevant skills from bsene/skills: inspect the repo, recommend a
-  short evidence-based list, install it after approval, and record when to use each skill in
+  short evidence-based list, give the user the install command, and record when to use each skill in
   AGENTS.md or CLAUDE.md. Also answers "which of these skills or flows fits my situation?".
 disable-model-invocation: true
 ---
 
 # Setup Agentic
 
-Pick the few skills this project needs, install them, and leave a map so nobody has to
+Pick the few skills this project needs, help the user install them, and leave a map so nobody has to
 remember them. Adapted from `ask-matt` and `setup-matt-pocock-skills` in
 [mattpocock/skills](https://github.com/mattpocock/skills) (MIT).
 
@@ -51,7 +51,7 @@ Map evidence and answers to skills with [references/catalogue.md](references/cat
 - Check names against the live list, which wins over the catalogue:
   `npx skills add bsene/skills --list`
 
-Present this, then **wait for approval before installing or editing anything**:
+Present this, then **wait for approval before editing anything**:
 
 | Skill | Evidence in this project | Use it when |
 | ----- | ------------------------ | ----------- |
@@ -61,21 +61,27 @@ command; and the draft `## Agent skills` block with the file it goes in.
 
 ## 4. Install
 
-```sh
-npx skills add bsene/skills --skill <name> <name> --agent <agent> --project --yes
-```
+The user runs the install, not you: the installer asks a person before it replaces files, but
+skips that question when it detects an agent.
 
-- Always pass `--skill` and `--agent` (`claude-code`, `codex`, `cursor`, `pi`, …). `--all`
-  installs everything for every agent.
-- **It overwrites a same-named skill without asking**, local edits included. Before running it,
-  compare your names with the existing skill folders and leave out any match unless the user
-  agrees to replace it.
-- **It skips unknown names without an error.** Afterwards, run `npx skills list --json` and
-  check that every approved skill is there.
-- Installed skills run with the agent's permissions. Point the user to any audit warning the
-  installer prints.
-- No Node.js: clone the repo to a temporary directory and copy the chosen top-level folders,
-  whole, into the agent's skills directory.
+1. **Check for name clashes.** Compare the approved names with the skill folders already in the
+   project. Leave every match out of the command and tell the user. Replacing one is their
+   decision, after they have committed or backed up their version.
+2. **Give the user the command** to run in their own terminal, then wait:
+
+   ```sh
+   npx skills add bsene/skills --skill <name> <name> --agent <agent> --project
+   ```
+
+   Always include `--skill` and `--agent` (`claude-code`, `codex`, `cursor`, `pi`, …); without
+   them the installer offers every skill. Ask the user to read the audit results it prints:
+   installed skills run with the agent's permissions.
+
+3. **Check the result** with `npx skills list --json`. Unknown names are skipped without an
+   error, so confirm that every approved skill is there.
+
+No Node.js: the user can clone the repo and copy the chosen top-level folders, whole, into the
+agent's skills directory. The same clash check applies.
 
 ## 5. Record the map
 
@@ -102,10 +108,10 @@ Report what was installed, what was skipped, and which files changed. Suggest co
 
 ## Benchmark
 
-Scenario: `.benchmarks/scenarios/setup-agentic-001-relevant-skills.md` · Run: 2026-12-25, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-25-setup-agentic/out/setup-agentic-001-relevant-skills.*`
+Scenario: `.benchmarks/scenarios/setup-agentic-001-relevant-skills.md` · Run: 2026-12-26, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-26-safe-install-and-pharo/out/setup-agentic-001-relevant-skills.*`
 
 | Model                    | Without | With | Delta |
 | ------------------------ | ------- | ---- | ----- |
-| deepseek-v4.1-flash-1214 | 33%     | 100% | +67%  |
+| deepseek-v4.1-flash-1214 | 38%     | 100% | +62%  |
 
-> **PASS (run 2026-12-25)**. The first draft scored 87.5%: it never told a user who asked for everything why the list is short. That rule was added and checked on this same scenario. Covers the recommendation only, not a live install.
+> **PASS (run 2026-12-26)**, after moving the install from the agent to the user. All three answers leave the edited skill out and give the user the command. Covers the recommendation only, not a live install.
