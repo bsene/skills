@@ -57,10 +57,14 @@ who clicks merge owns the change.
 
 ## Severity Tiers
 
-Classify the observed behavior, not a label: an incorrect calculation is a Blocker; a name or
-rename is a Nit unless the supplied diff or context proves it breaks compatibility or behavior.
-A renamed field on a returned/public shape is at most a Concern ("check consumers of the old
-name"), never a Blocker without a shown caller; never let it displace the real behavior bug.
+Classify the observed behavior, not a label. When unsure between two tiers:
+
+- **The changed lines compute or decide something that looks wrong** (money, access, stored data),
+  but the intended rule is not stated: Blocker, worded "blocks until [rule] is confirmed". Also ask
+  the question; never downgrade the finding to a Concern because you had to ask.
+- **The harm depends on code you cannot see**, such as a renamed field on a returned shape: Concern,
+  naming the consumer to check. It becomes a Blocker once a broken caller is shown.
+- **Only the name or style is at stake**: Nit.
 
 | Tier        | Criterion                                                                                    | Required Action      |
 | ----------- | -------------------------------------------------------------------------------------------- | -------------------- |
@@ -77,20 +81,21 @@ to treat it as a Blocker before assigning a tier.
 ## Review Context
 - **Scope:** branch diff + staged + unstaged changes
 - **Risk:** Medium
-- **Blast radius:** `createInvoice()` feeds the payment record
+- **Blast radius:** `canAccess()` guards every admin route
 - **Validation evidence:** no test output supplied
 
 ## Blockers
 - `src/auth.ts:42` — expiry check uses `<` not `<=`; off-by-one passes expired tokens
+- `src/auth.ts:57` — suspended users keep access until logout; blocks until that rule is confirmed (Q1)
 
 ## Concerns
-- No test for error path in `processPayment()`
+- No test for the error path in `refreshToken()`
 
 ## Nits
 - `userData` → `user` (same meaning, shorter)
 
 ## Questions
-1. Why is `retryCount` hardcoded to 3 — should this be config?
+1. Should suspending a user end their open sessions immediately?
 ```
 
 ## Deep-Rigor Mode
@@ -124,3 +129,15 @@ Scenario: `.benchmarks/scenarios/review-001-severity-tiers.md` · Run: 2026-08-3
 | claude-haiku-4-5  | 83%     | 83%  | +0%   |
 
 > **NEG (run 2026-08-31)**. Sonnet −16 on the severity-tier boundary; opus +16. Classification ambiguous between criteria and tier table — diagnostic c5-only re-run queued before any edit (cap reached). Gate per `.agents/skills/skill-optimizer/rules/release-gates.md`.
+
+The 2026-08-31 results predate the current severity rules and have not been re-run on those models.
+
+Run 2026-12-27 with `deepseek/deepseek-v4.1-flash-1214`, graded by the same model · Log: `.benchmarks/runs/2026-12-27-review/out/`
+
+| Scenario (`.benchmarks/scenarios/`)    | Runs | Without | Previous skill | With | Delta vs without |
+| -------------------------------------- | ---- | ------- | -------------- | ---- | ---------------- |
+| `review-001-severity-tiers`            | 6    | 67%     | 86%            | 100% | +33%             |
+| `review-001`, tax bug in top tier only | 6    | 100%    | 33%            | 100% | +0%              |
+| `review-002-tampered-gate`             | 3    | 100%    | 100%           | 100% | +0%              |
+
+> **PASS (run 2026-12-27)**. The previous skill demoted the tax bug to a Concern because the tax rule was not stated; "blocks until [rule] is confirmed" fixes that. Its output example also named this scenario's `createInvoice()`, and was replaced. `review-002` is at ceiling and only guards against regressions. Open: with the skill, one run in six still made the renamed field a Blocker, and two in six also blocked on the flat 10% coupon rate.
