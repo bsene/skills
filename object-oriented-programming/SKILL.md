@@ -14,6 +14,8 @@ violation, propose the concrete refactor.
 
 **Core rule:** Use a class only when it creates multiple instances with their own state. Otherwise prefer
 functions, object literals, or types. — Dave Thomas
+([A Stateless Object Isn't an Object](https://pragdave.me/thoughts/active/2024-09-26-stateless-object-isnt-an-object.html):
+keep state in immutable objects, and put the program's logic in functions that transform it.)
 
 ## Step 0 — Should this even be a class?
 
@@ -93,7 +95,7 @@ Don't let callers query an object's state and decide externally — move the dec
 getter chains used to make a decision, `if (obj.getX() > obj.getLimit())` outside the class, `get` then `set` in
 sequence from the caller. Legitimate exceptions: DTOs, value objects, serialization/persistence boundaries, and
 query methods that genuinely transform data for the caller — don't be a "getter eradicator."
-
+A class named `XxxManager` is a common place to find this.
 
 Law of Demeter (call chains, mock-driven design): `references/law-of-demeter.md`
 Full guide, refactor steps, and review checklist: `references/tell-dont-ask.md`

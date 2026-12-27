@@ -105,6 +105,24 @@ const redis = createStorage("redis"); // RedisAdapter — concrete type known
 
 **Trade-offs:** Consumer decoupled from concrete adapters; union return type in `.create` hides the subtype (use overloads to restore it).
 
+### Named construction methods
+
+When one class can be built from different inputs, make the constructor private and name each route, instead of overloading it ([Thomas, Construction Methods](https://pragdave.me/thoughts/active/2003-06-11-construction-methods.html)). `new Square(4)` does not say whether 4 is a side or an area, and types cannot tell the two apart.
+
+```typescript
+class Square {
+  private constructor(readonly side: number) {}
+  static withSide(side: number) {
+    return new Square(side);
+  }
+  static withArea(area: number) {
+    return new Square(Math.sqrt(area));
+  }
+}
+```
+
+Skip it when there is only one way to build the object.
+
 ---
 
 ## Strategy

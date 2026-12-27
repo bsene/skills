@@ -59,6 +59,16 @@ Martin Fowler doesn't strictly follow TDA. Query methods are legitimate when:
 
 The goal is **co-locating behavior with data**, not eliminating accessors. Don't be a "getter eradicator."
 
+## Manager Classes
+
+Dave Thomas, who named this rule with Andy Hunt, looks first for `XxxManager` when a codebase is in trouble: it asks other objects for status and decides for them ([Reactive systems have no top](https://pragdave.me/thoughts/active/2014-01-04-reactive-systems-have-no-top.html)). Vague names such as `Driver` hide the same problem.
+
+1. List what the class asks of others, and move each decision to the object that owns the data.
+2. Name what remains by what it does. His `Driver` became `VcrControls` (UI side) telling a `Player` to `play()`, `rewind()` or `step()`.
+3. If what remains is mostly conditionals on a status, make it a state machine.
+
+A name is only a hint: leave a cohesive class or a framework's own `Manager` alone.
+
 ## Quick Reference
 
 | Ask (avoid)                                | Tell (prefer)                                        |
