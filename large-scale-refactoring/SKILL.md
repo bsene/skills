@@ -102,6 +102,9 @@ can stop at any point, and deliver value early.
 
 Toggles are painful; long-lived branches are worse.
 
+Mechanical migration handed to coding agents (rule that bans the old pattern, throwaway skill, shortcuts to watch for):
+[agent migrations](references/agent-migrations.md).
+
 ## 6. Pitch it
 
 - **Opportunity**: a past refactoring here or in the industry and its business effect;
