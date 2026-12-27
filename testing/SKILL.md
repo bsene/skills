@@ -160,10 +160,10 @@ function sendOverdueReminders() {
 | Auditing test quality against the 12 desiderata properties                           | [TestDesiderata — Quality Audit](references/testdesiderata.md)       |
 | Reviewing tests for BDD compliance and structure                                     | [BDD Test Review](references/bdd-review.md)                          |
 | Directing an AI coding agent: cadence, pipeline, trust model                         | [Testing With AI Coding Agents](references/ai-agent-testing.md)      |
-| Choosing what to mock and what to assert                                             | [Mocks & Fragility](references/mocks-and-fragility.md)               |
+| Choosing what to mock and what to assert; classicist vs mockist                      | [Mocks & Fragility](references/mocks-and-fragility.md)               |
 | Removing mocks: value objects, data builders, matchers, hexagonal core, fakes        | [Avoiding Mocks](references/avoiding-mocks.md)                       |
 | Auditing trustworthiness, maintainability, and readability                           | [Trustworthy & Maintainable Tests](references/trustworthy-tests.md)  |
-| Distributing scenarios across test layers; test recipes; legacy triage               | [Test Strategy & Legacy Code](references/test-strategy.md)           |
+| Distributing scenarios across test layers; integrated-test explosion; legacy triage  | [Test Strategy & Legacy Code](references/test-strategy.md)           |
 | Testing async code, timers, events, or faking modules                                | [Async, Time & Module Faking](references/async-and-time.md)          |
 | Applying Fowler-style portfolio, doubles, production feedback, and LLM practices     | [Martin Fowler's Testing Canon](references/martin-fowler-testing.md) |
 | Identifying and writing smoke tests for CI gates (Hurl or curl)                      | [Smoke Tests](references/smoke-tests.md)                             |
