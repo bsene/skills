@@ -97,6 +97,15 @@ Exception: if only the existence and content of a message matter (logging), exac
 | Use separate connections/units of work for arrange, act, assert               | Verifies persistence, not cache               |
 | Hide noise behind builders; keep only data that matters                       | Short, readable tests                         |
 
+## Private functions: a dissenting view
+
+Dave Thomas tests private functions on purpose ([2017](https://pragdave.me/thoughts/active/2017-03-31-tesing-private-functions.html)): reaching a small function through the public API can need laborious setup and indirect assertions. His condition is to treat the two kinds of test differently:
+
+- **API tests are stable.** The same tests must pass before and after a refactor.
+- **Implementation tests are volatile.** Change or delete them freely when the implementation changes.
+
+Default to the rule below. When setup through the API is the real obstacle, extract the logic into its own module and test that; this gives the same isolation without bypassing visibility.
+
 ## Anti-patterns to flag in review
 
 | Smell                                                | Fix                                                                 |
