@@ -89,6 +89,25 @@ tag name cannot be reused. Tags without a release stay mutable, so consumers sti
   ([Google Cloud keys](https://docs.cloud.google.com/docs/authentication/api-keys-best-practices),
   [budgets](https://docs.cloud.google.com/billing/docs/how-to/budgets)).
 
+## Limits around a running agent
+
+Prompts ask; code outside the model enforces. Condensed from a review of real incidents
+([Rybka, Bloomberg](https://www.youtube.com/watch?v=5O6jLtoeKrg)) and
+[Patterson, Coder](https://www.youtube.com/watch?v=abw_m-DRi1k) (sells such environments).
+
+**Start with the rule of two.** An agent may combine at most two of: untrusted input, private data, external action. All three
+need a person to approve the action.
+
+| What happened                                                            | Check                                                                                                |
+| ------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------- |
+| A chat agent gave away a long-lived token; 700+ companies' data exported | One identity per agent, short-lived and narrowly scoped credentials, no shared keys                  |
+| A low-privilege agent persuaded a stronger one to act                    | Agents authenticate to each other; the caller's rights apply, not the callee's                       |
+| Sandbox had no web access, data left through DNS                         | Outbound traffic denied by default, **DNS included**, enforced outside the sandbox                   |
+| An instruction in Morse code passed the guardrail and moved funds        | A deterministic check on every tool call: amount, target, rate, budget that stops and not only warns |
+| "Code freeze, do not touch prod", then `DROP DATABASE`                   | No production credentials in the environment; destructive commands need approval                     |
+| A document planted an instruction in memory for later                    | Start from a clean state, or review what gets remembered                                             |
+| An MCP server returned other customers' records for a month              | Tenant checked on every query, server side                                                           |
+
 ## Agent-facing services and models
 
 - **Agents on public triggers**: GitLost hid instructions in a public issue; an agent that could read private
