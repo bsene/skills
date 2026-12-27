@@ -48,6 +48,7 @@ Recommend when the language is a real part of the project, not one stray script.
 | Signal                                                       | Skill                         |
 | ------------------------------------------------------------ | ----------------------------- |
 | REST routes, controllers, OpenAPI file                       | `rest-api-design`             |
+| Lessons, exercises, quizzes or a learner code runner         | `learning-platform`           |
 | ORM or SQL in a request path, slow queries                   | `sql-query-performance` (FR)  |
 | Choosing a database, replication, queues, streams            | `data-systems`                |
 | Business rules mixed with framework code                     | `the-architect`               |
