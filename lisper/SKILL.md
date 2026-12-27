@@ -68,10 +68,11 @@ Read only the relevant section of [Lisp programming from the bookshelf](referenc
 
 ## Benchmark
 
-Run 2026-12-24 with `deepseek/deepseek-v4.1-flash-1214`, 3 runs per condition. Mean share of criteria met:
+Run 2026-12-24 (both Scheme rows: 2026-12-27) with `deepseek/deepseek-v4.1-flash-1214`, 3 runs per condition, graded by Claude Sonnet. Mean share of criteria met:
 
 | Scenario (`.benchmarks/scenarios/`)     | Without | With | Delta |
 | --------------------------------------- | ------- | ---- | ----- |
+| `scheme-001-r6rs-to-r7rs-port`          | 83%     | 100% | +17%  |
 | `babashka-001-ship-cli`                 | 67%     | 100% | +33%  |
 | `clojuredart-001-upgrade-and-stale-ui`  | 73%     | 93%  | +20%  |
 | `clojure-001-async-await`               | 89%     | 100% | +11%  |
@@ -79,4 +80,4 @@ Run 2026-12-24 with `deepseek/deepseek-v4.1-flash-1214`, 3 runs per condition. M
 | `clojure-002-jvm-traps`                 | 100%    | 100% | +0%   |
 | `chicken-scheme-001-chicken5-migration` | 100%    | 100% | +0%   |
 
-> **PASS**. The Babashka score was 83% before the page explained why processes fail in a shutdown hook. Older per-model results are in the matching reference files.
+> **PASS**. In the Scheme port, all three answers with the skill ran on MIT Scheme 12.1 and CHICKEN 6.1; none without it did, because the commands did not load the library or asked for a missing `r7rs` module. The Babashka score was 83% before the page explained why processes fail in a shutdown hook. Older per-model results are in the matching reference files.
