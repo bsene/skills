@@ -48,6 +48,36 @@ A subclass or implementation may:
 Red flags: an override that throws for inputs the parent accepted (stronger precondition),
 returns less than the parent promised, or adds a "not supported" branch.
 
+### Type rules and variance
+
+The table above works on values; the compiler checks the same idea on types.
+
+| Element    | Subtype may use                       | Name           |
+| ---------- | ------------------------------------- | -------------- |
+| Parameter  | Same type or a more general one       | Contravariance |
+| Return     | Same type or a more specific one      | Covariance     |
+| Exceptions | Same ones or subtypes, never new ones | Covariance     |
+
+A type parameter that is both read and written must be invariant: treat `Cat[]` as `Animal[]` and
+someone can push a `Dog`. Accept `readonly Animal[]` when you only read.
+
+TypeScript does not enforce all of this. Mutable arrays are covariant, parameters declared with
+method syntax are compared bivariantly even under `strictFunctionTypes` (property syntax,
+`handle: (x: T) => void`, is checked), and thrown exceptions are not part of the type.
+
+### Two traps
+
+- **Square and Rectangle.** With settable `width` and `height`, neither can be a subtype of the
+  other: a rectangle promises that setting one leaves the other alone. Make them read-only and a
+  square is a valid rectangle. Mutability is often what breaks a hierarchy that looks right.
+- **A documented escape hatch.** .NET's `ReadOnlyCollection<T>` implements `IList<T>`, whose `Add`
+  is documented to throw `NotSupportedException` when `IsReadOnly` is true. That is legal by
+  the letter of the contract, but every caller must now check a flag or catch. Put the read-only
+  capability in its own interface so misuse fails at compile time.
+
+"Be liberal in what you accept" is a memory aid for these rules, not a reason to tolerate malformed
+input: when each implementation forgives different mistakes, callers come to depend on them.
+
 ## Command-Query Separation
 
 - Query: returns a value, changes nothing observable. Command: changes state, returns
@@ -74,4 +104,9 @@ returns less than the parent promised, or adds a "not supported" branch.
 - Reuse one contract test suite for every implementation of an interface.
 
 Source: Meyer, "Object-Oriented Software Construction" (design by contract, redefinition
-rule, command-query separation, uniform access, open-closed, single choice).
+rule, command-query separation, uniform access, open-closed, single choice). Type rules and traps:
+Christopher Okhravi, [Liskov Substitution Principle](https://www.youtube.com/watch?v=7hXi0N1oWFU),
+[Covariance and Contravariance](https://www.youtube.com/watch?v=FdFBYUQCuHQ),
+[The Square-Rectangle Problem](https://www.youtube.com/watch?v=J9WZ4xs4Tkc),
+[When Microsoft Violated LSP](https://www.youtube.com/watch?v=3dya1VI_zp8),
+[Robustness Principle Is WRONG?](https://www.youtube.com/watch?v=1B4KjAhQJoQ).

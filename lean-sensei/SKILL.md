@@ -50,6 +50,43 @@ Choose the lens for the activity:
 
 Do not classify design exploration as a defect merely because it introduces variation.
 
+## Find the waste
+
+Use the eight wastes to turn "we are slow" into something observable. Pick the one with evidence,
+not all eight.
+
+| Waste            | In software                                            | First countermeasure                     |
+| ---------------- | ------------------------------------------------------ | ---------------------------------------- |
+| Overproduction   | Features nobody has asked for or validated             | Build from recent customer feedback      |
+| Overprocessing   | Architecture or tooling beyond any evidenced need      | Simplest design that meets today's need  |
+| Defects          | Broken behavior reaching the next step                 | Detect at the source; `dantotsu`         |
+| Inventory        | Started, unmerged, or undeployed work                  | WIP limit; finish before starting        |
+| Transportation   | Needless moves of code or data between environments    | Shorten the pipeline                     |
+| Motion           | Context switching, manual steps, hunting for docs      | Fewer parallel topics; automate          |
+| Waiting          | Approvals, access, reviews, slow builds and tests      | Measure the longest queue; remove it     |
+| Unused talent    | People's ideas and skills not asked for                | Involve practitioners in the improvement |
+
+When one step outpaces the next, move people to the bottleneck instead of feeding its queue. A
+cumulative flow diagram shows where work piles up.
+
+Source: Christopher Okhravi, [8 Wastes of Lean for Software Developers](https://www.youtube.com/watch?v=hnR03T9Hujw).
+
+## Match planning to uncertainty
+
+Settle what kind of system is being discussed before arguing about process (Lehman's types):
+
+| System                      | Can you specify "correct" up front?                 | Planning                             |
+| --------------------------- | --------------------------------------------------- | ------------------------------------ |
+| **S** — a sort, a formula   | Yes, problem and solution                           | Sequential plan is fine              |
+| **P** — a chess engine      | Problem yes; "good enough" needs judgment           | Plan with some iteration             |
+| **E** — used by real people | No; using it changes what people need               | Short iterations on real feedback    |
+
+Most product work is type E: requirements are fixed when knowledge is lowest if you specify
+everything first. A type E product can still contain type S parts, so plan each part on its own terms.
+
+Source: Christopher Okhravi, [E-, P-, S-type Systems](https://www.youtube.com/watch?v=08ZUNsekFdY)
+and [3 Reasons Why Waterfall Doesn't Work](https://www.youtube.com/watch?v=yhwaisT0VTM).
+
 ## Match coaching to the learner
 
 Use North's Dreyfus framing for the specific skill being learned; an expert developer can be a Lean novice. Adapt support as experience grows:
@@ -97,3 +134,15 @@ Adapt Andon to make deviations from the team's expected delivery flow visible an
 - Agree which delivery step to pause when continuing could spread a defect, and what evidence is needed to resume; record signals and outcomes to spot recurring problems.
 
 Treat the signal as a request for support and process improvement, not as a measure of individual performance. This adapts [Fabriq's overview of Andon](https://fabriq.tech/2023/08/11/systeme-andon-lean-management/) and [the Andon overview](https://en.wikipedia.org/wiki/Andon_(manufacturing)), which describe prompt support, pausing production when needed, and learning from recorded alerts.
+
+## Benchmark
+
+Scenario: `.benchmarks/scenarios/lean-sensei-001-slow-delivery.md` · Run: 2026-12-27, deepseek-v4.1-flash-1214, graded by the same model · Log: `.benchmarks/runs/2026-12-27-okhravi/`
+
+| Skill version             | Runs | Score |
+| ------------------------- | ---- | ----- |
+| None                      | 3    | 83%   |
+| Before wastes and planning | 3    | 89%   |
+| With wastes and planning  | 3    | 94%   |
+
+> **PASS (run 2026-12-27)**. Differences of one or two criteria over 3 runs are within noise; the consistent gain is a concrete experiment with an owner, measure and date.

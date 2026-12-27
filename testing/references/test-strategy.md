@@ -13,6 +13,27 @@ legacy codebase. Complements `SKILL.md`'s testing-hierarchy table, which covers 
 | **Low-level-only**                         | All unit tests, no integration/E2E                                                                      | Glue between modules and third-party systems never gets exercised — code works in isolation, breaks wiring in production                                                                                                                                                                                                                                                                                                                   | One high-level test per critical scenario proves the wiring; variations drop back to low levels                                 |
 | **Disconnected low- and high-level tests** | Unit tests and E2E tests pass, but nothing in between; or the two levels assert contradictory behaviors | Middle layers (integration/API) are where most production bugs in collaborating systems land; a gap means silent untested territory                                                                                                                                                                                                                                                                                                        | Map scenarios to levels deliberately — see test recipes below                                                                   |
 
+## Why broad integrated tests cannot carry the edge cases
+
+If `Garden` calls `Pond`, which calls `Fish`, covering every combination from the outside costs
+cases(Garden) × cases(Pond) × cases(Fish). Testing each against its own contract costs roughly
+the sum. With 4 cases each, that is 64 against 12.
+
+The larger risk is a loop: integrated tests still pass on tightly coupled code, so they give no
+design feedback; coupling grows; focused tests become harder to write; the team adds more
+integrated tests. J.B. Rainsberger calls this "integrated tests are a scam".
+
+What to take from it:
+
+- Put each edge case at the lowest layer that owns the rule. Keep a few broad tests for wiring.
+- Isolated tests alone do not prove the parts fit. Run one contract suite against both the fake
+  and the real implementation (see [Avoiding Mocks](avoiding-mocks.md)).
+- The argument targets suites that try to prove correctness from the outside. It does not
+  forbid narrow integration tests against a real database.
+
+Source: Christopher Okhravi, [Integration Tests Are A Scam](https://www.youtube.com/watch?v=tbSml2iyDt4)
+and [The Scam Part](https://www.youtube.com/watch?v=2pwpSU0c_TA), on Rainsberger's talk.
+
 ## Test recipes (ch. 10)
 
 A **test recipe** is the plan for a feature's tests: the list of scenarios, each assigned to the

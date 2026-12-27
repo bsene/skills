@@ -83,6 +83,26 @@ This refines `SKILL.md`'s "mocks are a smell" rule: mocks are not forbidden — 
 to the hexagonal edge. ([Vitest](https://vitest.dev/api/) / [Jest](https://jestjs.io/docs/api)
 mock APIs make it equally easy to do the wrong thing.)
 
+## Classicist or mockist?
+
+|               | Classicist                          | Mockist                                         |
+| ------------- | ----------------------------------- | ----------------------------------------------- |
+| Collaborators | Real                                | Immediate ones replaced                         |
+| Asserts       | Result or state                     | That the unit delegated correctly               |
+| Coupled to    | Observable outcome                  | The shape of the collaboration                  |
+| Main weakness | Cases multiply across collaborators | Breaks on refactor; can pass while wiring fails |
+
+Default to classicist, as the rest of this file does. If a mockist test needs mocks that return
+mocks, the code under test is reaching through its collaborators (Law of Demeter).
+
+**When the outcome cannot be predicted** (simulations, agent-based models), there is no expected
+value to hard-code. Okhravi's answer is to mock and check each interaction. Try these first, since
+they survive refactoring: test each rule alone with known values; assert invariants on the whole
+run (energy conserved, no negative population); replay with a fixed seed.
+
+Source: Christopher Okhravi, [Classicist vs Mockist Testing](https://www.youtube.com/watch?v=eJ_J0Q7mBzU)
+and [Emergence Necessitates Mocking](https://www.youtube.com/watch?v=xyjfCeHSkY0).
+
 ## Only mock types you own
 
 Always wrap third-party libraries in your own thin adapter and mock the adapter — never the
