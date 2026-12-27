@@ -102,6 +102,10 @@ can stop at any point, and deliver value early.
 
 Toggles are painful; long-lived branches are worse.
 
+**A coding agent is doing the migration, or left it half done?** Read [agent migrations](references/agent-migrations.md)
+before answering: ban the old pattern with a CI rule and a shrinking ignore list, give the agent a throwaway migration
+skill, and turn each shortcut it takes into another rule.
+
 ## 6. Pitch it
 
 - **Opportunity**: a past refactoring here or in the industry and its business effect;

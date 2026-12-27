@@ -5,7 +5,7 @@ description: >
   JPA/Hibernate, Prisma) : N+1, index composites et couvrants, pagination par curseur,
   plans d'exécution, concurrence (write skew, verrous), tests d'intégration sur vraie
   base. Déclencheurs : "requête lente", "N+1", "index", "EXPLAIN", "pagination",
-  "bulk insert", "UUID vs ULID", "race condition en base", "in-memory database tests".
+  "bulk insert", "Postgres 18/19", "VACUUM FULL", "read replica lag", "UUID vs ULID", "race condition en base", "in-memory database tests".
 ---
 
 # SQL Query Performance
@@ -54,6 +54,9 @@ Michael Azerhad (concurrence) et Raphaël Oester (ORM vs SQL).
   `(created_at, id) < ($1, $2)` pour que Postgres exploite l'index.
 - Clés : UUID v4 aléatoires fragmentent les index ; préférer UUID v7/ULID (triables) —
   attention, triable = énumérable.
+
+Nouveautés PostgreSQL 18 et 19 (`uuidv7()`, `WITHOUT OVERLAPS`, `ON CONFLICT DO SELECT`, `WAIT FOR LSN`, `REPACK`) et
+leurs pièges : [references/postgres-18-19.md](references/postgres-18-19.md).
 
 ## Mythes
 
