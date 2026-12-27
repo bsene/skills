@@ -85,9 +85,10 @@ npx skills add bsene/skills --skill setup-agentic
 Install `lisper` for the complete Lisp package, including CHICKEN Scheme's compiler, eggs, FFI, and deployment references. Dialect-specific guidance loads on demand; no separate CHICKEN skill is required.
 
 The TypeScript skill follows each project's configured runtime, imports, tests, and verification workflow.
-Its [Total TypeScript reference](typescript/references/total-typescript.md) adds guidance from Matt Pocock's public material on type derivation, `satisfies`, generic inference, conditional types, justified `any`, object-key iteration, type placement, type-checking performance, and type tests.
+Its [Total TypeScript reference](typescript/references/total-typescript.md) adds guidance from Matt Pocock's public material on type derivation, `satisfies`, generic inference, conditional types, and type tests.
 Its [JS pitfalls and idioms reference](typescript/references/js-pitfalls-and-idioms.md) distills coercion, dictionary, iteration, API-design, and async rules from _Effective JavaScript_, _The Good Parts_, _JavaScript Patterns_, and _You Don't Know JS_.
 Its [ES features by edition reference](typescript/references/es-features-by-edition.md) summarizes ES2015–ES2026 additions from the ECMA-262 specification.
+Its [Drizzle reference](typescript/references/drizzle.md) covers the default ORM for new TypeScript projects: schema, 0.x versus v1, traps, migrations, and tests.
 Its [tsconfig and upgrades reference](typescript/references/tsconfig-and-upgrades.md) covers the defaults since TypeScript 6.0, the options removed in 7.0, and the path from 5.x to 7.x.
 Its [domain modeling reference](typescript/references/domain-modeling-functional.md) adapts _Domain Modeling Made Functional_ to TypeScript: workflows, Result pipelines, DTO boundaries, and persistence.
 Its [interview prep reference](typescript/references/interview-prep.md) answers 50 TypeScript interview questions, updated through TypeScript 7.1, with [core topics](typescript/references/interview-prep-core.md) from the official handbook and [exercises](typescript/references/interview-prep-advanced.md) solved from antfu's type-challenges.

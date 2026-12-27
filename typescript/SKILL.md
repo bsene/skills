@@ -7,7 +7,7 @@ description: >
   TRIGGER when: TS/JS code; discriminated unions, generics, narrowing, any vs unknown; Zod
   parse/safeParse; Result types; readonly, `as const`, modules; destructuring, optional
   chaining; pipe/compose/currying; unit tests, mock vs stub; Deno (deno.json, permissions,
-  JSR, Deno.serve, Node-to-Deno migration); tsconfig options, upgrading to TypeScript 6 or 7; TypeScript interview questions or mock interview;
+  JSR, Deno.serve, Node-to-Deno migration); Drizzle ORM or choosing a TypeScript ORM; tsconfig options, upgrading to TypeScript 6 or 7; TypeScript interview questions or mock interview;
   or "is this idiomatic JS/TS".
 
   DO NOT USE for advanced generic/conditional/mapped types or compiler-error puzzles
@@ -34,6 +34,7 @@ Read its agent instructions and configuration before changing tooling or introdu
 → **Total TypeScript / Matt Pocock** (type derivation, `satisfies`, generic inference, `NoInfer`, distributivity, type tests) → [references/total-typescript.md](references/total-typescript.md)
 → **Zod** (schema validation, transforms, coercion, branded types…) → `zod/SKILL.md`
 → **Functional composition** (pipe/compose, currying, pure functions, factories, functional mixins, monoids…) → `composition/SKILL.md`
+→ **SQL databases and ORM choice** (Drizzle by default in new projects; schema, 0.x vs v1, traps, migrations, tests) → [references/drizzle.md](references/drizzle.md)
 → **Node.js design patterns** (async control flow, streams, EventEmitter, DI, batching, workers, scaling) → [references/node-patterns.md](references/node-patterns.md)
 → **JS runtime mechanics** (`this`, closures, prototypes, generators, event-loop order, promises) → [references/js-runtime-mechanics.md](references/js-runtime-mechanics.md)
 → **JS pitfalls & idioms** (coercion, dictionaries, array/iteration, API design, async discipline, surviving patterns) → [references/js-pitfalls-and-idioms.md](references/js-pitfalls-and-idioms.md)
@@ -173,6 +174,14 @@ Scenario: `.benchmarks/scenarios/typescript-005-upgrade-tsconfig.md` · Run: 202
 | deepseek-v4.1-flash-1214 | 62%     | 100%           | 100% | +38%             |
 
 > **PASS (run 2026-12-26)**. No gain over the previous skill, which reached the same answer through `interview-prep.md`. Scenarios `typescript-003-router` and `typescript-004-interview-answers` stay at 100%.
+
+Scenario: `.benchmarks/scenarios/typescript-006-drizzle-data-layer.md` · Run: 2026-12-27, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-27-drizzle/`
+
+| Model                    | Without | With | Delta |
+| ------------------------ | ------- | ---- | ----- |
+| deepseek-v4.1-flash-1214 | 90%     | 100% | +10%  |
+
+> **SOFT PASS (run 2026-12-27)**. The model already knows Drizzle well; the gain is noticing that v1 APIs from the docs don't match an installed 0.45.
 
 Other gate data lives in the leaf footers:
 
