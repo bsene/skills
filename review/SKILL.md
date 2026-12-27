@@ -55,6 +55,10 @@ feature, inspect untrusted prompt input: it is a Blocker when it can influence p
 or actions, otherwise a Concern. Tier review depth by blast radius, not by author; the human
 who clicks merge owns the change.
 
+**Setting up or fixing an automated reviewer** (too many comments, ignored comments, team rules, agents acting on
+them)? No diff is needed: read [Running an Automated Reviewer](references/agentic-code-review.md#running-an-automated-reviewer)
+and cover each point there.
+
 ## Severity Tiers
 
 Classify the observed behavior, not a label. When unsure between two tiers:
