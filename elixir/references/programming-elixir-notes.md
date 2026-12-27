@@ -4,19 +4,19 @@ Original condensed notes (not a reproduction) from _Programming Elixir ≥ 1.6_ 
 
 ## Chapter Map
 
-| Part / Ch | Topic                                              | Notes                                                                 |
-| --------- | -------------------------------------------------- | --------------------------------------------------------------------- |
-| 1 · 2–3   | Pattern matching, immutability                     | SKILL.md core idioms                                                  |
-| 1 · 4–6   | Types, anonymous and named functions, guards, pipe | SKILL.md core idioms                                                  |
-| 1 · 7–8   | Lists and recursion, maps/keyword lists/structs    | [Choosing a Dictionary](#choosing-a-dictionary)                       |
-| 1 · 10–11 | Enum/Stream/comprehensions, strings and binaries   | [Strings and Binaries](#strings-and-binaries)                         |
-| 1 · 12    | Control flow, exceptions                           | [Errors](#errors)                                                     |
-| 1 · 13–14 | Mix project walk-through (`issues` CLI), tooling   | [Project and Tooling](#project-and-tooling)                           |
-| 2 · 15–16 | Processes, links/monitors, nodes                   | [Processes and Nodes](#processes-and-nodes)                           |
-| 2 · 17–21 | GenServer, Supervisors, Applications, Tasks/Agents | [OTP Design](#otp-design)                                             |
-| 3 · 22–24 | Macros, behaviours and `use`, protocols            | [Metaprogramming and Polymorphism](#metaprogramming-and-polymorphism) |
-| 3 · 25    | Sigils, umbrella projects                          | [Project and Tooling](#project-and-tooling)                           |
-| App. 1–2  | Exceptions in depth, typespecs/Dialyzer            | [Errors](#errors), [Project and Tooling](#project-and-tooling)        |
+| Part / Ch | Topic                                              | Notes                                                                                |
+| --------- | -------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| 1 · 2–3   | Pattern matching, immutability                     | SKILL.md core idioms                                                                 |
+| 1 · 4–6   | Types, anonymous and named functions, guards, pipe | SKILL.md core idioms                                                                 |
+| 1 · 7–8   | Lists and recursion, maps/keyword lists/structs    | [Choosing a Dictionary](#choosing-a-dictionary)                                      |
+| 1 · 10–11 | Enum/Stream/comprehensions, strings and binaries   | [Strings and Binaries](#strings-and-binaries)                                        |
+| 1 · 12    | Control flow, exceptions                           | [Errors](#errors)                                                                    |
+| 1 · 13–14 | Mix project walk-through (`issues` CLI), tooling   | [Project and Tooling](#project-and-tooling)                                          |
+| 2 · 15–16 | Processes, links/monitors, nodes                   | [Processes and Nodes](#processes-and-nodes)                                          |
+| 2 · 17–21 | GenServer, Supervisors, Applications, Tasks/Agents | [OTP Design](#otp-design), [API, Server, Implementation](#api-server-implementation) |
+| 3 · 22–24 | Macros, behaviours and `use`, protocols            | [Metaprogramming and Polymorphism](#metaprogramming-and-polymorphism)                |
+| 3 · 25    | Sigils, umbrella projects                          | [Project and Tooling](#project-and-tooling)                                          |
+| App. 1–2  | Exceptions in depth, typespecs/Dialyzer            | [Errors](#errors), [Project and Tooling](#project-and-tooling)                       |
 
 ## Choosing a Dictionary
 
@@ -78,6 +78,34 @@ Set it on the module (`use GenServer, restart: :transient`) or override it with 
 **Tasks, Agents or GenServer:** use the simplest one that works. Wrap a Task or Agent in your own module so you can switch to a GenServer later without touching callers.
 
 **Applications:** an OTP application is closer to a shared library than an "app". `mod:` in `mix.exs` names the callback module, and its `start/2` returns the top supervisor.
+
+## API, Server, Implementation
+
+Thomas's later refinement of the GenServer advice above ([Splitting APIs, Servers, and Implementations](https://pragdave.me/thoughts/active/2017-07-13-decoupling-interface-and-implementation-in-elixir.html), 2017). Three modules instead of one:
+
+| File               | Holds                                                         | Tested                    |
+| ------------------ | ------------------------------------------------------------- | ------------------------- |
+| `lib/kv.ex`        | Public API only; nothing outside the app calls past it        | As callers use it         |
+| `lib/kv/impl.ex`   | Pure logic, no GenServer                                      | Directly, without process |
+| `lib/kv/server.ex` | Callbacks that call `Impl`; no API functions, no domain logic | Through the API           |
+
+- Start with the API and `Impl` only, linked by `defdelegate`. Add `Server` when a process is needed, and change only the API module's body.
+- Function signatures can survive that switch, but behaviour does not: an old map is a snapshot, an old pid sees every later update. Check callers that keep earlier values.
+- His example turns `store` into a `cast`. Use `call` when the caller must know the write succeeded or when you need back-pressure.
+- He prefers small separate apps joined by `path:` dependencies over umbrellas, so that components can be shared between projects.
+
+**Where state lives.** Thomas hides per-session state in a process even when nothing shares it, because callers then cannot depend on its shape ([2019](https://pragdave.me/thoughts/active/2019-01-10-where-does-state-live.html)). The Elixir docs advise the opposite: [do not use processes for code organisation](https://hexdocs.pm/elixir/process-anti-patterns.html#code-organization-by-process). Default to a plain value with an `@opaque` type and accessor functions; use a process for concurrency, shared access or failure isolation.
+
+## Options as Functions
+
+When each boolean option adds a nested `if` to a recursive function, convert the options to functions once, at the API boundary ([Thinking in Transforms](https://pragdave.me/thoughts/active/2014-10-05-thinking-in-transforms-handling-options.html), 2014). Callers still pass booleans; the core only calls functions.
+
+```elixir
+defp format_entry(true), do: fn path, stat -> {path, stat} end
+defp format_entry(false), do: fn path, _stat -> path end
+```
+
+One option used in one place is fine as an `if`.
 
 ## Metaprogramming and Polymorphism
 
