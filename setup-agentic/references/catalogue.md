@@ -92,7 +92,7 @@ Only when the user states the need; the repo alone doesn't show it.
 
 Personal or business skills. Mention one only if the user asks for that topic:
 `freelance-tech` (FR), `tech-hiring` (FR), `sports-training`, `video-transcripts`.
-The `fetch-pr-corpus` and `instagram-profile-to-skill` agents ship as Claude Code plugins,
+The `fetch-pr-corpus`, `instagram-profile-to-skill` and `js-security-scan` agents ship as Claude Code plugins,
 not through `npx skills`; see the repo's README.
 
 ## Easy to confuse

@@ -18,6 +18,12 @@
       "description": "Agent that reads a public Instagram profile through your logged-in Chrome session and turns its captions into a sourced Claude Code skill about the person and their offer.",
       "source": "./instagram-profile-to-skill",
       "category": "productivity"
+    },
+    {
+      "name": "js-security-scan",
+      "description": "Agent that scans JavaScript and TypeScript for malicious patterns and vulnerable code with NodeSecure's js-x-ray, then triages each finding.",
+      "source": "./js-security-scan",
+      "category": "security"
     }
   ]
 }
