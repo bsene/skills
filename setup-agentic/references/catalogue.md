@@ -43,6 +43,8 @@ Recommend when the language is a real part of the project, not one stray script.
 | `Android.bp`, `repo` manifest (the platform, not an app)      | `aosp`            |
 | Tonel `.st`, Metacello baseline                               | `smalltalk-pharo` |
 
+JS/TS projects: also check `mcollina/skills` in [partner-skills.md](partner-skills.md).
+
 ## By project shape
 
 | Signal                                                       | Skill                         |
@@ -94,6 +96,8 @@ not through `npx skills`; see the repo's README.
 
 ## Easy to confuse
 
+- `ai-engineer` is one skill; Matt Pocock's collection with `ask-matt` is the same method as separate
+  commands. Choose one: [partner-skills.md](partner-skills.md).
 - `review` judges a diff; `code-ownership` stops a commit until the user can explain it.
 - `mikado-method` sequences the refactor; `large-scale-refactoring` gets it funded.
 - `ai-engineer` is the process, `agentic-harness` the guardrails, `tdd-with-agents` the test
