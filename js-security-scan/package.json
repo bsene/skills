@@ -1,0 +1,14 @@
+{
+  "name": "js-security-scan",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@nodesecure/js-x-ray": "17.0.0"
+  }
+}

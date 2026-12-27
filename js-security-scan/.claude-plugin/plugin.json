@@ -1,0 +1,7 @@
+{
+  "name": "js-security-scan",
+  "version": "0.1.0",
+  "description": "Agent that scans JavaScript and TypeScript for malicious patterns and vulnerable code with NodeSecure's js-x-ray, then reads the code behind each finding to rule out false positives. Requires Node.js 24+ and npm.",
+  "author": { "name": "Birame Sene", "url": "https://github.com/bsene" },
+  "keywords": ["security", "sast", "javascript", "typescript", "supply-chain", "js-x-ray"]
+}

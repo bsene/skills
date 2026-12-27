@@ -63,6 +63,7 @@ npx skills add bsene/skills --skill setup-agentic
 | Android platform (AOSP)                   | [aosp](/skills/aosp/SKILL.md)                                                                                                                                                                                                  | repo sync, lunch/m, Soong Android.bp, aconfig flags, atest, Cuttlefish, Gerrit contribution                                  |
 | Git as a craft                            | [git-hero](/skills/git-hero/SKILL.md), plus sub-skills                                                                                                                                                                         | Git help (FR / EN), atomic commits, Gitmoji, GitLab DAG                                                                      |
 | Security scan (Trivy + ggshield)          | [security-scan](/skills/security-scan/SKILL.md)                                                                                                                                                                                | Vulns, misconfig, leaked secrets, poisoned repos and agent config; severity-ranked report, agent limits                      |
+| JS/TS security scan (agent)               | [js-security-scan](/skills/js-security-scan/agents/js-security-scan.md)                                                                                                                                                        | Scan a repo, diff or npm package with js-x-ray, then triage each finding                                                     |
 | REST API design                           | [rest-api-design](/skills/rest-api-design/SKILL.md)                                                                                                                                                                            | Core API decisions; on-demand response, collection, reliability and REST-constraint references, webhooks                     |
 | System diagrams                           | [explain-code](/skills/explain-code/SKILL.md)                                                                                                                                                                                  | C4 / Mermaid diagrams and code walkthroughs                                                                                  |
 | Markdown authoring                        | [markdown](/skills/markdown/SKILL.md)                                                                                                                                                                                          | GitHub-Flavored Markdown syntax reference                                                                                    |
@@ -102,10 +103,12 @@ Agents ship as Claude Code plugins from this repo's marketplace:
 ```
 /plugin install fetch-pr-corpus --marketplace bsene/skills
 /plugin install instagram-profile-to-skill --marketplace bsene/skills
+/plugin install js-security-scan --marketplace bsene/skills
 ```
 
 `fetch-pr-corpus` needs `gh` (authenticated), `curl`, and OCaml with `dune` and `yojson`.
 `instagram-profile-to-skill` needs Claude in Chrome with a logged-in Instagram session.
+`js-security-scan` needs Node.js 24+ and `npm`; it installs its pinned scanner on first use.
 
 ## Add a skill
 
