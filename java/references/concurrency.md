@@ -1,6 +1,6 @@
 # Concurrency
 
-Source: _Effective Java_, 3rd ed. (concurrency chapter), paraphrased; updated for Java 21 (JEP 444 virtual threads, JEP 453/480 structured concurrency preview). Verify preview status against https://openjdk.org/jeps/ for your JDK.
+Source: _Effective Java_, 3rd ed. (concurrency chapter), paraphrased; updated for Java 21 (JEP 444 virtual threads), 25 (JEP 506 scoped values) and 28 (JEP 543 structured concurrency, preview before that). Verify preview status against https://openjdk.org/jeps/ for your JDK.
 
 ## Decision table
 
@@ -16,7 +16,7 @@ Source: _Effective Java_, 3rd ed. (concurrency chapter), paraphrased; updated fo
 | Visibility of a flag only          | `volatile` (not enough for compound ops like `i++`)                                                         |
 | Once-only lazy init                | Initialization-on-demand holder class, or plain `static final`; double-checked locking only with `volatile` |
 | Timing                             | `System.nanoTime()` for intervals                                                                           |
-| Per-thread state                   | Avoid `ThreadLocal` with virtual threads at scale; prefer passing context (or `ScopedValue` when final)     |
+| Per-thread state                   | Avoid `ThreadLocal` with virtual threads at scale; prefer passing context (or `ScopedValue`, Java 25+)      |
 
 ## Rules
 
@@ -40,6 +40,8 @@ Source: _Effective Java_, 3rd ed. (concurrency chapter), paraphrased; updated fo
 | Parallel streams for I/O fan-out               | Use a virtual-thread executor instead                                               |
 
 CPU-bound work gets nothing from virtual threads.
+
+**They move the bottleneck, they do not remove it** ([Amigoscode](https://www.youtube.com/watch?v=tThwoWRTY5E)). 10,000 requests still share 50 database connections. A connection pool already limits access, so it needs no extra semaphore; an external service without one does. Set timeouts and an admission limit so that waiting work cannot grow without bound, and measure throughput and errors, not thread count.
 
 ```java
 try (var exec = Executors.newVirtualThreadPerTaskExecutor()) {
