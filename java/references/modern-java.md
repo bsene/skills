@@ -13,7 +13,7 @@ The book targets Java 7-9. Apply its judgment, but use these newer tools. Versio
 | Verbose local types                                                    | `var` for locals when RHS makes the type obvious                                  | 10                           |
 | String concatenation for multiline text/JSON                           | Text blocks `"""`                                                                 | 15                           |
 | Thread pools + async callbacks for I/O scalability                     | Virtual threads (`newVirtualThreadPerTaskExecutor`)                               | 21                           |
-| `ThreadLocal` for request context                                      | `ScopedValue` (check status: preview at time of writing in 21-24)                 | preview                      |
+| `ThreadLocal` for request context                                      | `ScopedValue` ([JEP 506](https://openjdk.org/jeps/506))                           | 25                           |
 | `finalize`/`Object.clone` discussion                                   | Even more firmly: finalization deprecated for removal                             | 18                           |
 | `SecurityManager` guidance                                             | Deprecated for removal; do not build on it                                        | 17                           |
 | `Optional` for return values                                           | Same; plus `Optional.isEmpty`, `or`, `stream`, `orElseThrow()` no-arg             | 9-11                         |
@@ -22,6 +22,11 @@ The book targets Java 7-9. Apply its judgment, but use these newer tools. Versio
 | Builder for large optional-parameter classes                           | Still valid; for records consider a builder or `with*` copy methods               | -                            |
 | `StackWalker` / reflection for caller info                             | `StackWalker`                                                                     | 9                            |
 | Sequential list ops with first/last tricks                             | `SequencedCollection.getFirst()/getLast()/reversed()`                             | 21                           |
+
+## Coming in JDK 28 (due March 2027, not an LTS)
+
+- **Structured concurrency becomes final** ([JEP 543](https://openjdk.org/jeps/543)). It is a preview API before that.
+- **A small JSON API, as an incubator** ([JEP 540](https://openjdk.org/jeps/540)): parse, read fields, write. It has no data binding and no streaming, and it does not aim to replace Jackson. Useful for scripts and single-file tools. It needs `--add-modules`, and the package will be renamed if it graduates, so keep it out of production ([overview](https://www.youtube.com/watch?v=6Au9_XNPAtw)).
 
 ## Items that still hold unchanged
 

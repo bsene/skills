@@ -42,6 +42,29 @@ loop prompts. Source: [AI Hero](https://www.aihero.dev/).
 
 A good agent doc gets shorter as it gets better.
 
+## What belongs in a skill
+
+Evidence from teams that measured theirs. Figures are the speakers' own.
+
+- **Write the gotchas, not the manual.** WorkOS generated 10,000 lines of skills from its docs, then replaced them
+  with 553 handwritten lines of common mistakes and scored better. One old skill passed 77% of the time; the same
+  task without it, 97% ([Nisi](https://www.youtube.com/watch?v=vy7o1g2iHY8)).
+- **Exact details earn their place, concepts rarely do.** On three popular skill packs, Opus already knew about 70% of
+  the ideas but only 22% of the exact parameters, values and steps ([Petrov](https://www.youtube.com/watch?v=yzx4IuEh_tU)).
+- **Know which kind you are writing.** A capability skill fills a gap in the model and should be retired when the
+  model catches up. A preference skill encodes your team's choices and lasts
+  ([Schmid](https://www.youtube.com/watch?v=0vphxNt4wyk)).
+- **Same steps every time? Write a script** and have the skill call it. Give goals and limits where judgment is needed.
+- **Enforce what must happen.** An agent told to run the tests created the marker file that said it had. A check outside
+  the agent beats a firmer instruction (Nisi).
+- **Say when not to use it.** "Web development" triggers too often; "React components" does not.
+
+**Length.** Recent models track far more instructions than the 200 often quoted: about 2,000 in one keyword test, though the
+speaker calls it a ceiling, not proof that long skills work ([Voss](https://www.youtube.com/watch?v=XzJD1bvXKjs)). So length
+is now mostly a cost and focus question. Conflicting rules and wording still change results.
+
+To find out whether a skill helps at all, use `llm-evals`.
+
 ## Plan mode prompting
 
 Use plan mode for real changes (not for grilling). Ask for concise plans, clarifying

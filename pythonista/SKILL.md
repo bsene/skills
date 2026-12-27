@@ -21,14 +21,15 @@ Be explicit, readable, and boring. Use the standard library first, type the publ
 
 ## Route to references
 
-| Need                                                   | Reference                                                      |
-| ------------------------------------------------------ | -------------------------------------------------------------- |
-| Idioms: comprehensions, generators, decorators, dunder | [idioms](references/idioms.md)                                 |
-| Type hints, dataclasses, protocols, mypy/pyright       | [typing-and-data-models](references/typing-and-data-models.md) |
-| pytest, fixtures, parametrization, mocking             | [testing-with-pytest](references/testing-with-pytest.md)       |
-| Venvs, `pyproject.toml`, uv/pip, ruff, packaging       | [tooling-and-packaging](references/tooling-and-packaging.md)   |
-| `asyncio`, threads vs processes, the GIL               | [concurrency](references/concurrency.md)                       |
-| Django, FastAPI, Flask, ORM, security, background jobs | [web-development](references/web-development.md)               |
+| Need                                                                                     | Reference                                                      |
+| ---------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Idioms: comprehensions, generators, decorators, dunder; Python 3.15 syntax and built-ins | [idioms](references/idioms.md)                                 |
+| Properties, `None`, flags, value objects, wrapping APIs                                  | [design-choices](references/design-choices.md)                 |
+| Type hints, dataclasses, protocols, mypy/pyright                                         | [typing-and-data-models](references/typing-and-data-models.md) |
+| pytest, fixtures, parametrization, mocking                                               | [testing-with-pytest](references/testing-with-pytest.md)       |
+| Venvs, `pyproject.toml`, uv/pip, ruff, packaging                                         | [tooling-and-packaging](references/tooling-and-packaging.md)   |
+| `asyncio`, threads vs processes, the GIL                                                 | [concurrency](references/concurrency.md)                       |
+| Django, FastAPI, Flask, ORM, security, background jobs                                   | [web-development](references/web-development.md)               |
 
 ## Core workflow
 
