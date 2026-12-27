@@ -80,6 +80,7 @@ def apply_policies(user: User, request: Request, policies: Iterable[Policy]) -> 
 From [How to stop third-party APIs from ruining your code](https://www.youtube.com/watch?v=vskwNNdnqMc). A wrapper that returns the vendor's object or lets its exceptions through has simplified calls without removing the coupling. Four things must not cross: **operations, data types, errors and vocabulary**.
 
 - Define a `Protocol` with your own verbs (`pay`, `refund`) and your own result type. One module imports the vendor SDK.
+- Catch the vendor's exceptions in that module and raise your own (`PaymentDeclined ... from err`), or return them in the result.
 - Tests then use a small fake instead of patching the SDK.
 - Avoid the pass-through wrapper (`create_payment_intent`), the wrapper that does everything, and hiding what callers must know (payment is pending, customer must authenticate).
 
