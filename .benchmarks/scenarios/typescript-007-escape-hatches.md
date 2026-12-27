@@ -1,5 +1,5 @@
 ---
-id: typescript-006-escape-hatches
+id: typescript-007-escape-hatches
 skill: typescript
 ---
 

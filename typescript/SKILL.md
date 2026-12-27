@@ -183,7 +183,7 @@ Scenario: `.benchmarks/scenarios/typescript-006-drizzle-data-layer.md` · Run: 2
 
 > **SOFT PASS (run 2026-12-27)**. The model already knows Drizzle well; the gain is noticing that v1 APIs from the docs don't match an installed 0.45.
 
-Scenario: `.benchmarks/scenarios/typescript-006-escape-hatches.md` · Run: 2026-12-27, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-27-total-typescript/out/typescript-006-escape-hatches.*`
+Scenario: `.benchmarks/scenarios/typescript-007-escape-hatches.md` · Run: 2026-12-27, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-27-total-typescript/out/typescript-007-escape-hatches.*`
 
 | Model                    | Without | Previous skill | With | Delta vs without |
 | ------------------------ | ------- | -------------- | ---- | ---------------- |
