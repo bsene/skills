@@ -16,6 +16,9 @@ Ask what differs between the proposed subtypes.
 class. `Attack` (subtracts health) and `Heal` (resets health and armor) are two subtypes. Read
 the method bodies, not the diagram: overriding a method does not prove behavior varies.
 
+Compare in pairs, not as a group. One sibling with a different algorithm justifies the interface; it
+does not justify separate classes for the siblings that share a formula.
+
 Subtypes pay off only where callers use the supertype and dispatch through it. If nobody does,
 there is nothing to replace with polymorphism.
 

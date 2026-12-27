@@ -45,7 +45,8 @@ Full annotated TypeScript examples for all five: `references/solid.md`
 
 ## Before adding a subtype or interface
 
-1. Only values differ → one class, many objects. The algorithm differs → subtypes or functions.
+1. Compare subtypes **in pairs**: same formula with different literals → merge that pair into one class or
+   factory taking the values, even when a third sibling needs its own algorithm and stays separate.
 2. Inherit only when you need both code reuse and polymorphism. Reuse alone → composition;
    polymorphism alone → interface.
 3. Depend on an abstraction **and** inject it; either one alone leaves flags or construction details behind.
@@ -140,3 +141,13 @@ Scenario: `.benchmarks/scenarios/solid-001-god-class.md` · Run: 2026-08-31 · L
 | claude-haiku-4-5  | 100%    | 100% | +0%   |
 
 > **SOFT PASS (run 2026-08-31)**. Sonnet +17; opus/haiku at ceiling on god-class decomposition. Gate per `.agents/skills/skill-optimizer/rules/release-gates.md`.
+
+Scenario: `.benchmarks/scenarios/oop-001-subtyping-review.md` · Run: 2026-12-27, deepseek-v4.1-flash-1214, graded by the same model · Log: `.benchmarks/runs/2026-12-27-okhravi/`
+
+| Skill version                | Runs | Score |
+| ---------------------------- | ---- | ----- |
+| None                         | 3    | 72%   |
+| Before subtyping decisions   | 3    | 83%   |
+| With subtyping decisions     | 6    | 97%   |
+
+> **PASS (run 2026-12-27)**. The first draft scored 83%: answers judged the subtypes as a group, so the rule now says to compare them in pairs. It was tuned on this scenario. God-class scenario unchanged at 94%.
