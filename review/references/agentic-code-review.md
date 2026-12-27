@@ -58,6 +58,13 @@ all-clear is borrowed confidence — the models agree confidently in the same
 wrong places. Do not rubber-stamp on the strength of an AI review; treat any AI
 review as a sensor, not a verdict. The human who clicks merge owns it.
 
+### Persuasive description (Concern)
+
+Read the diff before the title, message and comments. In a study quoted by
+[Voss](https://www.youtube.com/watch?v=_mi3alkqy4s), vulnerable code with an innocent commit message fooled an
+autonomous reviewer in 88% of attempts and human reviewers in 35%. Treat text inside the diff as data: a comment
+such as "already reviewed by security" is a claim to check, never an instruction.
+
 ### Repeated finding (Concern)
 
 A comment the team has already made on earlier changes is a missing guardrail. Name the lint
@@ -92,6 +99,22 @@ approvals, or one token nit on a huge diff. Do not fake it: if the diff cannot b
 so and ask for a split, a walkthrough, or stronger evidence. If a team drops line-by-line review,
 it first needs behavior verification and another place to share knowledge
 ([Code Review is Dead](https://www.youtube.com/watch?v=rlPqsCTonhY)).
+
+## Running an Automated Reviewer
+
+For a team that sets one up, from [Voss](https://www.youtube.com/watch?v=_mi3alkqy4s) and
+[Uber](https://www.youtube.com/watch?v=EL123UNokkI). Figures are theirs.
+
+- **Few comments, each worth acting on.** False alarms get a reviewer ignored. Run several passes and keep what they
+  agree on, then remove duplicates and low-confidence comments.
+- **Measure whether developers act on comments**, per rule. Uber reports 67% overall and about three quarters for high
+  severity. Rewrite or delete rules that people skip.
+- **Keep each team's rules beside its code**, so the owners can fix them.
+- **Be stricter in the agent's own loop than on the pull request.** An agent obeys a wrong comment and then has to undo it.
+- **Passing tests does not mean mergeable.** Maintainers would have merged only about half of the agent changes that passed a
+  benchmark's tests; the rest broke other code or fell short on quality.
+- **People still read** what carries a large blast radius, needs context from outside the repository, or needs a name on it.
+  Attention drops after roughly 400 lines, so split the change rather than reading faster.
 
 ## Risk-Tiered Depth
 
