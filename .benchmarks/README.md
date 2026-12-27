@@ -26,6 +26,9 @@ Reports stay local. Use one skill's glob while iterating; only run one compariso
   failed correct code by matching a comment or a constant.
 - **A check that fails in every arm often means the reference was never opened.** Look at the reads in the trace and fix the
   routing line in `SKILL.md` first.
+- **Every new reference needs a routing check**: a `tool_used: Read` grader matching its file name (free), and an unrelated
+  prompt that must not open it. What worked in `SKILL.md`: a line near the top that starts with the user's situation in bold and
+  then says to read the file before answering. A row in a table or a "see also" was often skipped.
 - **LLM graders are the main cost**: three judge calls per grader and run. Thirteen of them made one comparison cost $5.
 - **Three runs only screen.** Rerun a suspicious gap with 8 or more per arm before believing it.
 - Content cases run on Haiku for headroom, trigger cases on Opus. Haiku rarely loads a skill unprompted.

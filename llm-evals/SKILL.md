@@ -85,7 +85,8 @@ Prompts, evidence layout, rubric rules, and shadow rollout: [references/judges.m
   score alone hides.
 
 Datasets without labels, simulated users, side effects, RAG: [references/datasets-and-agents.md](references/datasets-and-agents.md).
-Whether a skill file helps, triggers, or should be deleted: [references/evaluating-skills.md](references/evaluating-skills.md).
+**Judging an agent skill (`SKILL.md`)**, whether it helps, triggers, or should be deleted: read
+[references/evaluating-skills.md](references/evaluating-skills.md) first.
 
 ## Read scores with suspicion
 

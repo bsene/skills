@@ -21,6 +21,9 @@ Be explicit, readable, and boring. Use the standard library first, type the publ
 
 ## Route to references
 
+**Reviewing or designing a class, module or API wrapper?** Always read [design-choices](references/design-choices.md) before answering, even if the problems look obvious.
+It covers properties that do I/O, caches that never expire, `None` in the core, and vendor types or exceptions leaking to callers.
+
 | Need                                                                                     | Reference                                                      |
 | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
 | Idioms: comprehensions, generators, decorators, dunder; Python 3.15 syntax and built-ins | [idioms](references/idioms.md)                                 |

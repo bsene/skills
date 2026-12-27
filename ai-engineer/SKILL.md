@@ -4,7 +4,7 @@ description: >
   Run Matt Pocock's AI Hero engineering process with coding agents: grill an idea,
   record a spec, slice tracer-bullet tickets, implement one ticket per fresh context,
   review on two axes, retro the environment. Also covers diagnosing hard bugs with a
-  tight loop, deep-module codebase design, minimal AGENTS.md/CLAUDE.md, and AFK
+  tight loop, deep-module codebase design, minimal AGENTS.md/CLAUDE.md, writing or trimming a SKILL.md, and AFK
   "Ralph" loops. Triggers: "AI hero", "Matt Pocock", "grill me", "to-spec",
   "to-tickets", "tracer bullet", "Ralph loop", "AFK agent", "context rot",
   "dumb zone", "deep modules for AI", "agent-friendly codebase". For harness
@@ -76,8 +76,11 @@ through the interface. You own the interface and its tests; the agent owns the i
 ## Agent-facing docs
 
 Keep `CLAUDE.md`/`AGENTS.md` near empty: only what is **undiscoverable and globally
-relevant**. Never run `init`. Push steering into skills and linked docs. See
-[references/writing-for-agents.md](references/writing-for-agents.md).
+relevant**. Never run `init`. Push steering into skills and linked docs.
+
+**Writing, shortening or fixing a `SKILL.md`, `AGENTS.md` or prompt file?** Read
+[references/writing-for-agents.md](references/writing-for-agents.md) before answering: what to keep, what to delete, what
+belongs in a script, and evidence that generated skills can make agents worse.
 
 ## Running agents unattended
 

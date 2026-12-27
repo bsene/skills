@@ -12,6 +12,8 @@ description: >
 
 # Testing — Strategy & Philosophy
 
+**Coding agents will write or backfill tests, or you must decide whether to trust theirs?** Always read [Testing With AI Coding Agents](references/ai-agent-testing.md) before answering: file selection, automatic rejection rules, attempt limits, trust model.
+
 Testing is not verification after the fact. It is feedback on design. A test that is hard to write reveals coupling in production code. A test that is hard to name reveals unclear thinking about behavior. The test suite is the living specification of the system — what the code is actually supposed to do. That's true whether a human or an AI agent wrote the code.
 
 ---
@@ -159,7 +161,7 @@ function sendOverdueReminders() {
 | Understanding the four cross-cutting testing principles                              | [Testing Principles](references/principles.md)                       |
 | Auditing test quality against the 12 desiderata properties                           | [TestDesiderata — Quality Audit](references/testdesiderata.md)       |
 | Reviewing tests for BDD compliance and structure                                     | [BDD Test Review](references/bdd-review.md)                          |
-| Directing an AI coding agent: cadence, pipeline, trust model                         | [Testing With AI Coding Agents](references/ai-agent-testing.md)      |
+| Directing an AI coding agent: cadence, pipeline, backfilling tests, trust model      | [Testing With AI Coding Agents](references/ai-agent-testing.md)      |
 | Choosing what to mock and what to assert; classicist vs mockist                      | [Mocks & Fragility](references/mocks-and-fragility.md)               |
 | Removing mocks: value objects, data builders, matchers, hexagonal core, fakes        | [Avoiding Mocks](references/avoiding-mocks.md)                       |
 | Auditing trustworthiness, maintainability, and readability                           | [Trustworthy & Maintainable Tests](references/trustworthy-tests.md)  |
