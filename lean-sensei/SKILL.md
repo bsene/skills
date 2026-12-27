@@ -134,3 +134,15 @@ Adapt Andon to make deviations from the team's expected delivery flow visible an
 - Agree which delivery step to pause when continuing could spread a defect, and what evidence is needed to resume; record signals and outcomes to spot recurring problems.
 
 Treat the signal as a request for support and process improvement, not as a measure of individual performance. This adapts [Fabriq's overview of Andon](https://fabriq.tech/2023/08/11/systeme-andon-lean-management/) and [the Andon overview](https://en.wikipedia.org/wiki/Andon_(manufacturing)), which describe prompt support, pausing production when needed, and learning from recorded alerts.
+
+## Benchmark
+
+Scenario: `.benchmarks/scenarios/lean-sensei-001-slow-delivery.md` · Run: 2026-12-27, deepseek-v4.1-flash-1214, graded by the same model · Log: `.benchmarks/runs/2026-12-27-okhravi/`
+
+| Skill version             | Runs | Score |
+| ------------------------- | ---- | ----- |
+| None                      | 3    | 83%   |
+| Before wastes and planning | 3    | 89%   |
+| With wastes and planning  | 3    | 94%   |
+
+> **PASS (run 2026-12-27)**. Differences of one or two criteria over 3 runs are within noise; the consistent gain is a concrete experiment with an owner, measure and date.
