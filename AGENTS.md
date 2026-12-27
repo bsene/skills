@@ -24,4 +24,5 @@ Coding-agent skill library: each top-level directory is one skill (`SKILL.md` + 
 - Skill dir and frontmatter `name`: short, lowercase, hyphenated.
 - Tooling and helper executables are **OCaml** (dune project under `.pi/`, e.g. `.pi/c2fetch`), never Python. Fetch/scrape tasks included.
 - Commits: one focused skill/concern each, e.g. `feat(skills): add rescript skill`.
+- While a YouTube transcript extraction runs (`/yt-transcripts`), post live progress every 15 minutes until it finishes: videos done/total, rate limits, errors.
 - No secrets, editor config, or generated caches (`_build/`, `.DS_Store`).
