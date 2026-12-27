@@ -183,6 +183,14 @@ Scenario: `.benchmarks/scenarios/typescript-006-drizzle-data-layer.md` · Run: 2
 
 > **SOFT PASS (run 2026-12-27)**. The model already knows Drizzle well; the gain is noticing that v1 APIs from the docs don't match an installed 0.45.
 
+Scenario: `.benchmarks/scenarios/typescript-006-escape-hatches.md` · Run: 2026-12-27, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-27-total-typescript/out/typescript-006-escape-hatches.*`
+
+| Model                    | Without | Previous skill | With | Delta vs without |
+| ------------------------ | ------- | -------------- | ---- | ---------------- |
+| deepseek-v4.1-flash-1214 | 100%    | 95%            | 100% | 0%               |
+
+> **NO MEASURED GAIN (run 2026-12-27)**. The model already answers this scenario without the skill, so it only guards against regressions. One of the three current-skill runs did not open `total-typescript.md`. Scenarios `typescript-003-router`, `typescript-004-interview-answers` and `typescript-005-upgrade-tsconfig` stay at 100% (3 runs each).
+
 Other gate data lives in the leaf footers:
 
 - `type-system/SKILL.md` → `## Benchmark` (scenarios `typescript-001` PASS and `typescript-002` SOFT PASS, run 2026-08-31).
