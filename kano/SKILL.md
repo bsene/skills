@@ -77,6 +77,20 @@ Cross-reference the answers in the evaluation matrix:
 
 For multi-feature or multi-respondent analysis, see `references/kano-questionnaire.md`.
 
+**Weigh commitment above opinion.** Answers to the question pair are stated preferences. When the build is expensive or the
+product is new, look for behaviour before classifying it as worth building:
+
+1. **Past effort**: "What have you tried, and why was it not enough?" Someone who never looked for a solution rarely has a
+   painful problem.
+2. **One key feature**: "Which single one of these matters most?" Build that, not the full list.
+3. **A cost to say yes**: a refundable pre-order, a signed pilot, a scheduled data import. "Great idea" is not evidence.
+   Say plainly that the product does not exist yet, and label mock-ups as mock-ups.
+
+Two biases keep weak features alive: overrating uncertain gains ("only 1,000 subscribers at €10") and sunk cost. Set the
+stop condition before starting, and compare the time spent with its best alternative use.
+(From Lilian Alvarez's account of a hunting-map app that took about a year to reach its first customer:
+[validation](https://www.youtube.com/watch?v=dIAVdNN-uLs), [biases](https://www.youtube.com/watch?v=WzCdWD6GLgg). One founder's experience.)
+
 ### SCOPE — Size the deliverable
 
 Once classified:
