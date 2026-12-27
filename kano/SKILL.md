@@ -82,12 +82,13 @@ product is new, look for behaviour before classifying it as worth building:
 
 1. **Past effort**: "What have you tried, and why was it not enough?" Someone who never looked for a solution rarely has a
    painful problem.
-2. **One key feature**: "Which single one of these matters most?" Build that, not the full list.
+2. **One key feature**: "Which single one of these matters most?" Build that, not the full list. Name your guess, but let
+   the answers choose.
 3. **A cost to say yes**: a refundable pre-order, a signed pilot, a scheduled data import. "Great idea" is not evidence.
    Say plainly that the product does not exist yet, and label mock-ups as mock-ups.
 
-Two biases keep weak features alive: overrating uncertain gains ("only 1,000 subscribers at €10") and sunk cost. Set the
-stop condition before starting, and compare the time spent with its best alternative use.
+Two biases keep weak features alive: overrating uncertain gains ("only 1,000 subscribers at €10") and sunk cost. Ask what
+supports each projected number and say so when nothing does. Set the stop condition before starting, and compare the time spent with its best alternative use.
 (From Lilian Alvarez's account of a hunting-map app that took about a year to reach its first customer:
 [validation](https://www.youtube.com/watch?v=dIAVdNN-uLs), [biases](https://www.youtube.com/watch?v=WzCdWD6GLgg). One founder's experience.)
 
@@ -170,3 +171,12 @@ Scenario: `.benchmarks/scenarios/kano-001-feature-triage.md` · Run: 2026-12-26,
 | deepseek-v4.1-flash-1214 | 80%     | 100%           | 100% | +20%             |
 
 > **PASS (run 2026-12-26)**. Regression check after the "End Of An Era" additions; the scenario does not exercise them.
+
+Scenarios: `kano-001-feature-triage`, `kano-002-new-product-demand` · Run: 2026-12-27, deepseek-v4.1-flash-1214, graded by the same model · Log: `.benchmarks/runs/2026-12-27-podcast-tech/`
+
+| Scenario               | Without | Previous skill | With     |
+| ---------------------- | ------- | -------------- | -------- |
+| 001 feature triage     | not run | 100% (3)       | 100% (3) |
+| 002 new product demand | 93% (6) | 62% (3)        | 95% (6)  |
+
+> **SOFT PASS (run 2026-12-27)**. Number of runs in brackets. The previous skill did worse than no skill on a new product; the commitment notes repair that but do not beat the baseline. Wording was tuned once on scenario 002.
