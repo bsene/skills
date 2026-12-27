@@ -34,6 +34,24 @@ What to take from it:
 Source: Christopher Okhravi, [Integration Tests Are A Scam](https://www.youtube.com/watch?v=tbSml2iyDt4)
 and [The Scam Part](https://www.youtube.com/watch?v=2pwpSU0c_TA), on Rainsberger's talk.
 
+## When a bug reaches production
+
+Pierre Criulanscy's default is no E2E test; each escaped bug decides whether one is owed
+([interview, French](https://www.youtube.com/watch?v=ubgBZSVgLuU)):
+
+1. Could a behaviour-level unit test have caught it? Add it there. Often logic had leaked into an adapter.
+2. Was it a mismatch between a client and an API? Add a consumer contract test: the consumer publishes the requests it
+   makes and the responses it needs, and the provider's build runs them. A stubbed HTTP server alone stays green when
+   the real API changes.
+3. Was it wiring or configuration? Add a smoke test. With a runtime dependency-injection container, one test that
+   resolves every top-level component catches missing registrations
+   ([Vincent Pradeilles](https://www.youtube.com/watch?v=amKXficvrCk)).
+4. Only if none of these can see it, write an E2E test for that case.
+
+Dropping E2E entirely is a personal preference, not a rule: keep one for a critical journey if contracts and monitoring do not
+cover it. For an algorithm with a scaling risk, compare the run time at 10 and 10,000 items with a generous bound rather
+than asserting milliseconds, and keep it out of the release gate if it flickers.
+
 ## Test recipes (ch. 10)
 
 A **test recipe** is the plan for a feature's tests: the list of scenarios, each assigned to the

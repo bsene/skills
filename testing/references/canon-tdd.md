@@ -54,6 +54,18 @@ take them one at a time, in the order that suits what you know:
   verifies the invariants after every operation
   ([session](https://www.youtube.com/watch?v=5vOXlOvN45Q)).
 
+## Learning drill: find the test behind the code
+
+For someone who knows the cycle but freezes on "what do I test?"
+([Nicolas, iOS developer, French](https://www.youtube.com/watch?v=9fqRKYjg6l4)):
+
+1. Write the few lines of production code you have in mind.
+2. Ask which test would have **forced** those lines, and write it.
+3. Delete the production code, watch the test fail, then write the code again.
+
+Start on new, dependency-free code such as a formatter, then add one dependency. Stop using the drill once the test comes
+to mind first: it is training, not the workflow.
+
 ## When TDD does not fit
 
 [TDD Prerequisites](https://newsletter.kentbeck.com/p/tdd-prerequisites). All four must hold:
