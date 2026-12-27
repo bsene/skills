@@ -206,3 +206,12 @@ Scenario: `.benchmarks/scenarios/testing-002-simulation-and-explosion.md` · Run
 | With integrated-test notes   | 3    | 95%   |
 
 > **SOFT PASS (run 2026-12-27)**. The earlier skill scored below no skill here because answers skipped the cost of combinations; the new notes recover that but do not beat the baseline. Agent-strategy scenario: 94% before, 100% after.
+
+Scenarios: `testing-002-simulation-and-explosion`, `testing-003-escaped-bug` · Run: 2026-12-27, deepseek-v4.1-flash-1214, graded by the same model, 3 runs · Log: `.benchmarks/runs/2026-12-27-podcast-tech/`
+
+| Scenario                     | Without | Previous skill | With |
+| ---------------------------- | ------- | -------------- | ---- |
+| 002 simulation and explosion | not run | 90%            | 100% |
+| 003 escaped bug              | 93%     | 100%           | 100% |
+
+> **NEUTRAL (run 2026-12-27)**. No regression after the escaped-bug and learning-drill notes, but no measurable gain: scenario 003 was already at ceiling.
