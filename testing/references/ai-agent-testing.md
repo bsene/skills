@@ -101,6 +101,30 @@ Uncle Bob's stated practice: he no longer reads most AI-written code, and relies
 
 ---
 
+## Backfilling Tests With Agents (Duolingo)
+
+700+ merged PRs took the targeted layers of a legacy iOS app from 9% to 59% coverage in eight months, each PR approved
+by a human ([talk](https://www.youtube.com/watch?v=D_4Rn6uLdQM), their figures). What transfers:
+
+1. **Trial by hand first.** Two local batches merged about half their PRs. The rejects showed what to fix: mixed test
+   frameworks, an unmockable singleton, tests based on timing.
+2. **Choose files the agent can test well**: testable layers first, large and legacy files last, UI excluded.
+3. **Reject by rule before any review.** A test PR that touches production code is closed. A judge then rejects changed,
+   deleted or disabled tests and long waits.
+4. **Limit the loop**: five attempts to fix CI, then close. A rejected file waits 30 days.
+5. **Let the agent build and lint locally.** Without the toolchain, 13.6% of PRs failed on lint alone.
+
+Coverage says the code ran, not that the tests would catch a bug: add mutation testing on critical modules.
+
+**Two cheap safeguards**
+
+- **Check the claim, not the summary.** An agent's PR said all checks passed; its trace showed two of them run in a way
+  that could not pass ([talk](https://www.youtube.com/watch?v=gbeuC0ud1p4)). Take results from CI or saved output.
+- **Block the network and real keys in unit tests.** One agent wired a unit suite to a paid production model, and the owner
+  learned from the bill ([talk](https://www.youtube.com/watch?v=6TjFjHPjVH0)).
+
+---
+
 ## What Doesn't Change
 
 These hold regardless of who's typing:
