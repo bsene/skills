@@ -110,7 +110,8 @@ For a team that sets one up, from [Voss](https://www.youtube.com/watch?v=_mi3alk
 - **Measure whether developers act on comments**, per rule. Uber reports 67% overall and about three quarters for high
   severity. Rewrite or delete rules that people skip.
 - **Keep each team's rules beside its code**, so the owners can fix them.
-- **Be stricter in the agent's own loop than on the pull request.** An agent obeys a wrong comment and then has to undo it.
+- **Use a higher confidence bar for comments sent to a coding agent than for comments shown to people.** A person ignores a
+  wrong comment; an agent obeys it and breaks working code. Minor style comments are fine for the agent, not for people.
 - **Passing tests does not mean mergeable.** Maintainers would have merged only about half of the agent changes that passed a
   benchmark's tests; the rest broke other code or fell short on quality.
 - **People still read** what carries a large blast radius, needs context from outside the repository, or needs a name on it.

@@ -1,9 +1,9 @@
 ---
 name: security-scan
 description: >
-  Security review of a repo or diff using Trivy (vulnerabilities, secrets, misconfigurations, licenses) and ggshield (GitGuardian secret scanning).
+  Security review of a repo, a diff, or an AI agent before launch. Repos: Trivy (vulnerabilities, secrets, misconfigurations, licenses) and ggshield (GitGuardian secret scanning). Agents: what to lock down when one reads outside text, reaches private data or acts through tools or MCP.
 
-  TRIGGER when: security review, security scan, audit dependencies, find leaked secrets/credentials/API keys, CVE check, scan Dockerfile/Terraform/Kubernetes manifests, scan container image, pre-release or pre-commit security gate, mentions trivy or ggshield, audit a CI/CD pipeline (GitHub Actions, GitLab CI), supply chain security, pin actions, pull_request_target, masked secrets, poisoned repository, malicious agent config or hooks (.claude, .cursor, .mcp.json), npm/pnpm worm, minimum release age.
+  TRIGGER when: security review, security scan, audit dependencies, find leaked secrets/credentials/API keys, CVE check, scan Dockerfile/Terraform/Kubernetes manifests, scan container image, pre-release or pre-commit security gate, mentions trivy or ggshield, audit a CI/CD pipeline (GitHub Actions, GitLab CI), supply chain security, pin actions, pull_request_target, masked secrets, poisoned repository, malicious agent config or hooks (.claude, .cursor, .mcp.json), npm/pnpm worm, minimum release age, launching or hardening an AI agent, prompt injection, MCP server access, agent permissions, sandbox egress.
   DO NOT USE for manual code-level vulnerability review (use the built-in security-review) or pentesting.
 ---
 
@@ -38,6 +38,10 @@ Two tools, two jobs: **Trivy** = vulns, misconfig, secrets in files/images. **gg
 ## CI/CD and supply chain
 
 Scanners do not see pipeline design flaws. When the target includes `.github/workflows/`, `.gitlab-ci.yml`, Kubernetes Secrets or Terraform state, also apply [ci-supply-chain](references/ci-supply-chain.md): masked ≠ protected, pin by SHA/digest, least-privilege tokens, pwn requests, scan the toolchain itself.
+
+When the target **is an agent** (it reads outside text, reaches data, or acts through tools), the scanners do not apply. Go
+through every row of [Limits around a running agent](references/poisoned-repos-and-agents.md#limits-around-a-running-agent):
+the combination of access, identity, outbound traffic including DNS, checks outside the model, memory, tenant isolation.
 
 When the target includes agent settings (`.claude/`, `.cursor/`, `.gemini/`, `.vscode/`, `.mcp.json`), a JavaScript lockfile, published releases, an MCP server, or a suspected compromise, apply [poisoned-repos-and-agents](references/poisoned-repos-and-agents.md): review agent config as code, delay new package versions, and check the machine before revoking tokens.
 
