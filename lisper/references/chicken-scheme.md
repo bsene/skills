@@ -1,8 +1,8 @@
 # CHICKEN Scheme
 
-Use this guidance for CHICKEN programs, eggs, `csi`/`csc`, Scheme-to-C compilation, and C interop. Other Scheme implementations have different module systems, package managers, and idioms; preserve the project's implementation.
+Use this guidance for CHICKEN programs, eggs, `csi`/`csc`, Scheme-to-C compilation, and C interop. For portable R7RS/R6RS code or another implementation, read [Scheme](scheme.md).
 
-CHICKEN is a Scheme-to-C compiler + interpreter. It produces portable, efficient C from Scheme source and supports R5RS / R7RS (via extension). The main commands are:
+CHICKEN is a Scheme-to-C compiler + interpreter. It produces portable, efficient C from Scheme source and supports R5RS / R7RS (built in from CHICKEN 6; the `r7rs` egg on CHICKEN 5). The main commands are:
 
 | Command             | Purpose                                      |
 | ------------------- | -------------------------------------------- |

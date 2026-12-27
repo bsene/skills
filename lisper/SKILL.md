@@ -1,6 +1,6 @@
 ---
 name: lisper
-description: Write, review, debug, and configure Lisp-family code, including Common Lisp, Scheme, CHICKEN Scheme, Racket, JVM Clojure, ClojureScript, ClojureDart, Emacs Lisp, Hy, Fennel, and Janet. Use for CHICKEN eggs, csi/csc, Scheme-to-C compilation and FFI, .clj/.cljc/.cljs/.cljd files, deps.edn, Leiningen, shadow-cljs, ClojureDart Flutter apps (cljd.flutter, clj -M:cljd), JVM/JS/Dart interop, CLJS compiler configuration and async code, Clojure/CLJS monoids and partitioned aggregation, unspecified Lisp tasks, dialect comparisons, and ports between Lisps. Distinguish Babashka/nbb scripts from JVM Clojure and compiled CLJS.
+description: Write, review, debug, and configure Lisp-family code, including Common Lisp, Scheme, CHICKEN Scheme, Racket, JVM Clojure, ClojureScript, ClojureDart, Emacs Lisp, Hy, Fennel, and Janet. Use for R7RS/R6RS libraries (.scm, .sld, .sls), SRFIs, CHICKEN eggs, csi/csc, Scheme-to-C compilation and FFI, .clj/.cljc/.cljs/.cljd files, deps.edn, Leiningen, shadow-cljs, ClojureDart Flutter apps (cljd.flutter, clj -M:cljd), JVM/JS/Dart interop, CLJS compiler configuration and async code, Clojure/CLJS monoids and partitioned aggregation, unspecified Lisp tasks, dialect comparisons, and ports between Lisps. Distinguish Babashka/nbb scripts from JVM Clojure and compiled CLJS.
 ---
 
 # Lisper
@@ -21,7 +21,7 @@ Inspect source headers, imports, project manifests, and the documented run comma
 | Jolt                         | `jolt` command or shebang                                                                | [Jolt](https://github.com/jolt-lang/jolt): Clojure on Chez Scheme; check its library list before assuming a JVM library works                                                                           |
 | Phel                         | `.phel`, `phel-lang/phel-lang` in `composer.json`                                        | [Phel documentation](https://phel-lang.org/): Clojure-like, compiles to PHP; keep PHP runtime constraints                                                                                               |
 | CHICKEN Scheme               | CHICKEN imports, eggs, `csi`, `csc`, `chicken-install`                                   | [CHICKEN Scheme guidance](references/chicken-scheme.md)                                                                                                                                                 |
-| Other Scheme implementations | Imports, library declarations, executable name, required Scheme report                   | [Scheme implementation reference](#scheme-implementation-reference), then the implementation's manual                                                                                                   |
+| Other / portable Scheme code | `.sld`, `.sls`, `define-library`, `(import (scheme base))`, `(import (rnrs))`            | [Scheme guidance](references/scheme.md), then the implementation's manual                                                                                                                               |
 | Racket                       | `.rkt`, `#lang`, `info.rkt`                                                              | [Racket Guide](https://docs.racket-lang.org/guide/); honor the actual `#lang`, including teaching and typed languages                                                                                   |
 | Common Lisp                  | `.lisp`, `.cl`, `.asd`, `defpackage`, `in-package`, implementation invocation            | [Common Lisp guidance](#common-lisp)                                                                                                                                                                    |
 | Emacs Lisp                   | `.el`, file-local variables, `require`, `provide`                                        | [Emacs Lisp manual](https://www.gnu.org/software/emacs/manual/html_node/elisp/); inspect lexical binding and the supported Emacs version                                                                |
@@ -34,15 +34,6 @@ For another Lisp dialect, identify its implementation and consult its language m
 For Clojure/ClojureScript aggregation, merging, `reduce`/`fold`, empty collections, or partitioned/parallel summaries, read [Monoids](references/monoids.md). Check associativity and a natural identity before using partitioned reduction; prefer core functions over a new abstraction.
 
 For required map keys, `:keys!`, `:select`/`:excess`/`:missing`, `selector`, or passing data through without breaking on unknown keys, read [Checked keys and selection](references/checked-keys-and-selection.md) (Clojure 1.13, alpha in December 2026).
-
-## Scheme implementation reference
-
-Use [Scheme Implementations — get.scheme.org](https://get.scheme.org/) to discover implementations and their reported R5RS, R6RS, or R7RS support. It includes CHICKEN, Chez, Chibi, Gambit, Gauche, Guile, MIT/GNU Scheme, Racket, and others.
-
-- Preserve the project's implementation and required report. For a new project, use the user's deployment, embedding, and library needs to narrow the choices.
-- Follow the directory's implementation link for exact module syntax, package tooling, extensions, and standards limitations; the directory is a starting point, not a compatibility guarantee.
-- Distinguish report features, SRFIs, and implementation extensions. Do not assume a library or import form from one Scheme works in another.
-- Load the bundled [CHICKEN guidance](references/chicken-scheme.md) only when CHICKEN is the target; Racket's `#lang` also determines which language rules apply.
 
 ## Common Lisp
 
