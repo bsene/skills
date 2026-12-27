@@ -47,7 +47,7 @@ For type derivation (`keyof typeof`, indexed access), `satisfies`, generic infer
 - **Variance** — Functions are covariant in return type and contravariant in parameters, so a handler with a narrower parameter type is not assignable where a wider one is expected (TS2345). Under [strictFunctionTypes](https://www.typescriptlang.org/tsconfig/#strictFunctionTypes) this is checked only for function-_property_ syntax — method syntax stays bivariant — so declare callback-typed options as properties.
 - **Type branding** — Prevents mixing structurally identical types (`UserId` vs `SessionToken`) at zero runtime cost; use `unique symbol`. Example in [structural typing and branding](references/structural-typing-and-branding.md).
 - **Companion object pattern** — Bind one name to both a type and a const value so one import covers both.
-- **`as const`** — Only when no type exists yet for what you derive; otherwise annotate with the existing type — see `../rules/favor-existing-types-over-as-const.md`.
+- **`as const`** — Never keep a derived type beside a handwritten copy of it: derive from the value, or annotate with the type — see `../rules/favor-existing-types-over-as-const.md`.
 - **Escape hatches** — `as T`, `!`, `!:` are a last resort; see `../rules/avoid-type-assertions.md`.
 
 Do NOT prefix interfaces with `I`. See `../rules/no-interface-prefix.md`.
