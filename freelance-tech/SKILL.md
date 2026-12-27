@@ -6,7 +6,7 @@ description: >
   et la relation avec les ESN/intermédiaires. Déclencheurs : "TJM", "trouver une mission",
   "prospecter", "relancer un recruteur", "négocier", "Malt", "ESN", "intercontrat",
   "fin de mission", "message de prospection", "faire un effort sur le prix",
-  "objection prix", "remise", "trop cher".
+  "objection prix", "remise", "trop cher", "100 % télétravail", "régie ou forfait", "profil LinkedIn freelance".
 ---
 
 # Freelance Tech
@@ -14,6 +14,9 @@ description: >
 Synthèse de posts LinkedIn (2025-2026) : Lilian Alvarez, Karim Belamri, Jessica Cecchini,
 Stefan Ménard ; négociation de prix : Quentin Despas (vente B2B). Les chiffres cités viennent de ces auteurs (études RAIN Group, Hunter,
 Harvard) et ne sont pas vérifiés ici.
+
+Pour les profils, les cibles à contacter, l'argumentaire par interlocuteur, le choix régie/forfait et la vie de mission :
+[Acquisition, interlocuteurs et vie de mission](references/acquisition-et-mission.md).
 
 ## Deux modèles, deux stratégies
 
@@ -33,6 +36,11 @@ Modèles de relance : « Je me permets de revenir vers vous, avez-vous pris conn
 de mon dernier message ? » / « Le projet est-il toujours d'actualité ? ». Multi-canal.
 Il faut en moyenne 5 à 10 contacts pour un premier rendez-vous ; un message sans
 réponse n'est pas un refus.
+
+## Trouver l'étape qui bloque
+
+Pas de sollicitation → positionnement ou visibilité. Des ESN mais aucun client → CV. Des clients mais aucune signature →
+discours non aligné sur l'offre. Corriger cette étape-là d'abord (Alvarez, détails dans la référence).
 
 ## Prospection
 
@@ -70,6 +78,11 @@ réponse n'est pas un refus.
 - Télétravail : à négocier **en fin de processus**, une fois retenu (~20-25 % de succès
   contre <1 % en début). Formulation : « J'ai très envie de travailler avec vous.
   Entre-temps, j'ai été sollicité par d'autres… » (Alvarez).
+
+- **Vérifier qui décide** : un recruteur d'ESN peut bouger sur sa marge, rarement sur le budget ou le télétravail. Lui
+  fournir l'argumentaire à transmettre au client plutôt que d'insister (Alvarez).
+- Refus du télétravail = souvent un manque de confiance : proposer des références joignables, un compte rendu régulier,
+  deux premières semaines sur place.
 
 ### « Il va falloir faire un effort sur le prix » (Despas)
 
