@@ -2,6 +2,29 @@
 
 Bench harness for the skills in this repo. Goal: measure with-skill vs without-skill deltas per model, per scenario, per criterion — the loop defined in `.agents/skills/skill-optimizer/SKILL.md`.
 
+## Plugin evals (pilot)
+
+`claude plugin eval` replaces the hand-rolled loop below for `elixir` and `object-oriented-programming`. Cases live in
+`evals/<case>/`; [the docs](https://code.claude.com/docs/en/plugin-evals) describe the format.
+
+```sh
+ocaml .benchmarks/evals.ml 'oop-*'                          # none vs main vs HEAD, 3 runs
+ocaml .benchmarks/evals.ml 'trigger-*' main HEAD 3 none     # does the skill load unprompted?
+```
+
+It needs `jq`, uses your Claude account, and compares committed versions of the skills with the cases on disk.
+Reports stay local. Use one skill's glob while iterating; only run one comparison at a time.
+
+- **Content and triggering are separate cases.** Content cases name the skill in `append_system_prompt` and check
+  `skill-fired`: if it did not load, ignore that comparison. `trigger-*` cases give no hint and include requests that
+  must not load the skill.
+- **Prefer `regex` graders over a file the case asks Claude to write.** An LLM grader given the same answer five times
+  returned 3 passes and 2 failures. Keep `llm` graders for reasoning, one claim per file.
+- **A case that passes without the skill cannot show a gain.** Keep it only as a regression check.
+- **A case must exercise the changed text**, or old versus new measures noise.
+- **Three runs only screen.** Rerun a suspicious gap with 8 or more per arm before believing it.
+- Content cases run on Haiku for headroom, trigger cases on Opus. Haiku rarely loads a skill unprompted.
+
 ## Loop
 
 1. **Baseline** — run scenario prompt with skill OFF, record response to `runs/<date>/baseline.jsonl`.
