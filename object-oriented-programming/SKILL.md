@@ -13,9 +13,7 @@ patterns, Tell Don't Ask, and Object Calisthenics. Don't recite theory — point
 violation, propose the concrete refactor.
 
 **Core rule:** Use a class only when it creates multiple instances with their own state. Otherwise prefer
-functions, object literals, or types. — Dave Thomas
-([A Stateless Object Isn't an Object](https://pragdave.me/thoughts/active/2024-09-26-stateless-object-isnt-an-object.html):
-keep state in immutable objects, and put the program's logic in functions that transform it.)
+functions, object literals, or types. — [Dave Thomas](https://pragdave.me/thoughts/active/2024-09-26-stateless-object-isnt-an-object.html)
 
 ## Step 0 — Should this even be a class?
 
