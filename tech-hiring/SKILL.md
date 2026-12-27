@@ -60,6 +60,15 @@ conditions de réussite (« pourquoi la personne précédente est partie ? », �
 expliquent une priorité en 20 secondes ; tiennent leur manager informé ; donnent leur
 « mode d'emploi ».
 
+**Si un test technique est utile**, le placer après une vraie discussion et le calibrer sur le quotidien. Retours de
+candidats freelances ([Criulanscy et Alvarez](https://www.youtube.com/watch?v=ubgBZSVgLuU)) :
+
+- Ne pas évaluer une difficulté que l'équipe rencontre une fois tous les six mois.
+- « Refaire Tinder en 3 heures, testé et en Clean Architecture » favorise ceux qui ont déjà fait l'exercice.
+- Le débrief compte plus que le code : qu'a compris la personne, qu'a-t-elle laissé de côté et pourquoi ?
+- Demander aussi comment éviter que le problème revienne, pas seulement comment le résoudre.
+- Langage mal connu ? Faire expliquer au tableau un projet passé ; Criulanscy a décroché ainsi un stage JavaScript.
+
 ## 3. Biais et formats
 
 - L'entretien évalue souvent un ressenti (« pas eu le feeling »), pas une compétence.
