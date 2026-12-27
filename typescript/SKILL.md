@@ -148,7 +148,7 @@ export function toDomain(dto: UserDTO): User {
 | Rule                                                                                          | File                                          |
 | --------------------------------------------------------------------------------------------- | --------------------------------------------- |
 | Avoid type assertions (`as T`, `!`, `as unknown as T`)                                        | `rules/avoid-type-assertions.md`              |
-| Favor existing types over `as const`                                                          | `rules/favor-existing-types-over-as-const.md` |
+| One source of truth: type or `as const`                                                       | `rules/favor-existing-types-over-as-const.md` |
 | Do not prefix interfaces with `I`                                                             | `rules/no-interface-prefix.md`                |
 | Mark properties and arrays `readonly` to signal immutability                                  | `rules/readonly.md`                           |
 | Infer obvious local returns; annotate public APIs and risky inference; enable `noImplicitAny` | `rules/explicit-return-types.md`              |
@@ -195,6 +195,6 @@ Other gate data lives in the leaf footers:
 
 - `type-system/SKILL.md` → `## Benchmark` (scenarios `typescript-001` PASS and `typescript-002` SOFT PASS, run 2026-08-31).
 - `composition/SKILL.md` → `## Benchmark` (scenario `composing-software-001`, run 2026-08-31, PASS).
-- Historical optimizer runs: `run-history.md` (includes per-skill gate targets).
+- Historical optimizer runs: `.benchmarks/history/typescript.md` in the repository.
 
 Gate per `.agents/skills/skill-optimizer/rules/release-gates.md`.

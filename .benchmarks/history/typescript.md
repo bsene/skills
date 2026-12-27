@@ -6,7 +6,7 @@ All optimizer runs for the TypeScript skill are recorded here.
 
 - Activation Rate target: **≥ 90 %** across all models.
 - Token Cost target: **≤ 10 %** of baseline token usage.
-- Follow the baseline/skill-on loop in [the benchmark guide](../.benchmarks/README.md) for TypeScript scenarios; log timestamp, model, activation %, token delta, and any regressions below. Checked-in recipes run in Pi with `pi --approve --subagents-workflow-file=.benchmarks/<recipe>.js` from the repository root. No checked-in recipe currently runs TypeScript scenarios; use the guide's manual loop or add a targeted recipe. Explicit-loading runs measure instruction uptake, not automatic activation.
+- Follow the baseline/skill-on loop in [the benchmark guide](../README.md) for TypeScript scenarios; log timestamp, model, activation %, token delta, and any regressions below. Checked-in recipes run in Pi with `pi --approve --subagents-workflow-file=.benchmarks/<recipe>.js` from the repository root. No checked-in recipe currently runs TypeScript scenarios; use the guide's manual loop or add a targeted recipe. Explicit-loading runs measure instruction uptake, not automatic activation.
 
 | Timestamp        | Model           | Activation % | Token Delta | Notes                               |
 | ---------------- | --------------- | ------------ | ----------- | ----------------------------------- |
