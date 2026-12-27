@@ -9,7 +9,7 @@ description: >
   evals are green, wants to switch models safely, or has no benchmark or labelled data.
   Triggers: "evals", "LLM judge", "golden dataset", "rubric", "hallucination score",
   "agent reliability", "prompt regression". Not for testing deterministic code or
-  agent-written code (see `testing`), nor for benchmarking a skill file (see `skill-optimizer`).
+  agent-written code (see `testing`). Also covers whether an agent skill (`SKILL.md`) helps or can be retired.
 ---
 
 # LLM Evals
@@ -85,6 +85,7 @@ Prompts, evidence layout, rubric rules, and shadow rollout: [references/judges.m
   score alone hides.
 
 Datasets without labels, simulated users, side effects, RAG: [references/datasets-and-agents.md](references/datasets-and-agents.md).
+Whether a skill file helps, triggers, or should be deleted: [references/evaluating-skills.md](references/evaluating-skills.md).
 
 ## Read scores with suspicion
 
