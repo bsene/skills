@@ -57,6 +57,8 @@ class Dictionary<TKey, TValue> {
 
 ## Enums best practices
 
+In new code, prefer a union of string literals, or an `as const` object when you need runtime values. Keep existing enums; give them explicit values and prefer string enums, since numeric enums add reverse-mapping keys to `Object.keys`. See [Why I don't like enums](https://www.totaltypescript.com/why-i-dont-like-typescript-enums).
+
 ```typescript
 enum Status {
   Inactive = 1, // start at 1 — avoids falsy 0 bugs

@@ -31,7 +31,7 @@ Read its agent instructions and configuration before changing tooling or introdu
 `type-system/` and `zod/` are reference bundles read on demand from this router — they are not independently discovered skills, so their own frontmatter is intentionally minimal (no duplicate trigger list needed).
 
 → **Type system** (unknown/any, narrowing, discriminated unions, mapped types…) → `type-system/SKILL.md`
-→ **Total TypeScript / Matt Pocock** (type derivation, `satisfies`, generic inference, `NoInfer`, distributivity, type tests) → [references/total-typescript.md](references/total-typescript.md)
+→ **Total TypeScript / Matt Pocock** (type derivation, `satisfies`, generic inference, `NoInfer`, `const` type parameters, distributivity, justified `any`/`as never`, `Object.keys` typing, type placement, slow type checking, type tests) → [references/total-typescript.md](references/total-typescript.md)
 → **Zod** (schema validation, transforms, coercion, branded types…) → `zod/SKILL.md`
 → **Functional composition** (pipe/compose, currying, pure functions, factories, functional mixins, monoids…) → `composition/SKILL.md`
 → **SQL databases and ORM choice** (Drizzle by default in new projects; schema, 0.x vs v1, traps, migrations, tests) → [references/drizzle.md](references/drizzle.md)
