@@ -28,10 +28,10 @@ Condensed rules (not a reproduction) from the [Phoenix LiveView documentation](h
 ```elixir
 def mount(%{"id" => id}, _session, socket) do
   if connected?(socket), do: Phoenix.PubSub.subscribe(MyApp.PubSub, "post:#{id}")
-  {:ok, socket |> assign(:post_id, id) |> stream(:comments, Blog.list_comments(id))}
+  {:ok, socket |> assign(:post_id, id) |> stream(:comments, Blog.list_comments(id), limit: 50)}
 end
 
-def handle_info({:new_comment, c}, socket), do: {:noreply, stream_insert(socket, :comments, c, at: 0)}
+def handle_info({:new_comment, c}, socket), do: {:noreply, stream_insert(socket, :comments, c, at: 0, limit: 50)}
 ```
 
 ```heex
