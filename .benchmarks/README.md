@@ -22,6 +22,8 @@ Reports stay local. Use one skill's glob while iterating; only run one compariso
   returned 3 passes and 2 failures. Keep `llm` graders for reasoning, one claim per file.
 - **A case that passes without the skill cannot show a gain.** Keep it only as a regression check.
 - **A case must exercise the changed text**, or old versus new measures noise.
+- **Check a regex against real answers before trusting a failure.** `--keep-temp` keeps the traces. Three patterns here first
+  failed correct code by matching a comment or a constant.
 - **Three runs only screen.** Rerun a suspicious gap with 8 or more per arm before believing it.
 - Content cases run on Haiku for headroom, trigger cases on Opus. Haiku rarely loads a skill unprompted.
 
