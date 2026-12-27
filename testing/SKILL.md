@@ -196,3 +196,13 @@ Scenario: `.benchmarks/scenarios/testing-001-agent-test-strategy.md` · Run: 202
 | deepseek-v4.1-flash-1214 | 72%     | 94%  | +22%  |
 
 > **PASS (run 2026-12-24)**. Baselines never name the shifted trust signal (coverage, mutation testing, complexity).
+
+Scenario: `.benchmarks/scenarios/testing-002-simulation-and-explosion.md` · Run: 2026-12-27, deepseek-v4.1-flash-1214, graded by the same model · Log: `.benchmarks/runs/2026-12-27-okhravi/`
+
+| Skill version                | Runs | Score |
+| ---------------------------- | ---- | ----- |
+| None                         | 3    | 95%   |
+| Before integrated-test notes | 3    | 67%   |
+| With integrated-test notes   | 3    | 95%   |
+
+> **SOFT PASS (run 2026-12-27)**. The earlier skill scored below no skill here because answers skipped the cost of combinations; the new notes recover that but do not beat the baseline. Agent-strategy scenario: 94% before, 100% after.
