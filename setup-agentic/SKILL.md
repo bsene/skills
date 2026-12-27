@@ -1,8 +1,8 @@
 ---
 name: setup-agentic
 description: >
-  Set up a project with the relevant skills from bsene/skills: inspect the repo, recommend a
-  short evidence-based list, give the user the install command, and record when to use each skill in
+  Set up a project with the relevant skills from bsene/skills, plus mcollina/skills for JS/TS and
+  mattpocock/skills (ask-matt) for a guided process: inspect the repo, recommend a short evidence-based list, give the user the install command, and record when to use each skill in
   AGENTS.md or CLAUDE.md. Also answers "which of these skills or flows fits my situation?".
 disable-model-invocation: true
 ---
@@ -16,7 +16,8 @@ remember them. Adapted from `ask-matt` and `setup-matt-pocock-skills` in
 Two entry points:
 
 - **"Set up my project"**: run the steps below.
-- **"Which skill should I use?"**: read [references/catalogue.md](references/catalogue.md),
+- **"Which skill should I use?"**: for a process question in a project that has `ask-matt`, point
+  the user to `/ask-matt`. Otherwise read [references/catalogue.md](references/catalogue.md),
   answer with one skill or one flow and the reason, and stop. Read a skill's own `SKILL.md`
   before describing it in detail. If it isn't installed, give the install command.
 
@@ -40,21 +41,26 @@ One question at a time, recommended answer first. Skip any the user already answ
 
 ## 3. Recommend
 
-Map evidence and answers to skills with [references/catalogue.md](references/catalogue.md).
+Map evidence and answers to skills with [references/catalogue.md](references/catalogue.md). Also
+read [references/partner-skills.md](references/partner-skills.md) when either applies:
+
+- **JS/TS project** → match its dependencies against `mcollina/skills` (Node, Fastify, OAuth, linting).
+- **The user wants a process** from idea to code → offer `ai-engineer` or Matt Pocock's skills with
+  `ask-matt`, not both.
 
 - **Every skill needs a reason**: a file you saw or a need the user stated. "Could be useful"
   is not a reason.
-- **Aim for 3 to 7.** Every installed description takes context in every session and competes
+- **Aim for 3 to 7 across all sources.** Every installed description takes context in every session and competes
   for activation. If the user asks for everything, still propose the short list and tell them
   this cost; they decide. More can be added later.
 - **One skill per job.** If an installed skill already covers it, keep that one and say so.
-- Check names against the live list, which wins over the catalogue:
-  `npx skills add bsene/skills --list`
+- Check names against the live list, which wins over these files:
+  `npx skills add <source> --list`
 
 Present this, then **wait for approval before editing anything**:
 
-| Skill | Evidence in this project | Use it when |
-| ----- | ------------------------ | ----------- |
+| Skill | Source | Evidence in this project | Use it when |
+| ----- | ------ | ------------------------ | ----------- |
 
 Below the table: plausible skills you left out, with a reason each; the exact install
 command; and the draft `## Agent skills` block with the file it goes in.
@@ -67,10 +73,10 @@ skips that question when it detects an agent.
 1. **Check for name clashes.** Compare the approved names with the skill folders already in the
    project. Leave every match out of the command and tell the user. Replacing one is their
    decision, after they have committed or backed up their version.
-2. **Give the user the command** to run in their own terminal, then wait:
+2. **Give the user the command**, one per source, to run in their own terminal, then wait:
 
    ```sh
-   npx skills add bsene/skills --skill <name> <name> --agent <agent> --project
+   npx skills add <source> --skill <name> <name> --agent <agent> --project
    ```
 
    Always include `--skill` and `--agent` (`claude-code`, `codex`, `cursor`, `pi`, …); without
@@ -87,7 +93,8 @@ agent's skills directory. The same clash check applies.
 
 Edit the file the agents already read: `AGENTS.md` if `CLAUDE.md` only imports it, else
 `CLAUDE.md` if it exists, else `AGENTS.md`. If neither exists, ask which to create. Update an
-existing `## Agent skills` section in place and leave the other sections alone.
+existing `## Agent skills` section in place and leave the other sections alone. If Matt Pocock's skills
+were installed, `/setup-matt-pocock-skills` runs first: it writes to this section too.
 
 ```markdown
 ## Agent skills
@@ -115,3 +122,11 @@ Scenario: `.benchmarks/scenarios/setup-agentic-001-relevant-skills.md` · Run: 2
 | deepseek-v4.1-flash-1214 | 38%     | 100% | +62%  |
 
 > **PASS (run 2026-12-26)**, after moving the install from the agent to the user. All three answers leave the edited skill out and give the user the command. Covers the recommendation only, not a live install.
+
+Scenario: `.benchmarks/scenarios/setup-agentic-002-node-and-process.md` · Run: 2026-12-27, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-27-setup-partners/`
+
+| Model                    | Without | With | Delta |
+| ------------------------ | ------- | ---- | ----- |
+| deepseek-v4.1-flash-1214 | 25%     | 100% | +75%  |
+
+> **PASS (run 2026-12-27)**. Covers `mcollina/skills` for a Fastify project and Matt Pocock's skills with `ask-matt`. Scenario 001 stays at 100%.
