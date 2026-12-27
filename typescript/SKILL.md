@@ -31,7 +31,7 @@ Read its agent instructions and configuration before changing tooling or introdu
 `type-system/` and `zod/` are reference bundles read on demand from this router — they are not independently discovered skills, so their own frontmatter is intentionally minimal (no duplicate trigger list needed).
 
 → **Type system** (unknown/any, narrowing, discriminated unions, mapped types…) → `type-system/SKILL.md`
-→ **Total TypeScript / Matt Pocock** (type derivation, `satisfies`, generic inference, `NoInfer`, distributivity, type tests) → [references/total-typescript.md](references/total-typescript.md)
+→ **Total TypeScript / Matt Pocock** (type derivation, `satisfies`, generic inference, `NoInfer`, `const` type parameters, distributivity, justified `any`/`as never`, `Object.keys` typing, type placement, slow type checking, type tests) → [references/total-typescript.md](references/total-typescript.md)
 → **Zod** (schema validation, transforms, coercion, branded types…) → `zod/SKILL.md`
 → **Functional composition** (pipe/compose, currying, pure functions, factories, functional mixins, monoids…) → `composition/SKILL.md`
 → **SQL databases and ORM choice** (Drizzle by default in new projects; schema, 0.x vs v1, traps, migrations, tests) → [references/drizzle.md](references/drizzle.md)
@@ -182,6 +182,14 @@ Scenario: `.benchmarks/scenarios/typescript-006-drizzle-data-layer.md` · Run: 2
 | deepseek-v4.1-flash-1214 | 90%     | 100% | +10%  |
 
 > **SOFT PASS (run 2026-12-27)**. The model already knows Drizzle well; the gain is noticing that v1 APIs from the docs don't match an installed 0.45.
+
+Scenario: `.benchmarks/scenarios/typescript-007-escape-hatches.md` · Run: 2026-12-27, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2026-12-27-total-typescript/out/typescript-007-escape-hatches.*`
+
+| Model                    | Without | Previous skill | With | Delta vs without |
+| ------------------------ | ------- | -------------- | ---- | ---------------- |
+| deepseek-v4.1-flash-1214 | 100%    | 95%            | 100% | 0%               |
+
+> **NO MEASURED GAIN (run 2026-12-27)**. The model already answers this scenario without the skill, so it only guards against regressions. One of the three current-skill runs did not open `total-typescript.md`. Scenarios `typescript-003-router`, `typescript-004-interview-answers` and `typescript-005-upgrade-tsconfig` stay at 100% (3 runs each).
 
 Other gate data lives in the leaf footers:
 
