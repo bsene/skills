@@ -60,7 +60,8 @@ conditions de réussite (« pourquoi la personne précédente est partie ? », �
 expliquent une priorité en 20 secondes ; tiennent leur manager informé ; donnent leur
 « mode d'emploi ».
 
-**Si un test technique est utile**, le placer après une vraie discussion et le calibrer sur le quotidien. Retours de
+**Échanger d'abord, tester ensuite.** Un test technique vient après une vraie discussion, jamais comme filtre d'entrée, et
+se calibre sur le quotidien. Retours de
 candidats freelances ([Criulanscy et Alvarez](https://www.youtube.com/watch?v=ubgBZSVgLuU)) :
 
 - Ne pas évaluer une difficulté que l'équipe rencontre une fois tous les six mois.
@@ -105,3 +106,13 @@ technique. Le dire en entretien évite le départ à 1 an (Onfroy).
   (Bary).
 - Le pairing, le mob et la relecture croisée servaient aussi à construire un modèle
   mental commun ; « on a Claude Code » ne remplace pas ça (Lemée).
+
+## Benchmark
+
+Scenario: `.benchmarks/scenarios/tech-hiring-001-technical-test.md` · Run: 2026-12-27, deepseek-v4.1-flash-1214, graded by the same model · Log: `.benchmarks/runs/2026-12-27-podcast-tech/`
+
+| Model                    | Without | Previous skill | With     |
+| ------------------------ | ------- | -------------- | -------- |
+| deepseek-v4.1-flash-1214 | 50% (3) | 56% (3)        | 100% (6) |
+
+> **PASS (run 2026-12-27)**. Number of runs in brackets. The first draft scored 83%; the order "talk, then test" was then made explicit, on this same scenario.
