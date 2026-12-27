@@ -19,7 +19,7 @@ Source: _Ruby Best Practices_ (Brown, 2009). Paraphrased; verify details against
 - Avoid `@@class_variables`: they are shared across the whole hierarchy. Use class-level instance variables (`@x` in `class << self`).
 - Do not hardcode your own class name inside methods; use `self.class` or `new` so subclasses work.
 - Prefer composition and modules over deep inheritance; a mixin should rely on a minimal contract (`each`, `<=>`) and say so.
-- Keep `initialize` cheap; offer named constructors for variants.
+- Keep `initialize` cheap; offer named constructors for variants (`Square.with_area(4)`, `Square.with_side(2)`). Add `private_class_method :new` when callers must choose one ([Dave Thomas](https://pragdave.me/thoughts/active/2003-06-11-construction-methods.html)).
 
 ## Functional techniques
 

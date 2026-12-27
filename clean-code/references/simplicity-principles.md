@@ -36,6 +36,12 @@ on your own work, not applied from a list.
 
 - **Orient, step, learn**: before starting, state where you are, where you want to be, and how you will know
   you got there. Take the smallest step, then ask what it taught you. Works for a function or a project.
+- **Break ties by reversibility.** When options deliver roughly the same value, take the one that makes future
+  change easier. He calls it the only rule of design; most other principles are ways to codify it
+  ([Agile is Dead, 2014](https://pragdave.me/thoughts/active/2014-03-04-time-to-kill-agile.html)).
+- **Minimal means intentional, not small.** Use only what the idea needs, with a reason for each part. Do not
+  start a project by choosing tools, frameworks and libraries
+  ([2023](https://pragdave.me/thoughts/active/2023-10-05-minimalism.html)).
 - **Test a practice by stopping it.** Suspend it for a month, decide beforehand what you will measure, then
   keep, change or drop it. A team working exactly as it did a year ago is not adapting.
 - **Write things down as you go** (an engineering daybook): it is feedback now and memory later.

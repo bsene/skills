@@ -103,6 +103,12 @@ show it does better.
 - Collect common wrong answers and write a hint for each. Ten good hints beat a general one.
 - Watch three learners attempt it before publishing.
 
+**Open-ended practice.** For learners past the basics, add katas: 30 to 60 minutes, repeated, no pressure, often
+with no single right answer. The goal is what they learn, not the solution, so ask for a second approach or a short
+reflection instead of only pass/fail. Dave Thomas's [CodeKata](http://codekata.com/) has 21, for example
+Karate Chop (one binary search, five techniques), Data Munging (find what two programs share) and Business Rules.
+Link to them; do not copy the text without permission.
+
 Sources: [Execute Program](https://www.executeprogram.com/spaced-repetition),
 [Exercism concept exercises](https://github.com/exercism/docs/blob/main/building/product/concept-exercises.md),
 [Codecademy practice](https://www.codecademy.com/resources/blog/behind-the-build-smart-practice/).
