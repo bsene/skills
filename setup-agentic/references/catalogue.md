@@ -51,6 +51,7 @@ JS/TS projects: also check `mcollina/skills` in [partner-skills.md](partner-skil
 | ------------------------------------------------------------ | ----------------------------- |
 | REST routes, controllers, OpenAPI file                       | `rest-api-design`             |
 | Lessons, exercises, quizzes or a learner code runner         | `learning-platform`           |
+| TypeScript with a SQL database, `drizzle-orm`, no ORM chosen | `typescript` (Drizzle guide)  |
 | ORM or SQL in a request path, slow queries                   | `sql-query-performance` (FR)  |
 | Choosing a database, replication, queues, streams            | `data-systems`                |
 | Business rules mixed with framework code                     | `the-architect`               |
