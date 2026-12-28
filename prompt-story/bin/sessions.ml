@@ -243,10 +243,11 @@ let pi home =
         (turn (utc (str (mem "timestamp" j))) (if r = "user" then User else Assistant) (path [ "message"; "content" ] j))
     | _ -> s
   in
-  (* sessions/<project>/<file>; anything nested deeper belongs to a subagent *)
   jsonl root
-  |> List.filter (fun f -> depth f = depth root + 2)
-  |> List.filter_map (fun f -> read_file "pi" f step)
+  |> List.filter_map (fun f ->
+         read_file "pi" f step
+         (* sessions/<project>/<file>; anything nested deeper belongs to a subagent *)
+         |> Option.map (fun s -> { s with auto = s.auto || depth f > depth root + 2 }))
 
 let sqlite db sql =
   if not (Sys.file_exists db) then []
@@ -372,11 +373,11 @@ let render home s =
   List.iter
     (fun t ->
       let d = if day t.at = day t0 then "" else day t.at ^ " " in
-      Printf.bprintf b "- %s%s > %s\n" d (clock t.at) (clip ~head:280 ~tail:120 t.text))
+      Printf.bprintf b "- %s%s > %s\n" d (clock t.at) (if s.auto then clip ~head:120 ~tail:80 t.text else clip ~head:280 ~tail:120 t.text))
     shown;
   if short <> [] then Printf.bprintf b "(+%d short replies)\n" (List.length short);
   (match List.rev s.turns |> List.find_opt (fun t -> t.who = Assistant) with
-  | Some t -> Printf.bprintf b "= last answer: %s\n" (clip ~head:200 ~tail:150 t.text)
+  | Some t -> Printf.bprintf b "= last answer: %s\n" (if s.auto then clip ~head:120 ~tail:80 t.text else clip ~head:200 ~tail:150 t.text)
   | None -> ());
   Buffer.add_char b '\n';
   Buffer.contents b
@@ -497,7 +498,7 @@ let selftest () =
   check "zstd" (Sys.command (Filename.quote_command "zstd" [ "-q"; "--rm"; home ^ "/.codex/sessions/2026/c1.jsonl" ]) = 0);
   let pi_msg = {|{"type":"message","timestamp":"2026-01-04T12:00:00Z","message":{"role":"user","content":[{"type":"text","text":"pi one"}]}}|} in
   write ".pi/agent/sessions/p/1.jsonl" [ {|{"type":"session","id":"p1","cwd":"/w/c"}|}; pi_msg ];
-  write ".pi/agent/sessions/p/p1/2.jsonl" [ {|{"type":"session","id":"p2","cwd":"/w/c"}|}; pi_msg ];
+  write ".pi/agent/sessions/p/p1/2.jsonl" [ {|{"type":"session","id":"p2","cwd":"/w/c"}|}; pi_msg; {|{"type":"message","timestamp":"2026-01-04T14:00:00Z","message":{"role":"user","content":"nested"}}|} ];
   write ".pi/agent/sessions/p/3.jsonl"
     [ {|{"type":"session","id":"p3","cwd":"/w/c"}|}; {|{"type":"session_info","name":"general-purpose#1d32ca1f"}|};
       {|{"type":"message","timestamp":"2026-01-04T13:00:00Z","message":{"role":"user","content":"brief"}}|} ];
@@ -520,9 +521,9 @@ let selftest () =
   write ".continue/sessions/sessions.json" [ {|[{"sessionId":"k1","title":"t","dateCreated":"1767787200000","workspaceDirectory":"/w/e"}]|} ];
   write ".continue/sessions/k1.json"
     [ {|{"history":[{"message":{"role":"user","content":[{"type":"text","text":"continue one"}]}},{"message":{"role":"assistant","content":"ok"}}]}|} ];
-  expect "collect" (texts (collect home none)) [ "claude one"; "scripted"; "claude two"; "codex one"; "pi one"; "brief"; "opencode one"; "hermes one"; "continue one" ];
-  check "auto" (List.length (List.filter (fun s -> s.auto) (collect home none)) = 2);
-  expect "filters" (texts (collect home { since = "2026-01-02"; until = "2026-01-04"; project = "/W/" })) [ "claude two"; "codex one"; "pi one"; "brief" ];
+  expect "collect" (texts (collect home none)) [ "claude one"; "scripted"; "claude two"; "codex one"; "pi one"; "brief"; "nested"; "opencode one"; "hermes one"; "continue one" ];
+  check "auto" (List.length (List.filter (fun s -> s.auto) (collect home none)) = 3);
+  expect "filters" (texts (collect home { since = "2026-01-02"; until = "2026-01-04"; project = "/W/" })) [ "claude two"; "codex one"; "pi one"; "brief"; "nested" ];
   let out = home ^ "/out" in
   let ps = parts home (collect home none) in
   save out ps;

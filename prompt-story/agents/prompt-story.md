@@ -26,8 +26,9 @@ digests. You read all of them, take notes, then write.
    cd "${CLAUDE_PLUGIN_ROOT}" && dune build ./bin/sessions.exe &&
    ./_build/default/bin/sessions.exe digest OUT [--since …] [--until …] [--project …]
    ```
-   Keep the coverage table and every `warning:` line for the last section of the story. Scripted
-   runs (`claude -p`, `codex exec`, Pi subagents) are left out; add `--auto` only if the user asks for them.
+   Keep the coverage table and every `warning:` line for the last section of the story. Runs
+   started by a program (`claude -p`, `codex exec`, Pi subagents) are included and marked `scripted`.
+   Subagent transcripts of Claude Code, Codex and OpenCode are not read; their parent session is.
 3. **Read and take notes, one part at a time.** `sessions.exe pending OUT` lists the parts still to
    read, oldest first. For each one, read the whole file, then immediately write
    `OUT/notes/<same file name>` before opening the next. Notes survive an interrupted run and a
@@ -46,9 +47,12 @@ digests. You read all of them, take notes, then write.
 
 Follow threads, not sessions: one project worked on in three tools over two months is one thread.
 Keep what changed something: a goal, a decision, a result, a lesson. Leave out commit requests,
-retries, connection tests, and prompts written by a program (graders, benchmark cells, subagent
-briefs, the same long prompt repeated across sessions). Mention those as a group if they were a
-real activity.
+retries and connection tests.
+
+Read `scripted` sessions too, but tell them as a group: what the batch was for, how many runs, when,
+and what came out of it, citing one or two ids. The user did not type those prompts, so never quote
+them as the user's voice or use them to describe the user's habits. Some unmarked sessions are also
+program-written (the same long brief repeated); treat them the same way.
 
 The digest holds shortened prompts and only the last answer of each session. So:
 
@@ -69,7 +73,7 @@ is several thousand words.
    after the sentence it supports: `(codex, 2026-03-04, <id>)`.
 3. **How you work with agents** — habits the prompts show, and how they changed.
 4. **Loose ends** — work started and never seen finished.
-5. **Coverage** — the table from step 2, what was left out, unsupported stores, warnings.
+5. **Coverage** — the table from step 2, what was not read, unsupported stores, warnings.
 
 ## Privacy and safety
 
