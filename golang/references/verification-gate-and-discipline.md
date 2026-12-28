@@ -5,14 +5,25 @@ that keep a Go codebase green and honest.
 
 ## The Verification Gate
 
+[golangci-lint](https://github.com/golangci/golangci-lint) (v2) is the standard linter. Its default
+set already includes `govet` and `staticcheck`, plus `errcheck`, `ineffassign` and `unused`, so do
+not run `go vet` or `staticcheck` separately.
+
 Run the full gate, not just `go test`, before a task is done:
 
 ```bash
-go test ./...  && \
-go vet ./...   && \
-staticcheck ./... && \
-gofmt -d . | grep diff || echo "format ok"
+go test -race ./... && golangci-lint run && golangci-lint fmt --diff
 ```
+
+`fmt --diff` exits non-zero on unformatted files; `golangci-lint fmt` fixes them.
+
+- **Config:** none needed to start. If the repo has a `.golangci.yml`, follow it. A new one must
+  begin with `version: "2"`; check it with `golangci-lint config verify`. Enable extra linters one
+  at a time, for a reason; `linters.default: all` breaks builds when a new linter ships.
+- **Install:** use a [binary release](https://golangci-lint.run/docs/welcome/install/local/), and pin
+  the version in CI. The maintainers advise against `go install` and `go tool`.
+- **False positives:** suppress on the line, naming the linter and the reason:
+  `//nolint:errcheck // best-effort cleanup`. Never use a bare `//nolint`.
 
 ## Table-Driven Tests Only
 
