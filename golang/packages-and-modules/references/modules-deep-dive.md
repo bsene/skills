@@ -137,7 +137,7 @@ Set these in your shell profile or CI environment.
 ```bash
 # Install tools
 go install golang.org/x/tools/cmd/stringer@latest
-go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+# Not golangci-lint: install its binary release (https://golangci-lint.run/docs/welcome/install/local/)
 
 # Add dependency
 go get github.com/go-chi/chi/v5@latest

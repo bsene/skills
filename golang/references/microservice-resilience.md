@@ -118,4 +118,4 @@ func RequestID(next http.Handler) http.Handler {
 
 - Build static binaries (`CGO_ENABLED=0`), multi-stage Docker, pin base image digests.
 - One process per container; config via env; log to stdout.
-- Automate `go vet`, `go test -race ./...`, and image scan in CI; promote the same artifact through environments.
+- Automate `golangci-lint run`, `go test -race ./...`, and image scan in CI; promote the same artifact through environments.

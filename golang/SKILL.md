@@ -8,7 +8,7 @@ description: >
   errors (error interface, error wrapping, sentinel errors, panic/recover, errors.Is/As),
   web (net/http, HTTP handler, JSON encoding, REST API in Go, middleware),
   idioms (defer, nil, pointers vs values, struct embedding, interface satisfaction, receiver methods, slices, maps),
-  tooling (Go modules, generics, table-driven tests, go vet),
+  tooling (Go modules, generics, table-driven tests, go vet, golangci-lint),
   ask (idiomatic Go, Go best practices, Go code review, how to write Go).
   DO NOT USE when: user mentions "go" only as a verb in a different-language context.
 metadata:
@@ -84,7 +84,7 @@ Never ignore errors with `_`, use side-effecting `init()`, or add interfaces/gor
 | Go proverbs, naming rules, formatting, zero value idioms                                                        | [Go Idioms](references/idioms.md)                                                                                                                             |
 | Project layout decisions (cmd/, internal/, pkg/)                                                                | [Project Layout](references/project-layout.md) · [go.dev/doc/code](https://go.dev/doc/code)                                                                   |
 | Value vs pointer receivers, closures, defer semantics                                                           | [Functions, Methods & Pointers](references/functions-methods-pointers.md)                                                                                     |
-| Verification gate, table-driven tests, don't pre-DRY                                                            | [Verification Gate & Discipline](references/verification-gate-and-discipline.md)                                                                              |
+| Linting with golangci-lint (the standard linter), verification gate, table-driven tests, don't pre-DRY          | [Verification Gate & Discipline](references/verification-gate-and-discipline.md) · [golangci-lint](https://github.com/golangci/golangci-lint)                 |
 | GoF patterns as Go idioms, extra concurrency patterns (future, pub/sub), fundamentals recap                     | [Design Patterns in Go](references/design-patterns-in-go.md)                                                                                                  |
 | Retries/backoff, circuit breaker, health, observability, service security, event-driven                         | [Microservice Resilience](references/microservice-resilience.md)                                                                                              |
 | Go code review checklist, common pitfalls (slices, maps, errors, goroutines, time.After, HTTP)                  | [100 Go Mistakes](references/100-go-mistakes.md) · [100go.co](https://100go.co/)                                                                              |
@@ -118,3 +118,5 @@ Scenario: `.benchmarks/scenarios/golang-router-001-idiomatic.md` · Run: 2026-08
 > **PASS (run 2026-08-31)**. Over-broad-'simplicity' regression cleared after the intro edit ('idioms ARE the clarity', wf_9a5588bc): opus's lost `defer f.Close()` criterion is back with-skill on all models. Supersedes the 2026-06-26 NEUTRAL run. Gate per `.agents/skills/skill-optimizer/rules/release-gates.md`.
 
 > Run 2026-12-24 with `deepseek/deepseek-v4.1-flash-1214`, 3 runs per condition: `golang-router-001` 100% → 100% (**NEUTRAL**); `golang-002-tls-order` 22% → 100% (**PASS**).
+
+> Run 2026-12-28 with `deepseek/deepseek-v4.1-flash-1214`, 3 runs per condition, graded by the same model: `golang-003-lint-gate` 81% without, 81% previous skill → 100% (**PASS**); `golang-router-001` 100% → 100% (**NEUTRAL**); `golang-002-tls-order` 17% → 100% (**PASS**).
