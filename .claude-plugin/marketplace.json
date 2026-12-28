@@ -27,7 +27,7 @@
     },
     {
       "name": "prompt-story",
-      "description": "Agent that reads the sessions Claude Code, Codex, OpenCode, Pi and Hermes save on your machine and writes the sourced story of what you built and decided with them.",
+      "description": "Agent that reads the sessions Claude Code, Codex, OpenCode, Pi, Hermes and Continue save on your machine and writes the sourced story of what you built and decided with them.",
       "source": "./prompt-story",
       "category": "productivity"
     }

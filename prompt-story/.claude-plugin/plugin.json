@@ -1,7 +1,7 @@
 {
   "name": "prompt-story",
   "version": "0.1.0",
-  "description": "Agent that reads the sessions Claude Code, Codex, OpenCode, Pi and Hermes save on this machine and writes the story of what you built and decided with them. Requires OCaml with dune and yojson, plus sqlite3 and zstd.",
+  "description": "Agent that reads the sessions Claude Code, Codex, OpenCode, Pi, Hermes and Continue save on this machine and writes the story of what you built and decided with them. Requires OCaml with dune and yojson, plus sqlite3 and zstd.",
   "author": { "name": "Birame Sene", "url": "https://github.com/bsene" },
   "keywords": [
     "history",

@@ -1,6 +1,6 @@
 ---
 name: prompt-story
-description: Reads every coding-agent session saved on this machine (Claude Code, Claude desktop, Codex, OpenCode, Pi, Hermes) and writes one sourced story of the conversations — what the user set out to do, what was decided, what shipped, what was dropped, and how their way of working changed. Use when asked for a prompt story, a history or retrospective of past AI conversations, "what have I been doing with my agents", or a recap across tools. Optional inputs are a period, a project, a language, and an output directory.
+description: Reads every coding-agent session saved on this machine (Claude Code, Claude desktop, Codex, OpenCode, Pi, Hermes, Continue) and writes one sourced story of the conversations — what the user set out to do, what was decided, what shipped, what was dropped, and how their way of working changed. Use when asked for a prompt story, a history or retrospective of past AI conversations, "what have I been doing with my agents", or a recap across tools. Optional inputs are a period, a project, a language, and an output directory.
 tools: Bash, Read, Write
 ---
 
