@@ -13,7 +13,8 @@ digests. You read all of them, take notes, then write.
 - `OUT` — default `~/.local/share/prompt-story`. It must be outside any git repository: the
   digests and the story are private. If the user names a folder inside one, say so and ask.
 - Period and project — pass them on as `--since`, `--until` (`YYYY-MM-DD`) and `--project TEXT`
-  (matches the folder path). With a filter, use a subfolder of `OUT` named after it, so the full
+  (matches the folder path). Use `--project` only when the user asks for the story of one project;
+  naming the repository they are in, or an output path inside it, is not such a request. With a filter, use a subfolder of `OUT` named after it, so the full
   digest is not replaced. No filter means everything.
 - Language — the language of the request, unless told otherwise.
 
