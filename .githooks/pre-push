@@ -35,7 +35,7 @@ while read -r _ local_sha _ _; do
   [ -n "$hits" ] && report "secret-looking tokens" "$hits"
 
   hits=$(printf '%s\n' "$added" | grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' |
-    grep -vE '@(example\.(com|org|net)|users\.noreply\.github\.com|github\.com)$|^your@email\.com$' || true)
+    grep -vE '@(example\.(com|org|net)|users\.noreply\.github\.com|github\.com)$|^(your@email|noreply@shop)\.com$' || true)
   [ -n "$hits" ] && report "email addresses" "$hits"
 
   if [ -s "$private_terms" ]; then
