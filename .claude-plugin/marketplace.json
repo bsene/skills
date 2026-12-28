@@ -24,6 +24,12 @@
       "description": "Agent that scans JavaScript and TypeScript for malicious patterns and vulnerable code with NodeSecure's js-x-ray, then triages each finding.",
       "source": "./js-security-scan",
       "category": "security"
+    },
+    {
+      "name": "prompt-story",
+      "description": "Agent that reads the sessions Claude Code, Codex, OpenCode, Pi and Hermes save on your machine and writes the sourced story of what you built and decided with them.",
+      "source": "./prompt-story",
+      "category": "productivity"
     }
   ]
 }

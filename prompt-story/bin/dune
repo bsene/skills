@@ -1,0 +1,8 @@
+(executable
+ (name sessions)
+ (libraries yojson str unix))
+
+(rule
+ (alias runtest)
+ (action
+  (run %{exe:sessions.exe} selftest)))

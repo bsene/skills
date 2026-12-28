@@ -30,6 +30,7 @@ npx skills add bsene/skills --skill setup-agentic
 | Transcribe a video channel                | [video-transcripts](/skills/video-transcripts/SKILL.md)                                                                                                                                                                        | Capture channel transcripts through swappable source adapters                                                                |
 | Mine review feedback (agent)              | [fetch-pr-corpus](/skills/fetch-pr-corpus/agents/fetch-pr-corpus.md)                                                                                                                                                           | Fetch merged-PR review corpus as JSONL for style mining                                                                      |
 | Research a creator (agent)                | [instagram-profile-to-skill](/skills/instagram-profile-to-skill/agents/instagram-profile-to-skill.md)                                                                                                                          | Turn an Instagram profile into a sourced skill                                                                               |
+| Story of your agent sessions (agent)      | [prompt-story](/skills/prompt-story/agents/prompt-story.md)                                                                                                                                                                    | Claude, Codex, OpenCode, Pi, Hermes history as one story                                                                     |
 | Show changes as diffs                     | [show-me-the-code](/skills/show-me-the-code/SKILL.md)                                                                                                                                                                          | Show unified diffs when explicitly requested                                                                                 |
 | Ship with human ownership                 | [code-ownership](/skills/code-ownership/SKILL.md)                                                                                                                                                                              | Confirm intent, validation, and approval before shipping                                                                     |
 | Root-cause a defect                       | [dantotsu](/skills/dantotsu/SKILL.md)                                                                                                                                                                                          | Contain defects, investigate causes, verify prevention measures, route loops to probes                                       |
@@ -104,11 +105,13 @@ Agents ship as Claude Code plugins from this repo's marketplace:
 /plugin install fetch-pr-corpus --marketplace bsene/skills
 /plugin install instagram-profile-to-skill --marketplace bsene/skills
 /plugin install js-security-scan --marketplace bsene/skills
+/plugin install prompt-story --marketplace bsene/skills
 ```
 
 `fetch-pr-corpus` needs `gh` (authenticated), `curl`, and OCaml with `dune` and `yojson`.
 `instagram-profile-to-skill` needs Claude in Chrome with a logged-in Instagram session.
 `js-security-scan` needs Node.js 24+ and `npm`; it installs its pinned scanner on first use.
+`prompt-story` needs OCaml with `dune` and `yojson`, plus `sqlite3` and `zstd`; it only reads your session files and writes to `~/.local/share/prompt-story`.
 
 ## Add a skill
 
