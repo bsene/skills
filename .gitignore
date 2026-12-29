@@ -55,3 +55,9 @@ _build/
 
 # Local reference books (copyrighted, never push)
 /books/
+
+# Local Clojure CLI configuration
+.clj-config/
+
+# Scratch output from the yt-transcripts skill
+.yt-transcripts-tmp/
