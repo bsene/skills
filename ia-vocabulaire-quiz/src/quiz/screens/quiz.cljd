@@ -1,0 +1,182 @@
+(ns quiz.screens.quiz
+  "Écran principal du quiz : question, choix, correction immédiate avec explication."
+  (:require ["package:flutter/material.dart" :as m]
+            [cljd.flutter :as f]
+            [quiz.state :as state]
+            [quiz.data :as data]))
+
+(defn choix-couleur-bouton
+  "Couleur de fond d'un choix : vert si correct, rouge si incorrect et sélectionné."
+  [idx correct-index last-choice]
+  (if (some? last-choice)
+    (cond
+      (= idx correct-index) (m/Color 0xFF4CAF50)
+      (= idx (:index last-choice)) (m/Color 0xFFF44336)
+      :else m/Colors.grey300)
+    (m/Color 0xFFF5F5F5)))
+
+(defn choix-texte-couleur
+  "Couleur du texte pour chaque choix."
+  [idx correct-index last-choice]
+  (if (some? last-choice)
+    (cond
+      (= idx correct-index) m/Colors.white
+      (= idx (:index last-choice)) m/Colors.white
+      :else m/Colors.grey600)
+    m/Colors.black87))
+
+(defn choix-lettre-couleur
+  "Couleur du cercle de la lettre (A/B/C/D)."
+  [idx correct-index last-choice]
+  (if (some? last-choice)
+    (m/Colors.white.withOpacity 0.3)
+    (m/Color 0xFFE3F2FD)))
+
+(defn feedback-banner
+  "Bannière de feedback : correct ou incorrect avec explication."
+  [correct? explication]
+  (m/Container
+    .padding (m/EdgeInsets .all 16.0)
+    .decoration (m/BoxDecoration
+                  .color (if correct? (m/Color 0xFFE8F5E9) (m/Color 0xFFFFEBEE))
+                  .borderRadius (m/BorderRadius .circular 12.0))
+    .child
+    (m/Column .crossAxisAlignment m/CrossAxisAlignment.start .children
+      [(m/Row .children
+         [(m/Icon (if correct? m/Icons.check_circle m/Icons.cancel)
+                  .color (if correct? m/Colors.green m/Colors.red)
+                  .size 28.0)
+          (m/SizedBox .width 8.0)
+          (m/Text (if correct? "Correct !" "Incorrect")
+                  .style (m/TextStyle
+                           .fontSize 18.0
+                           .fontWeight m/FontWeight.bold
+                           .color (if correct? (m/Color 0xFF2E7D32) (m/Color 0xFFC62828))))])
+       (m/SizedBox .height 8.0)
+       (m/Text explication
+               .style (m/TextStyle .fontSize 14.0 .color m/Colors.black87 .height 1.4))])))
+
+(defn choix-button
+  "Un bouton de choix de réponse."
+  [idx choix correct-index last-choice feedback?]
+  (m/Padding .padding (m/EdgeInsets .only .bottom 8.0)
+             .key (m/ValueKey (str "choix-" idx))
+             .child
+             (m/Material
+               .color (choix-couleur-bouton idx correct-index last-choice)
+               .borderRadius (m/BorderRadius .circular 10.0)
+               .child
+               (m/InkWell
+                 .onTap (if feedback? nil #(state/answer! idx))
+                 .borderRadius (m/BorderRadius .circular 10.0)
+                 .child
+                 (m/Padding
+                   .padding (m/EdgeInsets .symmetric .vertical 14.0 .horizontal 14.0)
+                   .child
+                   (m/Row .children
+                     [(m/Container
+                        .width 32.0 .height 32.0
+                        .decoration (m/BoxDecoration
+                                      .color (choix-lettre-couleur idx correct-index last-choice)
+                                      .shape m/BoxShape.circle)
+                        .child (m/Center
+                                 (m/Text (nth ["A" "B" "C" "D"] idx)
+                                         .style (m/TextStyle
+                                                  .fontWeight m/FontWeight.bold
+                                                  .color (choix-texte-couleur idx correct-index last-choice)))))
+                      (m/SizedBox .width 12.0)
+                      (m/Expanded .child (m/Text choix
+                                              .style (m/TextStyle
+                                                       .fontSize 15.0
+                                                       .color (choix-texte-couleur idx correct-index last-choice))))])))))))
+
+(defn quiz-screen
+  "Écran de quiz avec la question courante, les choix, et le feedback immédiat."
+  []
+  (f/widget
+    :watch [st state/app-state :as _s]
+    (let [s @st
+          q (state/question-courante s)
+          [current total] (state/progression s)
+          feedback? (:show-feedback? s)
+          last-choice (:last-choice s)]
+      (if (nil? q)
+        (m/Scaffold .body m/Center .child (m/Text "Chargement..."))
+        (m/Scaffold
+          .appBar (m/AppBar
+                    .title (m/Text (str "Question " (inc current) "/" total))
+                    .backgroundColor (m/Color 0xFF1565C0)
+                    .foregroundColor m/Colors.white
+                    .leading (m/IconButton
+                               .icon (m/Icon m/Icons.close)
+                               .onPressed #(state/set-screen! :home)))
+          .body
+          m/SafeArea
+          m/Column .children
+          [;; Barre de progression
+           (m/LinearProgressIndicator
+             .value (if (zero? total) 0.0 (/ (double current) total))
+             .minHeight 6.0
+             .backgroundColor (m/Color 0xFFE0E0E0)
+             .color (m/Color 0xFF1565C0))
+
+           ;; En-tête avec niveau et score
+           (m/Padding
+             .padding (m/EdgeInsets .symmetric .vertical 4.0 .horizontal 12.0)
+             .child
+             (m/Row .mainAxisAlignment m/MainAxisAlignment.spaceBetween .children
+               [(m/Chip
+                  .label (m/Text (:nom (nth data/niveaux (dec (:niveau q))))
+                                 .style (m/TextStyle .fontSize 11.0 .color m/Colors.white))
+                  .backgroundColor (m/Color 0xFF42A5F5)
+                  .padding (m/EdgeInsets .zero)
+                  .visualDensity m/VisualDensity.compact)
+                (m/Text (str "Score : " (:score s))
+                        .style (m/TextStyle .fontSize 14.0 .fontWeight m/FontWeight.w500))]))
+
+           ;; Contenu principal (scrollable)
+           (m/Expanded
+             .child
+             m/SingleChildScrollView
+             m/Padding .padding (m/EdgeInsets .all 16.0)
+             m/Column .crossAxisAlignment m/CrossAxisAlignment.stretch .children
+             (filterv some?
+               [;; Carte de la question
+                (m/Card
+                  .elevation 2.0
+                  .shape (m/RoundedRectangleBorder .borderRadius (m/BorderRadius .circular 12.0))
+                  .child
+                  (m/Padding .padding (m/EdgeInsets .all 20.0)
+                             .child
+                             (m/Text (:question q)
+                                     .style (m/TextStyle .fontSize 20.0 .fontWeight m/FontWeight.w600))))
+
+                (m/SizedBox .height 16.0)
+
+                (m/Text "Choisissez la bonne réponse :"
+                        .style (m/TextStyle .fontSize 13.0 .color m/Colors.grey600))
+
+                (m/SizedBox .height 10.0)
+
+                ;; Choix de réponses
+                (apply m/Column .children
+                       (mapv (fn [idx choix]
+                               (choix-button idx choix (:correct q) last-choice feedback?))
+                             (range 4)
+                             (:choix q)))
+
+                ;; Feedback après réponse (nil si pas de feedback → filtré)
+                (when feedback?
+                  (m/Column .children
+                    [(m/SizedBox .height 16.0)
+                     (feedback-banner (:correct? last-choice) (:explication q))
+                     (m/SizedBox .height 16.0)
+                     (m/ElevatedButton
+                       .onPressed #(state/next-question!)
+                       .style (m/ElevatedButton.styleFrom
+                                .minimumSize (m/Size .fromHeight 48.0)
+                                .backgroundColor (m/Color 0xFF1565C0)
+                                .foregroundColor m/Colors.white
+                                .shape (m/RoundedRectangleBorder .borderRadius (m/BorderRadius .circular 10.0)))
+                       .child (m/Text (if (>= (inc current) total) "Voir les résultats" "Question suivante")
+                                      .style (m/TextStyle .fontSize 16.0 .fontWeight m/FontWeight.w600)))]))]))])))))

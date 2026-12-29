@@ -1,0 +1,40 @@
+(ns quiz.core
+  "Point d'entrée de l'application Flutter du quiz IA Vocabulaire."
+  (:require ["package:flutter/material.dart" :as m]
+            [cljd.flutter :as f]
+            [quiz.data :as data]
+            [quiz.state :as state]
+            [quiz.screens.home :as home]
+            [quiz.screens.quiz :as quiz-screen]
+            [quiz.screens.results :as results]
+            [quiz.screens.review :as review]))
+
+(def theme
+  "Thème Material 3 bleu profond, adapté au mobile."
+  (m/ThemeData .colorSchemeSeed (m/Color 0xFF1565C0)
+               .useMaterial3 true
+               .brightness m/Brightness.light))
+
+(defn build-screen
+  "Routeur simple : retourne le widget correspondant à l'écran courant.
+   Les écrans sont appelés comme des fonctions pures retournant des widgets."
+  [^:key s]
+  (case (:screen s)
+    :home (home/home-screen)
+    :quiz (quiz-screen/quiz-screen)
+    :results (results/results-screen)
+    :review (review/review-screen)
+    (home/home-screen)))
+
+(defn -main
+  "Point d'entrée Flutter. f/run enveloppe le widget racine réactif."
+  []
+  (state/init! data/questions)
+  (f/run
+    :watch [st state/app-state :as _s]
+    (let [s @st]
+      (m/MaterialApp
+        .title "IA Vocabulaire"
+        .theme theme
+        .debugShowCheckedModeBanner false
+        .home (m/Scaffold .body (build-screen s))))))

@@ -1,0 +1,103 @@
+(ns quiz.screens.review
+  "Écran de revue des erreurs après le quiz."
+  (:require ["package:flutter/material.dart" :as m]
+            [cljd.flutter :as f]
+            [quiz.state :as state]))
+
+(defn carte-erreur
+  "Carte affichant une question ratée avec la bonne réponse et l'explication."
+  [erreur]
+  (m/Card
+    .elevation 1.0
+    .margin (m/EdgeInsets .only .bottom 12.0)
+    .shape (m/RoundedRectangleBorder .borderRadius (m/BorderRadius .circular 10.0))
+    .child
+    (m/Padding .padding (m/EdgeInsets .all 16.0)
+               .child
+               (m/Column .crossAxisAlignment m/CrossAxisAlignment.start .children
+                 [(m/Row .children
+                    [(m/Icon m/Icons.cancel .color m/Colors.red .size 20.0)
+                     (m/SizedBox .width 8.0)
+                     (m/Expanded
+                       .child
+                       (m/Text (:question erreur)
+                               .style (m/TextStyle .fontSize 15.0 .fontWeight m/FontWeight.w600)))])
+
+                  (m/SizedBox .height 8.0)
+
+                  ;; Réponse choisie (incorrecte)
+                  (m/Row .children
+                    [(m/Icon m/Icons.close .color m/Colors.red .size 16.0)
+                     (m/SizedBox .width 6.0)
+                     (m/Expanded
+                       .child
+                       (m/Text (str "Votre réponse : " (nth (:choix erreur) (:choisi erreur) ""))
+                               .style (m/TextStyle .fontSize 13.0 .color m/Colors.red)))])
+
+                  (m/SizedBox .height 4.0)
+
+                  ;; Bonne réponse
+                  (m/Row .children
+                    [(m/Icon m/Icons.check .color m/Colors.green .size 16.0)
+                     (m/SizedBox .width 6.0)
+                     (m/Expanded
+                       .child
+                       (m/Text (str "Bonne réponse : " (nth (:choix erreur) (:correct-index erreur) ""))
+                               .style (m/TextStyle .fontSize 13.0 .color m/Colors.green)))])
+
+                  (m/SizedBox .height 8.0)
+
+                  ;; Explication
+                  (m/Container
+                    .padding (m/EdgeInsets .all 10.0)
+                    .decoration (m/BoxDecoration
+                                  .color (m/Color 0xFFF5F5F5)
+                                  .borderRadius (m/BorderRadius .circular 8.0))
+                    .child
+                    (m/Text (:explication erreur)
+                            .style (m/TextStyle .fontSize 13.0 .color m/Colors.black87 .height 1.4)))]))))
+
+(defn review-screen
+  "Écran listant toutes les erreurs avec corrections et explications."
+  []
+  (f/widget
+    :watch [st state/app-state :as _s]
+    (let [s @st
+          errs (state/erreurs s)]
+      (m/Scaffold
+        .appBar (m/AppBar
+                  .title (m/Text "Revue des erreurs")
+                  .backgroundColor (m/Color 0xFF1565C0)
+                  .foregroundColor m/Colors.white)
+        .body
+        m/SafeArea
+        (if (empty? errs)
+          ;; Aucune erreur : message de félicitations
+          (m/Center .child
+                    (m/Column .mainAxisAlignment m/MainAxisAlignment.center .children
+                      [(m/Icon m/Icons.celebration .color (m/Color 0xFF4CAF50) .size 64.0)
+                       (m/SizedBox .height 16.0)
+                       (m/Text "Aucune erreur !"
+                               .style (m/TextStyle .fontSize 22.0 .fontWeight m/FontWeight.bold .color (m/Color 0xFF2E7D32)))
+                       (m/SizedBox .height 8.0)
+                       (m/Text "Vous avez tout bon, félicitations !"
+                               .style (m/TextStyle .fontSize 15.0 .color m/Colors.grey600))]))
+
+          ;; Liste des erreurs
+          m/SingleChildScrollView
+          m/Padding .padding (m/EdgeInsets .all 16.0)
+          m/Column .crossAxisAlignment m/CrossAxisAlignment.stretch .children
+          [(m/Text (str (count errs) " erreur(s) à revoir")
+                   .style (m/TextStyle .fontSize 16.0 .fontWeight m/FontWeight.w500 .color m/Colors.grey700))
+           (m/SizedBox .height 12.0)
+           (apply m/Column .children (mapv carte-erreur errs))
+           (m/SizedBox .height 12.0)
+           (m/ElevatedButton
+             .onPressed #(state/back-to-results!)
+             .style (m/ElevatedButton.styleFrom
+                      .minimumSize (m/Size .fromHeight 48.0)
+                      .backgroundColor (m/Color 0xFF1565C0)
+                      .foregroundColor m/Colors.white
+                      .shape (m/RoundedRectangleBorder .borderRadius (m/BorderRadius .circular 10.0)))
+             .child (m/Text "Retour aux résultats"
+                          .style (m/TextStyle .fontSize 16.0 .fontWeight m/FontWeight.w600)))]))))))

@@ -1,0 +1,81 @@
+(ns quiz.screens.home
+  "Écran d'accueil : sélection du niveau et démarrage du quiz."
+  (:require ["package:flutter/material.dart" :as m]
+            [cljd.flutter :as f]
+            [quiz.data :as data]
+            [quiz.state :as state]))
+
+(defn niveau-chip
+  "Chip Material pour un niveau de difficulté."
+  [niveau selectionne? on-tap]
+  (m/ActionChip
+    .label (m/Text (:nom niveau))
+    .selected selectionne?
+    .onPressed on-tap
+    .backgroundColor (if selectionne? (m/Color 0xFF1565C0) nil)
+    .labelStyle (m/TextStyle
+                  .color (if selectionne? m/Colors.white m/Colors.black87))))
+
+(defn niveau-description
+  "Texte descriptif du filtre actif."
+  [filtre]
+  (if filtre
+    (let [niv (first (filter #(= (:id %) filtre) data/niveaux))]
+      (str "Filtre actif : " (:nom niv) " — " (:description niv)))
+    "Tous les niveaux confondus"))
+
+(defn home-screen
+  "Écran d'accueil avec sélection de niveau et bouton de démarrage."
+  []
+  (f/widget
+    :watch [st state/app-state :as _s]
+    (let [s @st
+          filtre (:niveau-filtre s)
+          qs (state/questions-filtrees s)]
+      (m/Scaffold
+        .appBar (m/AppBar
+                  .title (m/Text "IA Vocabulaire")
+                  .centerTitle true
+                  .backgroundColor (m/Color 0xFF1565C0)
+                  .foregroundColor m/Colors.white)
+        .body
+        m/SafeArea
+        m/SingleChildScrollView
+        m/Padding .padding (m/EdgeInsets .all 24.0)
+        m/Column .crossAxisAlignment m/CrossAxisAlignment.stretch .children
+        [(m/Text "Quiz de Vocabulaire IA"
+                 .style (m/TextStyle .fontSize 28.0 .fontWeight m/FontWeight.bold)
+                 .textAlign m/TextAlign.center)
+         (m/SizedBox .height 8.0)
+         (m/Text "30 concepts pour maîtriser le vocabulaire de l'Intelligence Artificielle"
+                 .style (m/TextStyle .fontSize 16.0 .color m/Colors.grey700)
+                 .textAlign m/TextAlign.center)
+         (m/SizedBox .height 32.0)
+         (m/Text "Choisissez un niveau (optionnel)"
+                 .style (m/TextStyle .fontSize 18.0 .fontWeight m/FontWeight.w600))
+         (m/SizedBox .height 12.0)
+         (m/Wrap .spacing 8.0 .runSpacing 8.0 .children
+                 (mapv (fn [niv]
+                         (niveau-chip niv
+                                      (= (:id niv) filtre)
+                                      #(state/set-niveau-filtre!
+                                         (if (= (:id niv) filtre) nil (:id niv)))))
+                       data/niveaux))
+         (m/SizedBox .height 8.0)
+         (m/Text (niveau-description filtre)
+                 .style (m/TextStyle .fontSize 14.0
+                                     .color (if filtre m/Colors.blue m/Colors.grey600))
+                 .textAlign m/TextAlign.center)
+         (m/SizedBox .height 4.0)
+         (m/Text (str (count qs) " question(s)")
+                 .style (m/TextStyle .fontSize 14.0 .color m/Colors.grey600)
+                 .textAlign m/TextAlign.center)
+         (m/SizedBox .height 32.0)
+         (m/ElevatedButton
+           .onPressed #(state/start-quiz! true)
+           .style (m/ElevatedButton.styleFrom
+                    .minimumSize (m/Size .fromHeight 56.0)
+                    .backgroundColor (m/Color 0xFF1565C0)
+                    .foregroundColor m/Colors.white
+                    .textStyle (m/TextStyle .fontSize 18.0 .fontWeight m/FontWeight.bold))
+           .child (m/Text "Démarrer le quiz"))]))))

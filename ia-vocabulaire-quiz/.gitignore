@@ -1,0 +1,26 @@
+# Flutter
+.dart_tool/
+.dart-tool/
+.config/
+.packages
+build/
+*.iml
+.idea/
+.metadata
+
+# ClojureDart
+.cpcache/
+.clojuredart/
+lib/cljd-out/
+test/cljd-out/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Dependencies
+.dart_tool/package_config.json
+pubspec.lock
+
+# Local Clojure CLI configuration
+/tools/tools.edn

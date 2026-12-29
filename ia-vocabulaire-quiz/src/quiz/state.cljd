@@ -1,0 +1,175 @@
+(ns quiz.state
+  "Gestion de l'état global du quiz avec un atome.
+
+   L'état contient :
+   - :screen       — :home, :quiz, :results, :review
+   - :questions     — la liste complète des questions sources (depuis quiz.data)
+   - :quiz-questions — la liste active du quiz en cours
+   - :niveau-filtre — niveau sélectionné ou nil pour tous
+   - :current-index — index de la question courante
+   - :score         — nombre de bonnes réponses
+   - :responses     — vecteur de {:question-id :choisi :correct?}
+   - :quiz-fini?    — vrai quand toutes les questions sont répondues
+   - :shuffled?     — si les questions ont été mélangées")
+
+;; Dépendance circulaire évitée en recevant les questions de l'extérieur
+(defn initial-state
+  "Crée l'état initial avec les questions fournies."
+  [questions]
+  {:screen :home
+   :questions (vec questions)
+   :quiz-questions (vec questions)
+   :niveau-filtre nil
+   :current-index 0
+   :score 0
+   :responses []
+   :quiz-fini? false
+   :shuffled? false
+   :show-feedback? false
+   :last-choice nil})
+
+;; Atome global contenant l'état de l'application.
+(defonce app-state (atom nil))
+
+(defn init!
+  "Initialise l'état avec les questions du quiz."
+  [questions]
+  (reset! app-state (initial-state questions)))
+
+;; --- Sélecteurs ---
+
+(defn questions-filtrees
+  "Retourne les questions actives filtrées par niveau si un filtre est actif."
+  [state]
+  (let [qs (or (:quiz-questions state) (:questions state))
+        filtre (:niveau-filtre state)]
+    (if filtre
+      (filterv #(= (:niveau %) filtre) qs)
+      qs)))
+
+(defn question-courante
+  "Retourne la question courante ou nil."
+  [state]
+  (let [qs (questions-filtrees state)
+        idx (:current-index state)]
+    (when (< idx (count qs))
+      (nth qs idx))))
+
+(defn progression
+  "Retourne [current total] pour la barre de progression."
+  [state]
+  (let [qs (questions-filtrees state)]
+    [(:current-index state) (count qs)]))
+
+(defn pourcentage-score
+  "Pourcentage de bonnes réponses."
+  [state]
+  (let [total (count (:responses state))]
+    (if (zero? total)
+      0
+      (int (* 100 (/ (:score state) total))))))
+
+(defn erreurs
+  "Liste des questions mal répondues."
+  [state]
+  (filterv (comp not :correct?) (:responses state)))
+
+;; --- Actions ---
+
+(defn set-screen!
+  "Change l'écran affiché."
+  [screen]
+  (swap! app-state (fn [s]
+                     (cond-> (assoc s :screen screen)
+                       (= screen :home)
+                       (assoc :quiz-questions (:questions s)
+                              :show-feedback? false
+                              :last-choice nil)))))
+
+(defn set-niveau-filtre!
+  "Filtre les questions par niveau (ou nil pour tous)."
+  [niveau]
+  (swap! app-state (fn [s]
+                     (assoc s
+                            :niveau-filtre niveau
+                            :quiz-questions (:questions s)
+                            :current-index 0
+                            :score 0
+                            :responses []
+                            :quiz-fini? false
+                            :shuffled? false
+                            :show-feedback? false
+                            :last-choice nil))))
+
+(defn start-quiz!
+  "Démarre le quiz en conservant les questions sources intactes."
+  [shuffle?]
+  (swap! app-state (fn [s]
+                     (let [filtre (:niveau-filtre s)
+                           filtrées (if filtre
+                                      (filterv #(= (:niveau %) filtre) (:questions s))
+                                      (:questions s))
+                           quiz-questions (if shuffle?
+                                            (vec (shuffle filtrées))
+                                            filtrées)]
+                       (assoc s
+                              :screen :quiz
+                              :quiz-questions quiz-questions
+                              :current-index 0
+                              :score 0
+                              :responses []
+                              :quiz-fini? false
+                              :shuffled? (boolean shuffle?)
+                              :show-feedback? false
+                              :last-choice nil)))))
+
+(defn answer!
+  "Enregistre la réponse à la question courante et montre le feedback."
+  [choix-index]
+  (swap! app-state
+         (fn [s]
+           (if (:show-feedback? s)
+             s
+             (let [q (question-courante s)
+                   correct? (= choix-index (:correct q))]
+               (-> s
+                   (assoc :show-feedback? true :last-choice {:index choix-index :correct? correct?})
+                   (cond-> correct? (update :score inc))))))))
+
+(defn next-question!
+  "Passe à la question suivante après le feedback."
+  []
+  (swap! app-state
+         (fn [s]
+           (if-not (:show-feedback? s)
+             s
+             (let [q (question-courante s)
+                   {:keys [index correct?]} (:last-choice s)
+                   qs (questions-filtrees s)]
+               (-> s
+                   (assoc :show-feedback? false :last-choice nil)
+                   (update :responses conj {:question-id (:id q)
+                                            :question (:question q)
+                                            :choisi index
+                                            :correct? correct?
+                                            :explication (:explication q)
+                                            :choix (:choix q)
+                                            :correct-index (:correct q)})
+                   (update :current-index inc)
+                   (cond-> (>= (inc (:current-index s)) (count qs))
+                     (assoc :quiz-fini? true :screen :results))))))))
+
+(defn recommencer!
+  "Réinitialise le quiz avec ses questions sources et son filtre actuels."
+  []
+  (start-quiz! (:shuffled? @app-state)))
+
+(defn revoir-erreurs!
+  "Affiche l'écran de revue des erreurs."
+  []
+  (swap! app-state assoc :screen :review))
+
+(defn back-to-results!
+  "Retourne à l'écran des résultats."
+  []
+  (swap! app-state assoc :screen :results))

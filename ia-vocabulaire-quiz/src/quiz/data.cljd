@@ -1,0 +1,317 @@
+(ns quiz.data
+  "Les 30 questions du quiz de vocabulaire IA, réparties en 5 niveaux.")
+
+(def questions
+  [{:id 1
+    :niveau 1
+    :question "Que signifie l'acronyme 'IA' ?"
+    :choix ["Intelligence Artificielle"
+            "Information Automatique"
+            "Interface Adaptative"
+            "Interaction Algorithmique"]
+    :correct 0
+    :explication "L'Intelligence Artificielle (IA) désigne les systèmes capables d'imiter certaines fonctions cognitives humaines comme l'apprentissage et la résolution de problèmes."}
+
+   {:id 2
+    :niveau 1
+    :question "Qu'est-ce qu'un algorithme ?"
+    :choix ["Un langage de programmation"
+            "Une suite d'instructions pour résoudre un problème"
+            "Un type de base de données"
+            "Un composant électronique"]
+    :correct 1
+    :explication "Un algorithme est une séquence d'étapes bien définies permettant de résoudre un problème ou d'accomplir une tâche."}
+
+   {:id 3
+    :niveau 1
+    :question "Qu'appelle-t-on 'données d'entraînement' ?"
+    :choix ["Les résultats finaux du modèle"
+            "Les données utilisées pour apprendre au modèle"
+            "La documentation du modèle"
+            "Les paramètres de configuration"]
+    :correct 1
+    :explication "Les données d'entraînement sont les exemples fournis au modèle pendant la phase d'apprentissage pour qu'il puisse identifier des motifs."}
+
+   {:id 4
+    :niveau 1
+    :question "Qu'est-ce que le Machine Learning ?"
+    :choix ["La programmation manuelle de règles"
+            "L'apprentissage automatique à partir de données"
+            "La gestion de bases de données"
+            "Le calcul sur papier"]
+    :correct 1
+    :explication "Le Machine Learning (apprentissage automatique) permet aux systèmes d'apprendre et de s'améliorer à partir de données sans être explicitement programmés."}
+
+   {:id 5
+    :niveau 1
+    :question "Que fait un modèle de classification ?"
+    :choix ["Il génère du texte aléatoire"
+            "Il attribue une catégorie à une entrée"
+            "Il crée des images"
+            "Il trie des nombres"]
+    :correct 1
+    :explication "Un modèle de classification prédit à quelle catégorie (ou classe) appartient une donnée d'entrée."}
+
+   {:id 6
+    :niveau 1
+    :question "Qu'est-ce qu'un 'prompt' en IA générative ?"
+    :choix ["Un message d'erreur"
+            "Une instruction ou question donnée au modèle"
+            "Un type de fichier"
+            "Un langage de programmation"]
+    :correct 1
+    :explication "Un prompt est le texte d'entrée fourni à un modèle d'IA générative pour guider sa réponse."}
+
+   {:id 7
+    :niveau 1
+    :question "Qu'est-ce qu'un jeu de données (dataset) ?"
+    :choix ["Une collection de données structurées"
+            "Un logiciel de jeu"
+            "Un type de graphique"
+            "Un algorithme de tri"]
+    :correct 0
+    :explication "Un dataset est un ensemble de données organisé, utilisé pour entraîner, valider ou tester des modèles d'IA."}
+
+   {:id 8
+    :niveau 1
+    :question "Qu'est-ce que la 'prédiction' en Machine Learning ?"
+    :choix ["Deviner au hasard"
+            "L'estimation d'un résultat à partir de motifs appris"
+            "Écrire du code"
+            "Stocker des données"]
+    :correct 1
+    :explication "La prédiction est l'inférence qu'un modèle entraîné produit sur de nouvelles données en se basant sur les motifs appris."}
+
+   ;; Niveau 2 - Intermédiaire (4 questions)
+   {:id 9
+    :niveau 2
+    :question "Qu'est-ce qu'un réseau de neurones artificiels ?"
+    :choix ["Un câble réseau informatique"
+            "Un modèle inspiré du cerveau avec des couches de neurones interconnectés"
+            "Un type de pare-feu"
+            "Un protocole de communication"]
+    :correct 1
+    :explication "Un réseau de neurones artificiels est composé de couches de neurones qui transforment les données d'entrée à travers des connexions pondérées."}
+
+   {:id 10
+    :niveau 2
+    :question "Qu'est-ce que le Deep Learning ?"
+    :choix ["L'utilisation de réseaux de neurones à nombreuses couches"
+            "Apprendre par cœur un livre"
+            "Un langage de programmation profond"
+            "La compression de fichiers"]
+    :correct 0
+    :explication "Le Deep Learning est une branche du Machine Learning qui utilise des réseaux de neurones profonds (multiples couches) pour extraire des caractéristiques hiérarchiques."}
+
+   {:id 11
+    :niveau 2
+    :question "Qu'est-ce que le surapprentissage (overfitting) ?"
+    :choix ["Quand le modèle utilise trop de mémoire"
+            "Quand le modèle mémorise les données d'entraînement et généralise mal"
+            "Quand le modèle apprend trop vite"
+            "Quand le modèle est trop gros"]
+    :correct 1
+    :explication "L'overfitting survient quand le modèle apprend le bruit des données d'entraînement plutôt que les motifs généraux, ce qui nuit à sa performance sur de nouvelles données."}
+
+   {:id 12
+    :niveau 2
+    :question "Qu'est-ce qu'une 'fonction de perte' (loss function) ?"
+    :choix ["Une fonction qui supprime des données"
+            "Une mesure de l'écart entre la prédiction et la réalité"
+            "Une fonction perdue dans le code"
+            "Un bug logiciel"]
+    :correct 1
+    :explication "La fonction de perte quantifie l'erreur du modèle : plus la perte est faible, meilleures sont les prédictions."}
+
+   ;; Niveau 3 - Avancé (9 questions)
+   {:id 13
+    :niveau 3
+    :question "Qu'est-ce que la 'descente de gradient' (gradient descent) ?"
+    :choix ["Descendre une montagne"
+            "Un algorithme d'optimisation qui ajuste les paramètres pour minimiser la perte"
+            "Une technique de visualisation"
+            "Un type de réseau neuronal"]
+    :correct 1
+    :explication "La descente de gradient calcule la direction de plus forte diminution de la perte et ajuste les paramètres du modèle en conséquence."}
+
+   {:id 14
+    :niveau 3
+    :question "Qu'est-ce que la 'rétropropagation' (backpropagation) ?"
+    :choix ["Propager des données vers l'avant"
+            "Un algorithme qui calcule le gradient de la perte couche par couche en remontant le réseau"
+            "Une méthode de sauvegarde"
+            "Un type de base de données"]
+    :correct 1
+    :explication "La rétropropagation applique la règle de la chaîne pour propager l'erreur de la sortie vers l'entrée et calculer les gradients de chaque paramètre."}
+
+   {:id 15
+    :niveau 3
+    :question "Qu'est-ce qu'une 'époque' (epoch) en entraînement ?"
+    :choix ["Une période historique"
+            "Une unité de temps CPU"
+            "Un passage complet sur l'ensemble des données d'entraînement"
+            "Une couche du réseau"]
+    :correct 2
+    :explication "Une époque correspond à une itération où le modèle voit toutes les données d'entraînement une fois."}
+
+   {:id 16
+    :niveau 3
+    :question "Qu'est-ce que la 'régularisation' (regularization) ?"
+    :choix ["Rendre le code plus régulier"
+            "Des techniques pour réduire le surapprentissage en pénalisant la complexité"
+            "Une méthode de tri de données"
+            "Un format de fichier"]
+    :correct 1
+    :explication "La régularisation (L1, L2, dropout) limite la complexité du modèle pour améliorer sa généralisation."}
+
+   {:id 17
+    :niveau 3
+    :question "Qu'est-ce que le 'taux d'apprentissage' (learning rate) ?"
+    :choix ["La vitesse du processeur"
+            "La taille du dataset"
+            "Un hyperparamètre qui contrôle l'amplitude des mises à jour des poids"
+            "Le nombre de questions par minute"]
+    :correct 2
+    :explication "Le learning rate détermine la taille du pas dans la descente de gradient : trop grand, l'apprentissage diverge ; trop petit, il converge trop lentement."}
+
+   {:id 18
+    :niveau 3
+    :question "Qu'est-ce qu'un 'hyperparamètre' ?"
+    :choix ["Une variable d'environnement"
+            "Un paramètre dont la valeur est fixée avant l'entraînement"
+            "Un paramètre très rapide"
+            "Un paramètre caché"]
+    :correct 1
+    :explication "Les hyperparamètres (taux d'apprentissage, nombre de couches, etc.) sont définis avant l'entraînement et ne sont pas appris par le modèle."}
+
+   {:id 19
+    :niveau 3
+    :question "Qu'est-ce que la 'validation croisée' (cross-validation) ?"
+    :choix ["Valider plusieurs fois le même résultat"
+            "Une technique divisant les données en plis pour évaluer la robustesse du modèle"
+            "Croiser les doigts pour que le modèle fonctionne"
+            "Un type de réseau croisé"]
+    :correct 1
+    :explication "La validation croisée partitionne les données en k sous-ensembles, utilisant tour à tour k-1 pour l'entraînement et 1 pour la validation."}
+
+   {:id 20
+    :niveau 3
+    :question "Qu'est-ce que le 'transfer learning' ?"
+    :choix ["Transférer des fichiers entre serveurs"
+            "Réutiliser un modèle pré-entraîné sur une tâche pour une autre tâche similaire"
+            "Apprendre en transfert de données"
+            "Un protocole réseau"]
+    :correct 1
+    :explication "Le transfer learning consiste à partir d'un modèle déjà entraîné sur une grande tâche et à l'adapter à une tâche spécifique avec moins de données."}
+
+   {:id 21
+    :niveau 3
+    :question "Qu'est-ce qu'un 'embedding' ?"
+    :choix ["Un fichier intégré"
+            "Une représentation vectorielle dense d'un mot ou concept dans un espace continu"
+            "Un type de circuit imprimé"
+            "Une technique de compression"]
+    :correct 1
+    :explication "Les embeddings projettent des entités discrètes (mots, produits) dans un espace vectoriel où la proximité spatiale reflète la similarité sémantique."}
+
+   ;; Niveau 4 - Expert (6 questions)
+   {:id 22
+    :niveau 4
+    :question "Qu'est-ce qu'un 'modèle de langage' (LLM) ?"
+    :choix ["Un dictionnaire électronique"
+            "Un modèle entraîné sur des corpus massifs pour comprendre et générer du texte"
+            "Un correcteur orthographique"
+            "Un traducteur mot à mot"]
+    :correct 1
+    :explication "Les LLMs (Large Language Models) comme GPT ou Claude sont entraînés sur d'immenses corpus textuels pour prédire et générer du langage naturel."}
+
+   {:id 23
+    :niveau 4
+    :question "Qu'est-ce que le mécanisme d''attention' dans les Transformers ?"
+    :choix ["Un mécanisme qui pondère dynamiquement l'importance relative des différents mots"
+            "La concentration du développeur"
+            "Un système d'alerte"
+            "Une fonction de surveillance"]
+    :correct 0
+    :explication "L'attention permet au modèle de focaliser sur les parties pertinentes du contexte, en calculant des scores de similarité entre tous les éléments de la séquence."}
+
+   {:id 24
+    :niveau 4
+    :question "Qu'est-ce que le 'fine-tuning' ?"
+    :choix ["Optimiser la mémoire"
+            "Spécialiser un modèle pré-entraîné sur une tâche spécifique avec des données ciblées"
+            "Ajuster finement l'écran"
+            "Accorder un instrument"]
+    :correct 1
+    :explication "Le fine-tuning poursuit l'entraînement d'un modèle existant sur un jeu de données spécialisé pour l'adapter à un domaine ou une tâche particulière."}
+
+   {:id 25
+    :niveau 4
+    :question "Qu'est-ce que la 'tokenisation' ?"
+    :choix ["Un système de paiement"
+            "Découper un texte en unités élémentaires exploitables par le modèle"
+            "Créer des jetons physiques"
+            "Une authentification par jeton"]
+    :correct 1
+    :explication "La tokenisation transforme le texte brut en une séquence de tokens (mots entiers, sous-mots, caractères) que le modèle peut traiter numériquement."}
+
+   {:id 26
+    :niveau 4
+    :question "Qu'est-ce que le 'RLHF' (Reinforcement Learning from Human Feedback) ?"
+    :choix ["Une méthode utilisant les préférences humaines pour affiner le comportement du modèle"
+            "Apprendre en regardant des vidéos"
+            "Un algorithme de jeu d'échecs"
+            "Un type de robot"]
+    :correct 0
+    :explication "Le RLHF entraîne un modèle de récompense à partir de comparaisons faites par des humains, puis optimise le modèle de langage via ce signal de récompense."}
+
+   {:id 27
+    :niveau 4
+    :question "Qu'est-ce que les 'hallucinations' d'un LLM ?"
+    :choix ["Des rêves du modèle"
+            "Des bugs graphiques"
+            "La génération d'informations plausibles mais factuellement incorrectes"
+            "Des effets visuels"]
+    :correct 2
+    :explication "Les hallucinations sont des sorties du modèle qui semblent cohérentes mais qui contiennent des informations fausses ou inventées."}
+
+   ;; Niveau 5 - Maître (3 questions)
+   {:id 28
+    :niveau 5
+    :question "Qu'est-ce que le 'LoRA' (Low-Rank Adaptation) ?"
+    :choix ["Un oiseau exotique"
+            "Un type de réseau neuronal"
+            "Une technique de fine-tuning efficace qui décompose les mises à jour des poids en matrices de rang faible"
+            "Un langage de programmation"]
+    :correct 2
+    :explication "LoRA injecte des matrices décomposables de rang faible dans les couches du modèle, permettant un fine-tuning avec beaucoup moins de paramètres entraînables."}
+
+   {:id 29
+    :niveau 5
+    :question "Qu'est-ce que la 'quantification' (quantization) d'un modèle ?"
+    :choix ["Compter les paramètres"
+            "Réduire la précision numérique des poids pour diminuer la mémoire et accélérer l'inférence"
+            "Mesurer la qualité"
+            "Une théorie physique"]
+    :correct 1
+    :explication "La quantification réduit la précision des poids (ex: float32 vers int8) pour rendre le modèle plus léger et rapide, avec une perte de qualité minimale."}
+
+   {:id 30
+    :niveau 5
+    :question "Qu'est-ce que la 'génération augmentée de récupération' (RAG) ?"
+    :choix ["Combiner un LLM avec une base de connaissances externe pour enrichir les réponses"
+            "Nettoyer des chiffons"
+            "Un type de chiffrement"
+            "Une technique de compression d'image"]
+    :correct 0
+    :explication "Le RAG (Retrieval-Augmented Generation) interroge une base documentaire externe et injecte les passages pertinents dans le prompt pour fonder les réponses sur des sources vérifiables."}])
+
+(def niveaux
+  "Métadonnées des 5 niveaux."
+  [{:id 1 :nom "Débutant" :description "Concepts fondamentaux de l'IA" :count 8}
+   {:id 2 :nom "Intermédiaire" :description "Réseaux de neurones et Deep Learning" :count 4}
+   {:id 3 :nom "Avancé" :description "Optimisation et techniques d'entraînement" :count 9}
+   {:id 4 :nom "Expert" :description "LLMs, Transformers et fine-tuning" :count 6}
+   {:id 5 :nom "Maître" :description "Techniques avancées de pointe" :count 3}])
+
+(def niveau-ids #{"1" "2" "3" "4" "5"})

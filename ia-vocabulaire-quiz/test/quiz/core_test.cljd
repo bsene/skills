@@ -1,0 +1,199 @@
+(ns quiz.core-test
+  "Tests unitaires pour le quiz IA Vocabulaire."
+  {:dart.test/dir "test"}
+  (:require [cljd.test :refer [deftest is testing]]
+            [quiz.data :as data]
+            [quiz.state :as state]))
+
+(deftest test-data-structure
+  (testing "Chargement des questions"
+    (is (vector? data/questions))
+    (is (= 30 (count data/questions)))
+    (is (every? #(contains? % :id) data/questions))
+    (is (every? #(contains? % :niveau) data/questions))
+    (is (every? #(contains? % :question) data/questions))
+    (is (every? #(contains? % :choix) data/questions))
+    (is (every? #(contains? % :correct) data/questions))
+    (is (every? #(contains? % :explication) data/questions))
+    (is (every? #(= 4 (count (:choix %))) data/questions))))
+
+(deftest test-niveaux-distribution
+  (testing "Répartition des questions par niveau"
+    (let [par-niveau (group-by :niveau data/questions)]
+      (is (= 8 (count (get par-niveau 1))))
+      (is (= 4 (count (get par-niveau 2))))
+      (is (= 9 (count (get par-niveau 3))))
+      (is (= 6 (count (get par-niveau 4))))
+      (is (= 3 (count (get par-niveau 5))))
+      (is (= 30 (reduce + (map (comp count val) par-niveau)))))))
+
+(deftest test-niveaux-metadata
+  (testing "Métadonnées des niveaux"
+    (is (= 5 (count data/niveaux)))
+    (is (= [1 2 3 4 5] (mapv :id data/niveaux)))
+    (is (= ["Débutant" "Intermédiaire" "Avancé" "Expert" "Maître"]
+           (mapv :nom data/niveaux)))
+    (is (= [8 4 9 6 3] (mapv :count data/niveaux)))))
+
+(deftest test-correct-answers-in-range
+  (testing "Les index des réponses correctes sont valides"
+    (is (every? #(<= 0 (:correct %) 3) data/questions))))
+
+(deftest test-unique-ids
+  (testing "Chaque question a un ID unique"
+    (let [ids (mapv :id data/questions)]
+      (is (= (count ids) (count (distinct ids)))))))
+
+(deftest test-initial-state
+  (testing "État initial"
+    (let [s (state/initial-state data/questions)]
+      (is (= :home (:screen s)))
+      (is (= 30 (count (:questions s))))
+      (is (nil? (:niveau-filtre s)))
+      (is (= 0 (:current-index s)))
+      (is (= 0 (:score s)))
+      (is (empty? (:responses s)))
+      (is (false? (:quiz-fini? s))))))
+
+(deftest test-filtre-niveau
+  (testing "Filtrage par niveau"
+    (state/init! data/questions)
+    (state/set-niveau-filtre! 1)
+    (let [qs (state/questions-filtrees @state/app-state)]
+      (is (= 8 (count qs)))
+      (is (every? #(= 1 (:niveau %)) qs)))
+    (state/set-niveau-filtre! nil)
+    (let [qs (state/questions-filtrees @state/app-state)]
+      (is (= 30 (count qs))))))
+
+(deftest test-answer-flow
+  (testing "Flux de réponse"
+    (state/init! data/questions)
+    (state/start-quiz! false)
+    (let [q (state/question-courante @state/app-state)]
+      (is (some? q))
+      (state/answer! (:correct q))     ;; bonne réponse
+      (is (= 1 (:score @state/app-state)))
+      (is (:show-feedback? @state/app-state))
+      (state/next-question!)            ;; avancer
+      (is (false? (:show-feedback? @state/app-state)))
+      (is (= 1 (count (:responses @state/app-state))))
+      (is (:correct? (first (:responses @state/app-state)))))))
+
+(deftest test-wrong-answer
+  (testing "Mauvaise réponse ne compte pas dans le score"
+    (state/init! data/questions)
+    (state/start-quiz! false)
+    (let [q (state/question-courante @state/app-state)
+          wrong (first (filter #(not= (:correct q) %) (range 4)))]
+      (state/answer! wrong)
+      (is (= 0 (:score @state/app-state)))
+      (state/next-question!)
+      (is (false? (:correct? (first (:responses @state/app-state))))))))
+
+(deftest test-progression
+  (testing "Calcul de la progression"
+    (state/init! data/questions)
+    (state/set-niveau-filtre! 2) ;; niveau 2 a 4 questions
+    (state/start-quiz! false)
+    (let [[cur tot] (state/progression @state/app-state)]
+      (is (= 0 cur))
+      (is (= 4 tot)))))
+
+(deftest test-score-percentage
+  (testing "Pourcentage de score"
+    (state/init! data/questions)
+    (state/set-niveau-filtre! 1) ;; 8 questions
+    (state/start-quiz! false)
+    ;; Répondre correctement à 4 questions
+    (dotimes [_ 4]
+      (let [q (state/question-courante @state/app-state)]
+        (state/answer! (:correct q))
+        (state/next-question!)))
+    ;; Le pourcentage devrait être 100% (4/4 répondues, 4 correctes)
+    (is (= 100 (state/pourcentage-score @state/app-state)))))
+
+(deftest test-erreurs
+  (testing "Liste des erreurs"
+    (state/init! data/questions)
+    (state/start-quiz! false)
+    (let [q (state/question-courante @state/app-state)
+          wrong (first (filter #(not= (:correct q) %) (range 4)))]
+      (state/answer! wrong)
+      (state/next-question!)
+      (let [errs (state/erreurs @state/app-state)]
+        (is (= 1 (count errs)))
+        (is (false? (:correct? (first errs))))))))
+
+(deftest test-recommencer
+  (testing "Recommencer réinitialise l'état"
+    (state/init! data/questions)
+    (state/start-quiz! false)
+    (state/answer! 0)
+    (state/next-question!)
+    (state/recommencer!)
+    (is (= :quiz (:screen @state/app-state)))
+    (is (= 0 (:current-index @state/app-state)))
+    (is (= 0 (:score @state/app-state)))
+    (is (empty? (:responses @state/app-state)))
+    (is (false? (:show-feedback? @state/app-state)))
+    (is (nil? (:last-choice @state/app-state)))
+    (is (= 30 (count (:questions @state/app-state))))))
+
+(deftest test-shuffled-filtered-quiz-preserves-source
+  (testing "Le mélange conserve les sources et le filtre"
+    (state/init! data/questions)
+    (state/set-niveau-filtre! 2)
+    (state/start-quiz! true)
+    (let [s @state/app-state
+          active (state/questions-filtrees s)
+          expected (filterv #(= 2 (:niveau %)) data/questions)]
+      (is (= 4 (count active)))
+      (is (every? #(= 2 (:niveau %)) active))
+      (is (= (sort (mapv :id expected)) (sort (mapv :id active))))
+      (is (= (mapv :id data/questions) (mapv :id (:questions s))))
+      (is (= 30 (count (:questions s)))))))
+
+(deftest test-start-and-filter-clear-feedback
+  (testing "Un nouveau quiz ne réutilise pas l'ancienne réponse"
+    (state/init! data/questions)
+    (state/start-quiz! false)
+    (state/answer! 0)
+    (state/set-screen! :home)
+    (state/start-quiz! true)
+    (is (false? (:show-feedback? @state/app-state)))
+    (is (nil? (:last-choice @state/app-state)))
+    (state/answer! 0)
+    (state/set-niveau-filtre! 1)
+    (is (false? (:show-feedback? @state/app-state)))
+    (is (nil? (:last-choice @state/app-state)))
+    (is (= 8 (count (state/questions-filtrees @state/app-state))))
+    (is (= 30 (count (:questions @state/app-state))))))
+
+(deftest test-answer-only-once
+  (testing "Une réponse ne peut pas être comptée deux fois"
+    (state/init! data/questions)
+    (state/start-quiz! false)
+    (let [q (state/question-courante @state/app-state)
+          correct (:correct q)
+          wrong (first (filter #(not= correct %) (range 4)))]
+      (state/answer! correct)
+      (let [answered @state/app-state]
+        (state/answer! wrong)
+        (is (= 1 (:score @state/app-state)))
+        (is (= (:last-choice answered) (:last-choice @state/app-state))))
+      (state/next-question!)
+      (is (= 1 (count (:responses @state/app-state)))))))
+
+(deftest test-next-requires-feedback
+  (testing "On ne peut pas avancer sans réponse"
+    (state/init! data/questions)
+    (state/start-quiz! false)
+    (state/next-question!)
+    (is (= 0 (:current-index @state/app-state)))
+    (is (empty? (:responses @state/app-state)))
+    (state/answer! (:correct (state/question-courante @state/app-state)))
+    (state/next-question!)
+    (let [advanced @state/app-state]
+      (state/next-question!)
+      (is (= advanced @state/app-state)))))

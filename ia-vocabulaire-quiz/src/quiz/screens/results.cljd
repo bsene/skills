@@ -1,0 +1,116 @@
+(ns quiz.screens.results
+  "Écran de résultats : score final, message d'encouragement, actions."
+  (:require ["package:flutter/material.dart" :as m]
+            [cljd.flutter :as f]
+            [quiz.state :as state]))
+
+(defn message-score
+  "Message d'encouragement basé sur le pourcentage."
+  [pct]
+  (cond
+    (>= pct 90) "Excellent ! Vous maîtrisez le vocabulaire de l'IA !"
+    (>= pct 70) "Très bien ! Continuez à approfondir vos connaissances."
+    (>= pct 50) "Pas mal ! Révisez les concepts que vous avez manqués."
+    :else "Continuez à apprendre ! La pratique fait le maître."))
+
+(defn emoji-score
+  "Emoji correspondant au score."
+  [pct]
+  (cond (>= pct 90) "\uD83C\uDF89" (>= pct 70) "\uD83D\uDC4F" (>= pct 50) "\uD83D\uDC4D" :else "\uD83D\uDCDA"))
+
+(defn results-screen
+  "Écran affichant le score final et les actions disponibles."
+  []
+  (f/widget
+    :watch [st state/app-state :as _s]
+    (let [s @st
+          score (:score s)
+          total (count (:responses s))
+          pct (state/pourcentage-score s)
+          errs (state/erreurs s)]
+      (m/Scaffold
+        .appBar (m/AppBar
+                  .title (m/Text "Résultats")
+                  .backgroundColor (m/Color 0xFF1565C0)
+                  .foregroundColor m/Colors.white
+                  .automaticallyImplyLeading false)
+        .body
+        m/SafeArea
+        m/SingleChildScrollView
+        m/Padding .padding (m/EdgeInsets .all 24.0)
+        m/Column .crossAxisAlignment m/CrossAxisAlignment.stretch .children
+        [(m/SizedBox .height 20.0)
+
+         ;; Emoji
+         (m/Text (emoji-score pct)
+                 .style (m/TextStyle .fontSize 64.0)
+                 .textAlign m/TextAlign.center)
+
+         (m/SizedBox .height 16.0)
+
+         ;; Score
+         (m/Text (str score "/" total)
+                 .style (m/TextStyle .fontSize 48.0 .fontWeight m/FontWeight.bold .color (m/Color 0xFF1565C0))
+                 .textAlign m/TextAlign.center)
+
+         (m/SizedBox .height 8.0)
+
+         ;; Pourcentage
+         (m/Text (str pct "%")
+                 .style (m/TextStyle .fontSize 24.0 .color m/Colors.grey700)
+                 .textAlign m/TextAlign.center)
+
+         (m/SizedBox .height 16.0)
+
+         ;; Message
+         (m/Card
+           .elevation 1.0
+           .shape (m/RoundedRectangleBorder .borderRadius (m/BorderRadius .circular 12.0))
+           .color (m/Color 0xFFE3F2FD)
+           .child
+           (m/Padding .padding (m/EdgeInsets .all 16.0)
+                      .child
+                      (m/Text (message-score pct)
+                              .style (m/TextStyle .fontSize 16.0)
+                              .textAlign m/TextAlign.center)))
+
+         (m/SizedBox .height 32.0)
+
+         ;; Bouton Recommencer
+         (m/ElevatedButton
+           .onPressed #(state/recommencer!)
+           .style (m/ElevatedButton.styleFrom
+                    .minimumSize (m/Size .fromHeight 52.0)
+                    .backgroundColor (m/Color 0xFF1565C0)
+                    .foregroundColor m/Colors.white
+                    .shape (m/RoundedRectangleBorder .borderRadius (m/BorderRadius .circular 10.0)))
+           .child (m/Row .mainAxisAlignment m/MainAxisAlignment.center .children
+                   [(m/Icon m/Icons.refresh)
+                    (m/SizedBox .width 8.0)
+                    (m/Text "Recommencer le quiz"
+                            .style (m/TextStyle .fontSize 16.0 .fontWeight m/FontWeight.w600))]))
+
+         (m/SizedBox .height 12.0)
+
+         ;; Bouton Revoir les erreurs (seulement s'il y en a)
+         (if (seq errs)
+           (m/OutlinedButton
+             .onPressed #(state/revoir-erreurs!)
+             .style (m/OutlinedButton.styleFrom
+                      .minimumSize (m/Size .fromHeight 52.0)
+                      .side (m/BorderSide .color (m/Color 0xFF1565C0) .width 1.5)
+                      .shape (m/RoundedRectangleBorder .borderRadius (m/BorderRadius .circular 10.0)))
+             .child (m/Row .mainAxisAlignment m/MainAxisAlignment.center .children
+                     [(m/Icon m/Icons.visibility .color (m/Color 0xFF1565C0))
+                      (m/SizedBox .width 8.0)
+                      (m/Text (str "Revoir les erreurs (" (count errs) ")")
+                              .style (m/TextStyle .fontSize 16.0 .color (m/Color 0xFF1565C0)))]))
+           (m/SizedBox.shrink))
+
+         (m/SizedBox .height 12.0)
+
+         ;; Bouton Retour à l'accueil
+         (m/TextButton
+           .onPressed #(state/set-screen! :home)
+           .child (m/Text "Retour à l'accueil"
+                          .style (m/TextStyle .fontSize 15.0 .color m/Colors.grey600)))]))))

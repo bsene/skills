@@ -1,0 +1,9 @@
+{:deps {org.clojure/clojure {:mvn/version "1.12.0"}
+        org.clojure/core.async {:mvn/version "1.6.681"}}
+ :aliases {:cljd {:extra-deps {tensegritics/ClojureDart
+                               {:git/url "https://github.com/Tensegritics/ClojureDart"
+                                :git/sha "8f9787e48f0559e61951f17e87e265072de30ce5"}}
+                  :main-opts ["-m" "cljd.build"]}
+           :test {:extra-paths ["test"]}}
+ :cljd/opts {:kind :flutter
+             :main quiz.core}}
