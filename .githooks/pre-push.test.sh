@@ -30,6 +30,10 @@ expect() {
 a36=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
 expect block "ghp_$a36"
 expect block "gho_$a36"
+expect block "ghs_$a36"
+expect block "ghs_123456_""eyJhbGciOiJSUzI1NiJ9.e30.sig"
+expect block "ghu_$a36"
+expect block "ghr_$a36$a36"
 expect block "AKIA""ABCDEFGHIJKLMNOP"
 expect block "someone@""private-domain.fr"
 expect block "/Users/""someone/file"

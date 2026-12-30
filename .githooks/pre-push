@@ -31,7 +31,7 @@ while read -r _ local_sha _ _; do
   [ -n "$hits" ] && report "absolute home paths" "$hits"
 
   hits=$(printf '%s\n' "$added" |
-    grep -E '(gh[po]_[A-Za-z0-9]{36}|github_pat_|sk-ant-|sk-[A-Za-z0-9]{20}|AKIA[0-9A-Z]{16}|xox[abp]-|AIza[0-9A-Za-z_-]{30}|-----BEGIN [A-Z ]*PRIVATE KEY)' || true)
+    grep -E '(gh[oprsu]_[A-Za-z0-9]{36}|ghs_[A-Za-z0-9]+_eyJ|github_pat_|sk-ant-|sk-[A-Za-z0-9]{20}|AKIA[0-9A-Z]{16}|xox[abp]-|AIza[0-9A-Za-z_-]{30}|-----BEGIN [A-Z ]*PRIVATE KEY)' || true)
   [ -n "$hits" ] && report "secret-looking tokens" "$hits"
 
   hits=$(printf '%s\n' "$added" | grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' |
