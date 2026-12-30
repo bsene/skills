@@ -1,6 +1,6 @@
 ---
 name: lisper
-description: Write, review, debug, and configure Lisp-family code, including Common Lisp, Scheme, CHICKEN Scheme, Racket, JVM Clojure, ClojureScript, ClojureDart, Emacs Lisp, Hy, Fennel, and Janet. Use for R7RS/R6RS libraries (.scm, .sld, .sls), SRFIs, CHICKEN eggs, csi/csc, Scheme-to-C compilation and FFI, .clj/.cljc/.cljs/.cljd files, deps.edn, Leiningen, shadow-cljs, ClojureDart Flutter apps (cljd.flutter, clj -M:cljd), JVM/JS/Dart interop, CLJS compiler configuration and async code, Clojure/CLJS monoids and partitioned aggregation, unspecified Lisp tasks, dialect comparisons, and ports between Lisps. Distinguish Babashka/nbb scripts from JVM Clojure and compiled CLJS.
+description: Write, review, debug, and configure Lisp-family code, including Common Lisp, Scheme, CHICKEN Scheme, Racket, JVM Clojure, ClojureScript, ClojureDart, Emacs Lisp, Hy, Fennel, and Janet. Use for R7RS/R6RS libraries (.scm, .sld, .sls), SRFIs, CHICKEN eggs, csi/csc, Scheme-to-C compilation and FFI, .clj/.cljc/.cljs/.cljd files, deps.edn, Leiningen, shadow-cljs, ClojureDart Flutter apps (cljd.flutter, clj -M:cljd), JVM/JS/Dart interop, Clojure heap dumps and memory leaks, CLJS compiler configuration and async code, Clojure/CLJS monoids and partitioned aggregation, unspecified Lisp tasks, dialect comparisons, and ports between Lisps. Distinguish Babashka/nbb scripts from JVM Clojure and compiled CLJS.
 ---
 
 # Lisper
@@ -32,6 +32,8 @@ Inspect source headers, imports, project manifests, and the documented run comma
 For another Lisp dialect, identify its implementation and consult its language manual before proposing dialect-specific code. Do not silently substitute Common Lisp or Scheme.
 
 For Clojure/ClojureScript aggregation, merging, `reduce`/`fold`, empty collections, or partitioned/parallel summaries, read [Monoids](references/monoids.md). Check associativity and a natural identity before using partitioned reduction; prefer core functions over a new abstraction.
+
+For `OutOfMemoryError`, memory leaks, or reading a JVM Clojure heap dump, read [Clojure heap dumps](references/jvm-heap-dumps.md). For slow protocol dispatch or protocol extension surprises, read [Protocols](references/clojure-idioms-and-performance.md#protocols).
 
 For required map keys, `:keys!`, `:select`/`:excess`/`:missing`, `selector`, or passing data through without breaking on unknown keys, read [Checked keys and selection](references/checked-keys-and-selection.md) (Clojure 1.13, alpha in December 2026).
 
@@ -79,5 +81,9 @@ Run 2026-12-24 (both Scheme rows: 2026-12-27) with `deepseek/deepseek-v4.1-flash
 | `monoids-001-parallel-merge`            | 89%     | 100% | +11%  |
 | `clojure-002-jvm-traps`                 | 100%    | 100% | +0%   |
 | `chicken-scheme-001-chicken5-migration` | 100%    | 100% | +0%   |
+| `clojure-003-heap-dump`                 | 60%     | 100% | +40%  |
+| `clojure-004-protocol-traps`            | 100%    | 100% | +0%   |
+
+The `clojure-003` and `clojure-004` rows were run on 2026-12-30 with the same model and run count, graded by Claude Sonnet 5.6, not blind. `clojure-002` was rerun then and stayed at 100% both ways.
 
 > **PASS**. In the Scheme port, all three answers with the skill ran on MIT Scheme 12.1 and CHICKEN 6.1; none without it did, because the commands did not load the library or asked for a missing `r7rs` module. The Babashka score was 83% before the page explained why processes fail in a shutdown hook. Older per-model results are in the matching reference files.
