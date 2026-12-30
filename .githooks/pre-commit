@@ -1,0 +1,3 @@
+#!/bin/sh
+# Same private-data scan as pre-push, on staged changes: fixing it now is just an edit.
+exec sh "$(dirname "$0")/pre-push" --staged

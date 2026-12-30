@@ -2,28 +2,26 @@
 # Block pushes that add private data: local paths, secrets, real emails,
 # local-only files, and any term listed in .git/info/private-terms
 # (one extended regex per line; that file is never pushed).
+# With --staged (called by pre-commit), scans the index instead of unpushed commits.
 set -eu
 
 zero=0000000000000000000000000000000000000000
 private_terms="$(git rev-parse --git-dir)/info/private-terms"
 found=0
+name=pre-push
 
 report() {
-  echo "pre-push: $1" >&2
+  echo "$name: $1" >&2
   printf '%s\n' "$2" | sed 's/^/  /' >&2
   found=1
 }
 
-while read -r _ local_sha _ _; do
-  [ "$local_sha" = "$zero" ] && continue
-  commits=$(git rev-list "$local_sha" --not --remotes)
-  [ -z "$commits" ] && continue
+added_lines() {
+  grep '^+' | grep -v '^+++' | sed 's/^+//' || true
+}
 
-  # ponytail: scans the whole patch text of unpushed commits; switch to per-file blobs if pushes get huge
-  added=$(printf '%s\n' "$commits" | git log --stdin --no-walk -p --format= -- . ':!.githooks' |
-    grep '^+' | grep -v '^+++' | sed 's/^+//' || true)
-  files=$(printf '%s\n' "$commits" | git log --stdin --no-walk --name-only --diff-filter=AMR --format= | sort -u)
-
+# scan: check $added (added lines) and $files (touched paths)
+scan() {
   hits=$(printf '%s\n' "$files" | grep -E '(^|/)(\.env(\..*)?|settings\.local\.json|.*\.(pem|key|p12|pfx)|id_(rsa|ed25519|ecdsa))$' || true)
   [ -n "$hits" ] && report "local-only or secret files" "$hits"
 
@@ -42,9 +40,28 @@ while read -r _ local_sha _ _; do
     hits=$(printf '%s\n' "$added" | grep -iEf "$private_terms" || true)
     [ -n "$hits" ] && report "terms from .git/info/private-terms" "$hits"
   fi
-done
+  return 0
+}
+
+if [ "${1:-}" = --staged ]; then
+  name=pre-commit
+  added=$(git diff --cached --no-ext-diff --no-color -- . ':!.githooks' | added_lines)
+  files=$(git diff --cached --name-only --diff-filter=AMR)
+  scan
+else
+  while read -r _ local_sha _ _; do
+    [ "$local_sha" = "$zero" ] && continue
+    commits=$(git rev-list "$local_sha" --not --remotes)
+    [ -z "$commits" ] && continue
+
+    # ponytail: scans the whole patch text of unpushed commits; switch to per-file blobs if pushes get huge
+    added=$(printf '%s\n' "$commits" | git log --stdin --no-walk -p --format= -- . ':!.githooks' | added_lines)
+    files=$(printf '%s\n' "$commits" | git log --stdin --no-walk --name-only --diff-filter=AMR --format= | sort -u)
+    scan
+  done
+fi
 
 if [ "$found" -ne 0 ]; then
-  echo 'pre-push: private data found; remove it (amend/rebase) before pushing.' >&2
+  echo "$name: private data found; remove it (from the index, or by amend/rebase) and retry." >&2
   exit 1
 fi

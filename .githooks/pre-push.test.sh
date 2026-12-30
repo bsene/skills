@@ -1,9 +1,9 @@
 #!/bin/sh
-# Self-test for pre-push: sh .githooks/pre-push.test.sh
+# Self-test for pre-push and pre-commit: sh .githooks/pre-push.test.sh
 # Every false alarm or missed secret becomes a new sample below.
 set -eu
 
-hook="$(cd "$(dirname "$0")" && pwd)/pre-push"
+hooks=$(cd "$(dirname "$0")" && pwd)
 repo=$(mktemp -d)
 trap 'rm -rf "$repo"' EXIT
 cd "$repo"
@@ -11,20 +11,22 @@ git init -q
 zero=0000000000000000000000000000000000000000
 failed=0
 
-# expect block|allow <line>: commit the line alone, then run the real hook on it
+# expect block|allow <line>: run both real hooks on the line, staged then committed
 expect() {
   printf '%s\n' "$2" >sample.txt
   git add sample.txt
   tree=$(git write-tree)
   sha=$(git -c user.name=test -c user.email=test@example.com commit-tree "$tree" -m sample)
-  if echo "refs/heads/main $sha refs/heads/main $zero" | sh "$hook" >/dev/null 2>&1; then
-    got=allow
-  else
-    got=block
-  fi
-  [ "$got" = "$1" ] && return
-  echo "FAIL: expected $1, got $got: $2" >&2
-  failed=1
+  for stage in pre-commit pre-push; do
+    if echo "refs/heads/main $sha refs/heads/main $zero" | sh "$hooks/$stage" >/dev/null 2>&1; then
+      got=allow
+    else
+      got=block
+    fi
+    [ "$got" = "$1" ] && continue
+    echo "FAIL $stage: expected $1, got $got: $2" >&2
+    failed=1
+  done
 }
 
 a36=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -42,5 +44,5 @@ expect allow "noreply@shop.com"
 expect allow "your@email.com"
 expect allow "plain text"
 
-[ "$failed" -eq 0 ] && echo "pre-push: all samples ok"
+[ "$failed" -eq 0 ] && echo "pre-push, pre-commit: all samples ok"
 exit "$failed"
