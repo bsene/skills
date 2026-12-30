@@ -6,7 +6,7 @@
 set -eu
 
 zero=0000000000000000000000000000000000000000
-private_terms="$(git rev-parse --git-dir)/info/private-terms"
+private_terms=$(git rev-parse --git-path info/private-terms)
 found=0
 name=pre-push
 

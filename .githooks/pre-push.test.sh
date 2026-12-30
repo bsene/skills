@@ -44,5 +44,13 @@ expect allow "noreply@shop.com"
 expect allow "your@email.com"
 expect allow "plain text"
 
+# private-terms must also apply inside a linked worktree
+echo "secret-client" >.git/info/private-terms
+expect block "met secret-client today"
+git worktree add -q --detach wt "$sha"
+cd wt
+expect block "call secret-client today"
+expect allow "plain text in a worktree"
+
 [ "$failed" -eq 0 ] && echo "pre-push, pre-commit: all samples ok"
 exit "$failed"
