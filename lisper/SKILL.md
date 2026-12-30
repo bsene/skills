@@ -81,5 +81,9 @@ Run 2026-12-24 (both Scheme rows: 2026-12-27) with `deepseek/deepseek-v4.1-flash
 | `monoids-001-parallel-merge`            | 89%     | 100% | +11%  |
 | `clojure-002-jvm-traps`                 | 100%    | 100% | +0%   |
 | `chicken-scheme-001-chicken5-migration` | 100%    | 100% | +0%   |
+| `clojure-003-heap-dump`                 | 60%     | 100% | +40%  |
+| `clojure-004-protocol-traps`            | 100%    | 100% | +0%   |
+
+The `clojure-003` and `clojure-004` rows were run on 2026-12-30 with the same model and run count, graded by Claude Sonnet 5.6, not blind. `clojure-002` was rerun then and stayed at 100% both ways.
 
 > **PASS**. In the Scheme port, all three answers with the skill ran on MIT Scheme 12.1 and CHICKEN 6.1; none without it did, because the commands did not load the library or asked for a missing `r7rs` module. The Babashka score was 83% before the page explained why processes fail in a shutdown hook. Older per-model results are in the matching reference files.
