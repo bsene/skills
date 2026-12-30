@@ -13,6 +13,7 @@ Coding-agent skill library: each top-level directory is one skill (`SKILL.md` + 
 ## Commands
 
 - `git diff --check` — whitespace errors before committing.
+- `sh .githooks/pre-push.test.sh` — run after changing `.githooks/pre-push`; add a sample for every false alarm.
 - `npx prettier --check "**/*.md"` — Markdown formatting.
 - `node --test .benchmarks/benchmark-validity.test.js` — offline benchmark validity; live recipes need Pi (see `.benchmarks/README.md`). Include benchmark results in PRs.
 - After committing a skill branch: run the live benchmark for the changed skill (`.benchmarks/README.md`), then merge the branch directly into `main` locally.

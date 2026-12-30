@@ -21,7 +21,7 @@ while read -r _ local_sha _ _; do
 
   # ponytail: scans the whole patch text of unpushed commits; switch to per-file blobs if pushes get huge
   added=$(printf '%s\n' "$commits" | git log --stdin --no-walk -p --format= -- . ':!.githooks' |
-    grep '^+' | grep -v '^+++' || true)
+    grep '^+' | grep -v '^+++' | sed 's/^+//' || true)
   files=$(printf '%s\n' "$commits" | git log --stdin --no-walk --name-only --diff-filter=AMR --format= | sort -u)
 
   hits=$(printf '%s\n' "$files" | grep -E '(^|/)(\.env(\..*)?|settings\.local\.json|.*\.(pem|key|p12|pfx)|id_(rsa|ed25519|ecdsa))$' || true)
@@ -31,7 +31,7 @@ while read -r _ local_sha _ _; do
   [ -n "$hits" ] && report "absolute home paths" "$hits"
 
   hits=$(printf '%s\n' "$added" |
-    grep -E '(ghp_|gho_|github_pat_|sk-ant-|sk-[A-Za-z0-9]{20}|AKIA[0-9A-Z]{16}|xox[abp]-|AIza[0-9A-Za-z_-]{30}|-----BEGIN [A-Z ]*PRIVATE KEY)' || true)
+    grep -E '(gh[po]_[A-Za-z0-9]{36}|github_pat_|sk-ant-|sk-[A-Za-z0-9]{20}|AKIA[0-9A-Z]{16}|xox[abp]-|AIza[0-9A-Za-z_-]{30}|-----BEGIN [A-Z ]*PRIVATE KEY)' || true)
   [ -n "$hits" ] && report "secret-looking tokens" "$hits"
 
   hits=$(printf '%s\n' "$added" | grep -oE '[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}' |
