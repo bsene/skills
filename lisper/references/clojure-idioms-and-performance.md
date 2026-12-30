@@ -51,3 +51,21 @@ Sources: _The Joy of Clojure_, 2nd Edition (Fogus, Houser) and _Living Clojure_ 
 - Destructure maps with `:keys` and defaults via `:or`; use sequence destructuring for positional data.
 - Use `case` for constant dispatch, `cond` for predicates, multimethods for open dispatch, protocols for type-based dispatch.
 - Learn the sequence library (`partition`, `group-by`, `frequencies`, `interleave`, `mapcat`, `reductions`) before hand-rolling loops.
+
+## Protocols
+
+Source: Chris Nuernberger, [Making Simple Faster](https://www.youtube.com/watch?v=fBN63RlnjBc)
+(Clojure/Conj 2026). The first three rows were reproduced on JVM Clojure.
+
+| Trap                                                       | Guidance                                                                                                              |
+| ---------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| A partial extension on a subtype does not inherit the rest | The most specific extension wins as a whole: implement every method it is expected to answer                          |
+| `(def f my-protocol-fn)` misses later `extend` calls       | Pass `#(my-protocol-fn %)` or the var `#'my-protocol-fn`, otherwise behaviour depends on load order                   |
+| Extending `Object[]` does not cover `String[]`             | Extend each array class you receive                                                                                   |
+| Protocol calls scale badly across many cores               | The call site writes a shared static cache; mixed types on many threads thrash it. Profile under load before changing |
+
+When a profile shows that last case on a hot path, try
+[`ham-fisted.defprotocol`](https://github.com/cnuernber/ham-fisted): close to a drop-in replacement,
+with primitive hints. Its protocols cannot be mixed with core `extend-protocol`. The talk measured
+up to 20x in the worst case and about 4x for the same test on ARM; single-threaded, single-type calls
+were slightly faster with core protocols.

@@ -1,6 +1,6 @@
 ---
 name: lisper
-description: Write, review, debug, and configure Lisp-family code, including Common Lisp, Scheme, CHICKEN Scheme, Racket, JVM Clojure, ClojureScript, ClojureDart, Emacs Lisp, Hy, Fennel, and Janet. Use for R7RS/R6RS libraries (.scm, .sld, .sls), SRFIs, CHICKEN eggs, csi/csc, Scheme-to-C compilation and FFI, .clj/.cljc/.cljs/.cljd files, deps.edn, Leiningen, shadow-cljs, ClojureDart Flutter apps (cljd.flutter, clj -M:cljd), JVM/JS/Dart interop, CLJS compiler configuration and async code, Clojure/CLJS monoids and partitioned aggregation, unspecified Lisp tasks, dialect comparisons, and ports between Lisps. Distinguish Babashka/nbb scripts from JVM Clojure and compiled CLJS.
+description: Write, review, debug, and configure Lisp-family code, including Common Lisp, Scheme, CHICKEN Scheme, Racket, JVM Clojure, ClojureScript, ClojureDart, Emacs Lisp, Hy, Fennel, and Janet. Use for R7RS/R6RS libraries (.scm, .sld, .sls), SRFIs, CHICKEN eggs, csi/csc, Scheme-to-C compilation and FFI, .clj/.cljc/.cljs/.cljd files, deps.edn, Leiningen, shadow-cljs, ClojureDart Flutter apps (cljd.flutter, clj -M:cljd), JVM/JS/Dart interop, Clojure heap dumps and memory leaks, CLJS compiler configuration and async code, Clojure/CLJS monoids and partitioned aggregation, unspecified Lisp tasks, dialect comparisons, and ports between Lisps. Distinguish Babashka/nbb scripts from JVM Clojure and compiled CLJS.
 ---
 
 # Lisper
@@ -32,6 +32,8 @@ Inspect source headers, imports, project manifests, and the documented run comma
 For another Lisp dialect, identify its implementation and consult its language manual before proposing dialect-specific code. Do not silently substitute Common Lisp or Scheme.
 
 For Clojure/ClojureScript aggregation, merging, `reduce`/`fold`, empty collections, or partitioned/parallel summaries, read [Monoids](references/monoids.md). Check associativity and a natural identity before using partitioned reduction; prefer core functions over a new abstraction.
+
+For `OutOfMemoryError`, memory leaks, or reading a JVM Clojure heap dump, read [Clojure heap dumps](references/jvm-heap-dumps.md). For slow protocol dispatch or protocol extension surprises, read [Protocols](references/clojure-idioms-and-performance.md#protocols).
 
 For required map keys, `:keys!`, `:select`/`:excess`/`:missing`, `selector`, or passing data through without breaking on unknown keys, read [Checked keys and selection](references/checked-keys-and-selection.md) (Clojure 1.13, alpha in December 2026).
 
