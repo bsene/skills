@@ -12,9 +12,11 @@ zero=0000000000000000000000000000000000000000
 failed=0
 
 # expect block|allow <line>: run both real hooks on the line, staged then committed
-expect() {
-  printf '%s\n' "$2" >sample.txt
-  git add sample.txt
+expect_at() {
+  path=$2
+  mkdir -p "$(dirname "$path")"
+  printf '%s\n' "$3" >"$path"
+  git add "$path"
   tree=$(git write-tree)
   sha=$(git -c user.name=test -c user.email=test@example.com commit-tree "$tree" -m sample)
   for stage in pre-commit pre-push; do
@@ -24,9 +26,13 @@ expect() {
       got=block
     fi
     [ "$got" = "$1" ] && continue
-    echo "FAIL $stage: expected $1, got $got: $2" >&2
+    echo "FAIL $stage: expected $1, got $got: $3 ($path)" >&2
     failed=1
   done
+}
+
+expect() {
+  expect_at "$1" sample.txt "$2"
 }
 
 a36=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
@@ -43,6 +49,8 @@ expect allow "ghp_abcdef1234567890abcd"
 expect allow "noreply@shop.com"
 expect allow "your@email.com"
 expect allow "plain text"
+# the redaction patterns in .pi/session-scan are data, not secrets
+expect_at allow .pi/session-scan/session_scan.ml 'let secret = "-----BEGIN [A-Z ]*PRIVATE KEY-----|ghp_|github_pat_"'
 
 # private-terms must also apply inside a linked worktree
 echo "secret-client" >.git/info/private-terms

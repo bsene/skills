@@ -43,9 +43,12 @@ scan() {
   return 0
 }
 
+# .githooks and .pi/session-scan hold secret-detection patterns, not secrets.
+scanned=":!.githooks :!.pi/session-scan"
+
 if [ "${1:-}" = --staged ]; then
   name=pre-commit
-  added=$(git diff --cached --no-ext-diff --no-color -- . ':!.githooks' | added_lines)
+  added=$(git diff --cached --no-ext-diff --no-color -- . $scanned | added_lines)
   files=$(git diff --cached --name-only --diff-filter=AMR)
   scan
 else
@@ -55,7 +58,7 @@ else
     [ -z "$commits" ] && continue
 
     # ponytail: scans the whole patch text of unpushed commits; switch to per-file blobs if pushes get huge
-    added=$(printf '%s\n' "$commits" | git log --stdin --no-walk -p --format= -- . ':!.githooks' | added_lines)
+    added=$(printf '%s\n' "$commits" | git log --stdin --no-walk -p --format= -- . $scanned | added_lines)
     files=$(printf '%s\n' "$commits" | git log --stdin --no-walk --name-only --diff-filter=AMR --format= | sort -u)
     scan
   done
