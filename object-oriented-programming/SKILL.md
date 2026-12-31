@@ -121,7 +121,7 @@ Full rule-by-rule checklist with TS/NestJS examples and gotchas: `references/obj
 - `references/anti-patterns.md` — 9 anti-patterns with TS before/after fixes
 - `references/solid.md` — SOLID, annotated TypeScript examples
 - `references/patterns.md` — GoF + modern TS pattern catalog with trade-offs
-- `references/subtyping-decisions.md` — data vs behavior variation, inheritance criteria, injection, premature abstraction, downcasting
+- `references/subtyping-decisions.md` — data vs behavior variation, inheritance criteria, injection, premature abstraction, downcasting, delegation vs inheritance
 - `references/telling-patterns-apart.md` — distinguishing look-alike GoF patterns, with a composed example
 - `references/tell-dont-ask.md` — encapsulation deep dive
 - `references/object-calisthenics.md` — Jeff Bay's 9 rules, NestJS/DDD-flavored
@@ -151,3 +151,13 @@ Scenario: `.benchmarks/scenarios/oop-001-subtyping-review.md` · Run: 2026-12-27
 | With subtyping decisions     | 6    | 97%   |
 
 > **PASS (run 2026-12-27)**. The first draft scored 83%: answers judged the subtypes as a group, so the rule now says to compare them in pairs. It was tuned on this scenario. God-class scenario unchanged at 94%.
+
+Scenario: `.benchmarks/scenarios/oop-002-delegation-or-class.md` · Run: 2026-12-31, deepseek-v4.1-flash-1214, graded by the same model · Log: `.benchmarks/runs/2026-12-31-stein/`
+
+| Skill version              | Runs | Score |
+| -------------------------- | ---- | ----- |
+| None                       | 3    | 44%   |
+| Before delegation section  | 8    | 65%   |
+| With delegation section    | 8    | 79%   |
+
+> **Gain, partial uptake (run 2026-12-31)**. The new section was read in all 8 runs, but only 3 of 8 answers qualified "delegation is more powerful", and 3 of 8 noted the missing shape guarantee (0 of 8 before). The scenario was written after the section. Subtyping and god-class scenarios: 94% before and after (3 runs each).

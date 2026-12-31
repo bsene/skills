@@ -91,7 +91,39 @@ Fix, in order: ask for the type you need; move the behavior onto the supertype; 
 set of variants, use a discriminated union with an exhaustive switch. Narrowing `unknown` at a
 parsing boundary is validation, not this smell.
 
+## 6. Delegation or class inheritance?
+
+Delegation means an object answers from a prototype object for whatever it does not hold itself.
+Stein (1987) shows it is not more powerful than inheritance: strict is-a inheritance **between
+classes** already is delegation (everything true of the superclass stays true of the subclass,
+including later changes). What instances add is the **instance template**: a declared set of
+attributes whose values each instance stores for itself.
+
+| Property                 | Class and instance              | Delegation                           |
+| ------------------------ | ------------------------------- | ------------------------------------ |
+| Incremental definition   | Classes only                    | Any object                           |
+| Sharing                  | Methods, class-level attributes | Every attribute, values included     |
+| Instances may depend     | No                              | Yes: changing one can affect another |
+| Grouping by type (shape) | Required                        | None                                 |
+
+- Need a guaranteed shape and independent state (type checking, indexing) → class or type.
+- Need live sharing of state between particular objects, or cheap copies of rapidly changing
+  ones → delegation. Say that the dependency is intended; nothing checks the structure.
+- Do not expect delegation to reproduce inheritance fully. It can copy a hierarchy's state at one
+  moment, but not the template's constraints on how that state may change.
+
+Stein's hybrid lets a type grow instead of adding a class per oddity: guarantee only a
+**minimal** shape, let one object carry extra attributes, let similar objects accumulate around
+it, and **promote** it to a class once that group needs its own guarantees. In TypeScript, a
+structural type gives the minimal shape; promotion is the point to name the wider type.
+
+The paper models single inheritance and single-parent delegation, without cancelling attributes.
+
 ## Sources
+
+Lynn Andrea Stein, [Delegation Is Inheritance](https://doi.org/10.1145/38807.38820), OOPSLA '87,
+pp. 138-146. The "Need..." choices and the TypeScript mapping in section 6 apply the paper; they
+are not quotes from it.
 
 Christopher Okhravi:
 [The Only Time You Should Use Polymorphism](https://www.youtube.com/watch?v=YaSMkzmc_sA),
