@@ -25,6 +25,9 @@ For recovery, diagnose with `git status` and, when needed, `git reflog` before s
 a corrective command. Prefer the safest fix and explain data loss or history rewriting
 before recommending destructive commands. Do not rewrite shared history as a default fix.
 
+To confirm a command, flag or default, check the [official Git documentation](https://git-scm.com/docs);
+behaviour varies by version, so compare with `git --version`.
+
 ## Route to specialized skills
 
 - **Commit emoji / Gitmoji** → [gitmoji](gitmoji/SKILL.md). Plain Conventional Commits need no emoji.
