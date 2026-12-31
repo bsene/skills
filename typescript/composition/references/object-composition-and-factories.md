@@ -45,6 +45,12 @@ const dog = Object.assign(Object.create(animal), {
 });
 ```
 
+JavaScript shares less than textbook delegation: assigning `dog.x = 1` creates an own property on
+`dog` (unless the chain has a setter or a read-only `x`), but mutating an inherited object
+(`dog.tags.push("a")`) changes it for every object on that prototype. Keep mutable state on the
+object itself unless the sharing is intended. When to delegate at all:
+[subtyping decisions](../../../object-oriented-programming/references/subtyping-decisions.md).
+
 A factory function is any non-class function that returns a new object. Prefer factories over classes in public APIs.
 
 ```js
