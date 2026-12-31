@@ -10,7 +10,6 @@
   [niveau selectionne? on-tap]
   (m/ActionChip
     .label (m/Text (:nom niveau))
-    .selected selectionne?
     .onPressed on-tap
     .backgroundColor (if selectionne? (m/Color 0xFF1565C0) nil)
     .labelStyle (m/TextStyle
