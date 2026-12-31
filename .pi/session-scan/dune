@@ -1,0 +1,3 @@
+(executable
+ (name session_scan)
+ (libraries yojson unix re))
