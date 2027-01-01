@@ -37,6 +37,10 @@ Story: [yellow]
 Deferred story: [separate]
 ```
 
+**Product expert hard to book?** When a developer gets stuck on a domain question, call the expert for 15
+minutes on the spot and map the story then
+([Bourgau](https://philippe.bourgau.net/how-to-coach-developers-to-get-a-chat-with-their-product-experts/)).
+
 ## Finish with a decision
 
 The story is ready when the group can state its rules, illustrate them with examples,
@@ -52,4 +56,4 @@ story rather than extending the map into a specification.
 ## Source
 
 Based on Cucumber's [Example Mapping guide](https://cucumber.io/docs/bdd/example-mapping/),
-plus LinkedIn posts by `meveillard` (2025-2026).
+Philippe Bourgau's blog, plus LinkedIn posts by `meveillard` (2025-2026).
