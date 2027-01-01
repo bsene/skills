@@ -101,3 +101,8 @@ coupée et muet en réunion, retards, travail jamais montré en démo. Le début
 
 Questions à poser au tech lead : que dois-je continuer ? que devrais-je faire que je ne fais pas ? que devrais-je
 arrêter ou changer ? quelles ressources me conseilles-tu ?
+
+## Où trouver des annonces (canaux Telegram publics)
+
+- [Elixir Jobs](https://t.me/elixir_jobs) : offres Elixir reprises de elixirjobs.net, souvent en remote.
+- [Galsen DEV](https://t.me/galsendev) : communauté de développeurs sénégalais (ressources, programmes, événements).
