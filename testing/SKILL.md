@@ -7,7 +7,8 @@ description: >
   AI-generated systems. Also covers TCRDD / TCR (test && commit || revert,
   red-green-refactor, baby steps, commit on green, revert on failure, approval-gated
   TDD) and HTTP API smoke tests (smoke test, critical path test, CI gate, Hurl,
-  .hurl files, curl smoke test).
+  .hurl files, curl smoke test). Also coaching a team in TDD (Samman method, learning
+  hours, ensemble working, code katas).
 ---
 
 # Testing — Strategy & Philosophy
@@ -176,6 +177,7 @@ function sendOverdueReminders() {
 | Canon TDD steps, when TDD does not fit, pruning redundant tests, Saff Squeeze (Beck) | [Canon TDD](references/canon-tdd.md)                                 |
 | Testing web APIs: risk-based checks, contracts, performance, security, SLOs          | [Web API Testing](references/web-api-testing.md)                     |
 | Arrange-Act-Assert, mock objects, TDD notes from the c2 wiki                         | [XP Testing Practices](references/xp-testing-practices.md)           |
+| Coaching a team in TDD/refactoring: learning hours, ensemble, katas, burnt teams     | [Technical Coaching](references/technical-coaching.md)               |
 
 ---
 
