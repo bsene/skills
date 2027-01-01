@@ -26,6 +26,8 @@ mostly of the Salafi school; other schools are not covered.
 `https://t.me/s/<channel>` is the public web preview (no account). `?q=<words>` searches
 it, `?before=<id>` pages back. Audio lessons are listed there, not transcribed.
 
-## Directory
+## References
 
-[Channels by kind](references/channels.md).
+- [Reminders and answers by topic](references/teachings.md): creed, prayer, fasting, family,
+  character, knowledge.
+- [Channels by kind](references/channels.md).
