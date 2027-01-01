@@ -124,6 +124,21 @@ For an unclear bottleneck, adapt Genchi Genbutsu to software work:
 
 Adapted from [Fabriq's Genchi Genbutsu guide](https://fabriq.tech/2026/04/24/genchi-genbutsu-usine/). Consult [Fabriq's Lean Management collection](https://fabriq.tech/category/lean-management/) for further material relevant to the observed problem.
 
+## When retrospectives stop working
+
+Run an improvement kata on one measured problem, owned by one or two people, and ask
+([guide](https://philippe.bourgau.net/how-to-run-your-first-improvement-kata/)): What is the target condition?
+The actual condition? Which obstacle now? What next step, and what do you expect? When will we see what we
+learned?
+
+Two policies from Philippe Bourgau's teams:
+
+- **Zero bugs:** each new defect is fixed before features, turned into a story, or closed as won't-fix. Write
+  down what counts as a bug (corrupted data, wrong result, crash without a clear error) so developers can triage
+  alone ([series](https://philippe.bourgau.net/why-and-how-to-start-a-number-zerobugs-policy-part-1/)).
+- **Forecast from the last sprint,** not the average velocity, which is missed about half the time
+  ([article](https://philippe.bourgau.net/how-to-estimate-velocity-in-scrum-to-escape-the-feature-factory/)).
+
 ## Andon: surface blockers early
 
 Adapt Andon to make deviations from the team's expected delivery flow visible and invite timely help:
