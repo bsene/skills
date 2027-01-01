@@ -104,3 +104,15 @@ dependencies once tests exist, that's Michael Feathers' _Working Effectively wit
 a complexity/dependency heat map from a static-analysis tool (the book uses CodeScene) turns the
 2×2 triage into an automated backlog. `SKILL.md`'s "skip legacy testing" anti-pattern row starts
 here: its "start with integration tests" advice is this chapter's pre-refactoring net.
+
+## Team workshops (Philippe Bourgau)
+
+- **Agree on a test strategy:** the whole team, product and QA included, draws the ideal and the current
+  test pyramid, writes down how each part is tested today, then picks one next improvement; re-run it
+  ([workshop](https://philippe.bourgau.net/a-complete-workshop-for-your-team-to-see-what-s-a-good-test-strategy/)).
+- **Start exploratory testing:** one hour, in pairs, each taking one area; record bugs, deduplicate
+  afterwards; then make it part of each story
+  ([account](https://philippe.bourgau.net/how-we-started-exploratory-testing/)).
+- **Speed matters more than the "unit" label:** if the build stays under 10 minutes and tests run while you
+  code, a test that hits an in-memory database is fine
+  ([article](https://philippe.bourgau.net/forget-unit-tests/)).
