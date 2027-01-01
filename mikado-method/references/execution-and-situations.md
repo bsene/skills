@@ -95,3 +95,11 @@ When reviewing or generating refactoring code, enforce these rules:
    prerequisite. Adding "fix this while I'm here" nodes bloats the map and dilutes
    focus. If a naive attempt succeeds but the resulting leaf doesn't serve the goal,
    discard it rather than committing it (see the main loop).
+
+## Wrapping a widely used class
+
+When the IDE cannot introduce a wrapper over hundreds of references
+([Bourgau](https://philippe.bourgau.net/refactoring-trick-to-insert-a-wrapper/)): from a clean tree, rename
+`Foo` to `FooWrapper`; revert the files that should keep using `Foo`, plus the `Foo` and `FooWrapper` files;
+write `FooWrapper` by hand with `wrap`/`unwrap`; fix compile errors. At the end only the new layer should call
+`wrap`/`unwrap`.
