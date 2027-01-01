@@ -106,6 +106,11 @@ Toggles are painful; long-lived branches are worse.
 before answering: ban the old pattern with a CI rule and a shrinking ignore list, give the agent a throwaway migration
 skill, and turn each shortcut it takes into another rule.
 
+**Not sure where to start?** Build a
+[Quality View](https://philippe.bourgau.net/a-quality-view-workshop-to-discuss-technical-excellence/) with the
+team: modules as boxes sized by code, annotated with quality, tests, recent bugs and who can work on them.
+Product people then mark the modules upcoming features touch, and everyone dot-votes the hotspots.
+
 ## 6. Pitch it
 
 - **Opportunity**: a past refactoring here or in the industry and its business effect;
