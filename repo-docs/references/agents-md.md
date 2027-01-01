@@ -86,6 +86,12 @@ No frontmatter, no required fields — plain Markdown by design, which is what m
 
 Single tool → just write `AGENTS.md`. Multiple tools → adapters, never copy-paste: three copies guarantee drift.
 
+## AI Contribution Policy
+
+Some projects reject AI-generated contributions. Before contributing to a repo you do not own, read `CONTRIBUTING.md`, `AGENTS.md` and `CLAUDE.md`; if they ban AI, stop and tell the user. When a maintainer wants such a ban, put it in `CONTRIBUTING.md` and repeat it in `AGENTS.md` so agents see it.
+
+Real policies to copy from, by project: [Slopfree Software Index](https://codeberg.org/brib/slopfree-software-index) (software that rejects AI in development, each entry linking its policy).
+
 ## Read On Demand
 
 | Read When                                                           | File                                                              |
