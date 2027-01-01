@@ -49,6 +49,13 @@
       "skillPath": "skills/skill-optimizer/SKILL.md",
       "computedHash": "3aefae8cd3601feeb045df5ad3b841429d18760013c5ce4c8f9afef3c36a49d4",
       "commit": "c75d70dbfbe991d8cec42aeda0b64ff14fbb9ac7"
+    },
+    "ub-mode": {
+      "source": "unclebob/ub-mode",
+      "sourceType": "github",
+      "skillPath": "SKILL.md",
+      "computedHash": "e0ab965e4367a86ece58520732a16d1a9bd4d5dcca3f49aabd440c7a01d300f0",
+      "commit": "3da62bf3fcfd2034de41f30d920d2739e566171f"
     }
   }
 }
