@@ -1,6 +1,14 @@
 ---
 name: dantotsu
-description: Use this skill when the user wants to investigate a bug, defect, incident, or quality issue and find its root cause — including requests to run a "5 whys" analysis, write a postmortem, do a root-cause analysis (RCA), figure out why a bug reached production or slipped past code review/QA, set up a recurring defect-analysis routine, or run a daily/weekly quality-improvement (Kaizen) triage. Also known as the Dantotsu method (Sadao Nomura's Toyota-derived defect-analysis approach, adapted for software). Trigger even if the user doesn't name the method explicitly — e.g. "why did this bug get through code review", "a client reported a bug, help me analyze it", "I want to understand why this keeps happening", "write up a root cause report for this defect", or "help me prioritize which fixes to actually ship this week".
+description: >
+  Use this skill whenever any kind of bug is encountered during an agentic coding session, even if
+  nobody asked for an analysis (a failing test, build or CI job, a crash, a wrong output, a
+  regression, a review finding, a mistake in the agent's own change). Also use it to investigate a
+  defect or incident, find its root cause, run "5 whys", write a postmortem or RCA, work out why a
+  bug reached production or slipped past review or QA, or set up a recurring defect-analysis or
+  Kaizen triage routine. Also known as the Dantotsu method (Sadao Nomura, Toyota). Examples, "why
+  did this get through code review", "a client reported a bug", "why does this keep happening",
+  "which fixes should we ship this week".
 ---
 
 # Dantotsu — Defect Analysis
@@ -14,6 +22,24 @@ Two principles carry over directly from the manufacturing original and matter mo
 - **Classify by where a defect escaped, not by severity.** Severity triage optimizes for "what do we fix first"; stage classification optimizes for "what part of our process is leaking" — which is what actually drives systemic improvement.
 - **Analyze both occurrence and outflow.** Why did the defect happen (prevention), and separately, why wasn't it caught sooner (detection). Conflating the two loses the detection-gap signal, which is usually a process/tooling fix rather than a code fix.
 - **Check hypotheses against facts, not against how plausible they feel.** The main risk in a whys chain isn't lack of expertise — it's the _feeling_ of having understood ("avoir compris") standing in for actually understanding ("comprendre"). Competence in the domain makes this worse, not better: an experienced reader accepts a plausible-sounding cause too quickly precisely because it fits prior experience. Each link in the chain should be checked against something verifiable (the diff, the logs, the ticket history) before moving to the next "why".
+
+## Bug met during an agentic session
+
+A bug you hit while doing other work still gets analysed, without hijacking the task. This covers
+your own mistakes (a broken build after your edit, a wrong assumption about an API) as well as bugs
+already in the code.
+
+1. Fix or contain it as far as the task allows. A bug outside the task's scope is reported, not
+   silently fixed.
+2. In the final report, add a few lines per bug (not the full template): expected vs. actual, stage
+   (yours, caught before handover, is usually A), cause with its evidence, why it wasn't caught
+   earlier, and one micro-guardrail.
+3. Propose the guardrail (test, lint rule, hook, one line in `AGENTS.md`); apply it only if it falls
+   within the task. See [agentic-harness](../agentic-harness/SKILL.md).
+
+Group repeats of one cause into one entry. A typo caught and fixed at once needs one line. Use the
+full workflow below when the bug recurs, escaped past stage B, or the user asks. For your own
+mistakes, the session history is the decision log: cite it rather than reconstructing your reasoning.
 
 ## Detection stages
 
