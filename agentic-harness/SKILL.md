@@ -19,7 +19,7 @@ Randal Schwartz ([gist](https://gist.github.com/RandalSchwartz/598a1f2b5760a23c1
 [série](https://dev.to/randalschwartz/series/44156)).
 
 Pour aller plus loin : [vérification et contexte](references/verification-and-context.md)
-(CRAP et mutation testing, usine logicielle, livrer sans validation humaine, désaccord sur la
+(CRAP et mutation testing, Dagger, usine logicielle, livrer sans validation humaine, désaccord sur la
 relecture, code jetable et logiciel pilotable par agent, grille CAFE(S), rituels/tactiques/valeurs, dette cognitive et d'intention).
 
 ## Principe central
@@ -43,7 +43,8 @@ harness). Charger le « pourquoi » à chaque tâche coûte des tokens et dégra
 2. **Règles de dev vérifiables** : primitives wrappées, pas de flottants pour l'argent,
    mocks uniquement sur "notre" code (Damon).
 3. **Boucle de validation documentée** que l'agent lance seul à chaque itération :
-   build + tests + lint. Elle doit coûter du compute, pas des tokens.
+   build + tests + lint. Elle doit coûter du compute, pas des tokens. Même commande en local
+   et en CI ([Dagger](references/verification-and-context.md), si les deux divergent).
 4. **Signal indépendant** avant d'accepter un patch : analyse statique/sécurité,
    test qui échoue sur l'ancien code et passe sur le fix (Jovanović).
 5. **AGENTS.md minimal** : seulement ce que le modèle ne peut pas deviner en lisant le

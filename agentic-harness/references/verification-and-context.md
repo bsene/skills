@@ -63,6 +63,32 @@ Contre-exemple : Cate Huston garde un second agent, dédié à la file de merge,
 attrape des défauts que l'orchestrateur laissait passer (ci-dessous). À retenir : séparer **qui
 produit** et **qui valide** avant de multiplier les rôles de production.
 
+## La même boucle en local et en CI (Dagger)
+
+[Dagger](https://github.com/dagger/dagger) exécute les vérifications dans des conteneurs, avec cache, à
+l'identique sur le poste et en CI : l'agent lance ce que la CI lancera. Utile quand « ça passe chez moi »
+casse la boucle ; si un `Makefile` et le job CI lancent déjà la même chose, ne rien ajouter. Il faut un
+runtime de conteneurs Linux.
+
+Commandes de la [doc 1.0](https://docs.dagger.io/getting-started/quickstart), depuis la racine du dépôt :
+
+```bash
+dagger init               # configuration dans dagger.toml, à committer
+dagger module recommend   # modules officiels selon les outils détectés
+dagger check -l           # lister les vérifications
+dagger check              # tout lancer en parallèle, code de sortie non nul si échec
+```
+
+- Vérifier `dagger version` : en 0.x, les commandes et la configuration (`dagger.json`) diffèrent
+  ([migration](https://docs.dagger.io/migrate-to-v1)).
+- **Secrets** : passer une référence (`env://`, `file://`, `op://`, `vault://`), jamais la valeur
+  ([doc](https://docs.dagger.io/config/secrets)). Le fournisseur `cmd://` exécute une commande : relire
+  `dagger.toml` comme de la config d'agent.
+- **Cache** : un fichier absent de la clé de cache peut donner un résultat périmé
+  ([checks](https://docs.dagger.io/using/checking)).
+- En CI, la doc propose [Cloud Checks](https://docs.dagger.io/cloud-checks) (service Dagger Cloud,
+  déclenché par les événements Git, sans fichier de workflow).
+
 ## Usine logicielle : ce qui la rend fiable (Cate Huston)
 
 Équipe de deux personnes, 800 à 900 PR par mois
