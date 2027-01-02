@@ -76,7 +76,11 @@ Then work through these analysis steps in order. Pin down the defect and detecti
 6. **Distill a learning-sharing item.** Before proposing fixes, write a short, shareable summary of the misconception or gap uncovered in steps 4–5 (a PR/Jira comment, a Slack message, a one-slide recap) that lets a teammate who wasn't involved understand it in under a minute. A root cause that only lives in one person's head doesn't prevent the next occurrence — this is what actually spreads the learning.
 7. **Document countermeasures.** Record containment already performed and propose any remaining immediate fixes. Distinguish completed actions, observed results, and proposals; containment need not prevent recurrence.
 8. **Design eradication measures.** Go deeper than the countermeasure: what permanent change (process, tooling, automated check, documentation, training) makes this entire class of defect structurally unable to recur — including recurring undetected until a late stage? Prefer **micro-guardrails**: small, automated, reversible checks (a one-line lint rule, a single added test, a doc snippet linked from the PR template) over large refactors. A tiny guardrail that ships beats a sweeping fix that never lands or introduces its own defects. Don't label something eradication if it only addresses this one instance.
-9. **Verify prevention and monitor recurrence separately.** Demonstrate that the guardrail detects or prevents the original defect with a reproducer or regression check; record the result and the scenarios covered. Keep untested measures marked as proposed or unverified. Record recurrence monitoring with its time window and workload or opportunities for recurrence; an uneventful period is an observation, not proof of eradication. For ongoing tracking, define an owner and review point.
+9. **Deploy horizontally.** Search for the same defect in other parts of the codebase, turn the fix
+   into a standard where similar code is written, tell the people who write it, and later check that
+   the standard is followed
+   ([Bernhard's talk, summarized](https://mszeles.com/dantotsu-radical-software-quality-improvement-a-summary-of-fabrice-bernhards-talk-from-craft-conf-2022)).
+10. **Verify prevention and monitor recurrence separately.** Demonstrate that the guardrail detects or prevents the original defect with a reproducer or regression check; record the result and the scenarios covered. Keep untested measures marked as proposed or unverified. Record recurrence monitoring with its time window and workload or opportunities for recurrence; an uneventful period is an observation, not proof of eradication. For ongoing tracking, define an owner and review point.
 
 ## Prioritizing eradication measures (optional, for recurring/team use)
 
@@ -98,6 +102,11 @@ For teams running this continuously rather than as a one-off, this adaptation us
 - **One bug-fix analysis per day**, owned by the tech lead: review the diff, log the root cause, check the codebase for similar latent defects.
 - **A short daily sync** (10–15 min, "Bug Fix Analysis Coffee") where the team proposes countermeasures together — new lint rule, an edge-case fixture, a small fix-driven refactor. Frame this as a help chain, not a command chain: the tone is "let's look at where the process didn't go as expected and figure out a countermeasure together," not "stop doing X, do Y instead." The point is coaching people toward catching their own gaps, not assigning blame.
 - React within 24 hours of the defect surfacing, so the analysis happens while context is still fresh.
+
+To find weak points, map defects onto a view of the architecture and invest in a system-level fix
+when one shows up two or three times. Expect months before results on a large ongoing codebase: root
+causes can date back that far
+([same source](https://mszeles.com/dantotsu-radical-software-quality-improvement-a-summary-of-fabrice-bernhards-talk-from-craft-conf-2022)).
 
 Suggest this cadence only if the user is setting up an ongoing team practice, not for a single defect write-up.
 
@@ -130,7 +139,8 @@ Fill the "Causal Chain" and "Root Cause of Occurrence" sections with the defect 
 
 If the user also wants the learning-sharing item or the prioritization scoring captured in the document, add optional `## Learning to share` and `## Prioritization` sections — don't add them by default, only when asked or when clearly working at team/recurring level.
 
-For a filled-in illustration of the template, see [`references/worked-example.md`](references/worked-example.md). For the investigation posture (surprise, predictions, audit trail), see [`references/slow-debug.md`](references/slow-debug.md).
+For a filled-in illustration of the template, see [`references/worked-example.md`](references/worked-example.md). For the investigation posture (surprise, predictions, audit trail,
+the wrong belief behind a bug), see [`references/slow-debug.md`](references/slow-debug.md).
 
 If the user wants this saved as a file rather than shown inline, write it as a Markdown (.md) file.
 

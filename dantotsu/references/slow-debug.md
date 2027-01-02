@@ -37,3 +37,15 @@ A defect is the gap between the world in your head and the observed behaviour: t
 "bug" is in our understanding, not in the machine. Calling tickets **feedback** invites
 attention instead of eradication and blame. "23 bugs, not all ours" becomes "23 feedback
 items, 10% more than usual: lower the sprint commitment to handle them properly".
+
+## Régis Medina: a bug is a wrong mental model
+
+- A bug is code written from a belief about how something works that turns out to be false. So
+  name the belief, then fix the understanding as well as the code, and keep notes on how things work
+  and on the trade-offs.
+- A standard is a benchmark for what "OK" looks like, not a best-practice script imposed on people.
+- Adding inspection phases is not how quality is obtained, and more testing at the end of the process
+  creates more back-and-forth. Look for the countermeasure where the work is done.
+
+Sources: [FlowCon 2022 talk](https://flowcon.fr/archives/2022/regis-medina-entrainer-les-avengers-oubliez-tout-ce-que-vous-savez-sur-le-management-tech-fr/),
+[LinkedIn post](https://www.linkedin.com/posts/regismedina_learningtoscale-theleanstrategy-thinkingpeoplesystem-activity-6735550517637910528-zk4H).
