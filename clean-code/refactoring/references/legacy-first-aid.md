@@ -16,14 +16,14 @@ git log --format=format: --name-only --since=12.month | egrep -v '^$' | sort | u
 
 ## Working Habits
 
-| Habit                     | Rule                                                                                                                    |
-| ------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
-| Micro-commits             | Commit every 2-5 minutes with a timer; stage with `git add -p`; take a break after about an hour                        |
-| Exploratory refactoring   | 30-minute timebox: refactor freely to learn the code, take notes, then `git reset --hard`. Keep knowledge, discard code |
-| Automated refactorings    | Rename, Extract, Inline via IDE shortcuts only. Machine-driven edits are safe without tests; hand edits are not         |
-| Refactor or fix, not both | Never mix behavior change and restructuring in one step. Keep the code working after each step                          |
-| Daily refactoring hour    | Block one hour a day, keep a list of small refactorings, open a PR at the end                                           |
-| Progressive naming        | Improve names in steps: nonsense, honest, completely honest, does-the-right-thing, intention-revealing                  |
+| Habit                     | Rule                                                                                                                                                                                                                      |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Micro-commits             | Commit every 2-5 minutes with a timer; stage with `git add -p`; take a break after about an hour                                                                                                                          |
+| Exploratory refactoring   | 30-minute timebox in a throwaway worktree (`git worktree add --detach ../scratch`): refactor freely, take notes, then `git worktree remove --force ../scratch`. Keep knowledge, discard code, never reset the user's tree |
+| Automated refactorings    | Rename, Extract, Inline via IDE shortcuts only. Machine-driven edits are safe without tests; hand edits are not                                                                                                           |
+| Refactor or fix, not both | Never mix behavior change and restructuring in one step. Keep the code working after each step                                                                                                                            |
+| Daily refactoring hour    | Block one hour a day, keep a list of small refactorings, open a PR at the end                                                                                                                                             |
+| Progressive naming        | Improve names in steps: nonsense, honest, completely honest, does-the-right-thing, intention-revealing                                                                                                                    |
 
 ## Making Code Testable Without Tests
 
