@@ -6,6 +6,9 @@ Public channels with posts in 2026, checked 2027-01-01. Titles are the channels'
 
 - [درر العلامة المحدث-ربيع بن هادي المدخلي](https://t.me/DrRabeeM) — last post 2026-12
 - [قناة الشيخ ربيع بن هادي المدخلي](https://t.me/rabeenet) — last post 2026-10
+  - Site of Rabi' al-Madkhali (Arabic): https://rabee.net/, with
+    [fatwas](https://rabee.net/alfatawi/) and [articles](https://rabee.net/articles/);
+    many articles are refutations of named people
 - [قناة الشيخ ابن عثيمين الرسمية](https://t.me/binothaimeenofficial) — last post 2026-12
 - [الشيخ ابن عثيمين رحمه الله](https://t.me/B_othaimen) — last post 2026-12
 - [شيخنا العصيمي](https://t.me/osaimi39) — last post 2026-12
@@ -19,6 +22,9 @@ Public channels with posts in 2026, checked 2027-01-01. Titles are the channels'
 - [درر العلامة زيد المدخلي](https://t.me/zaydmadkhali) — last post 2026-12
 - [قناة بنت الشيخ مقبل بن هادي الوادعي رحمه الله](https://t.me/alwad3ya) — last post 2026-12
 - [موقع فضيلة الشيخ رسلان](https://t.me/rslancom) — last post 2026-12
+  - Official site of Muhammad Sa'id Raslan (Arabic): https://rslan.com/, with
+    [transcripts](https://rslan.com/tafrighat), [books](https://rslan.com/books) and
+    [audio series](https://rslan.com/vad/chains)
 - [قناة الشيخ د. إبراهيم المحيميد](https://t.me/mohaymid) — last post 2026-12
 - [قناةُ دورات المُحَيميد العلمية.](https://t.me/mohymid_motoon) — last post 2026-12
 - [القناة الرسمية لفضيلة الشيخ أحمد بن عبد الله الحكمي](https://t.me/alhakaami) — last post 2026-12
@@ -45,6 +51,8 @@ Public channels with posts in 2026, checked 2027-01-01. Titles are the channels'
 - [إذاعة طلاب العلم الشرعي](https://t.me/Ida3t_taleb_al3elme) — last post 2027-01
 - [المكتبة الشاملة-الموقع الرسمي](https://t.me/shamelaws) — last post 2026-12
 - [قناة الإبانة السلفية](https://t.me/elibanaorg) — last post 2026-12
+  - Site (Arabic): https://elibana.org/home/, with sermons, audio lessons and a small
+    fatwa section; [forum](https://elibana.org/vb/)
 - [قناة الاستقامة](https://t.me/Istiqamah1446) — last post 2027-01
 - [القناة الرسمية لدار الحديث بمدينة فاس العلمية](https://t.me/feshadith) — last post 2026-12
 - [دار الحديث مركز الإمام مالك الدار البيضاء أناسي](https://t.me/markazeimamemalik) — last post 2026-12
