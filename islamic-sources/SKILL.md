@@ -28,6 +28,6 @@ it, `?before=<id>` pages back. Audio lessons are listed there, not transcribed.
 
 ## References
 
-- [Reminders and answers by topic](references/teachings.md): creed, prayer, fasting, family,
-  character, knowledge.
+- [Reminders and answers by topic](references/teachings.md): creed, prayer, fasting, zakat, hajj, money,
+  family, character, knowledge.
 - [Channels by kind](references/channels.md).
