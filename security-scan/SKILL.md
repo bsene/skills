@@ -28,6 +28,7 @@ Two tools, two jobs: **Trivy** = vulns, misconfig, secrets in files/images. **gg
 - A leaked secret is compromised even if deleted from HEAD: **rotate first**, then clean history. Exception: if malware ran on the machine, follow the [compromised-machine order](references/poisoned-repos-and-agents.md#compromised-machine-order-matters) before revoking. Never print the secret value in the report.
 - Empty Trivy table (`-` columns) means nothing scannable was found, not proof of safety (e.g. no lockfiles → no vuln scan). Say so.
 - Suppress false positives only with a reason: `.trivyignore` (CVE id + comment) or `.gitguardian.yaml` (`ggshield secret ignore --last-found`).
+- Keep scanner output redacted: both tools mask secrets by default, so never pass ggshield `--show-secrets` and never open a flagged line to read its value. File, line and rule id are enough to report.
 - Do not paste scanner output containing secrets into commits, PRs, or issues.
 
 ## Gates
