@@ -213,7 +213,7 @@ No install step needed — `curl` and `jq` ship on `ubuntu-latest` runners by de
   argument (e.g. `--variable smoke_pw=$SMOKE_PW`) is visible to other processes on
   the same host via `ps`/`/proc` and often ends up echoed in CI logs. Prefer
   environment variables read inside the script (as this template does) or a
-  `--variables-file` written from a secret, over `--variable key=$SECRET` on the CLI.
+  Hurl `--secrets-file` (redacted in its output), over `--variable key=$SECRET` on the CLI.
 - **Never use `--insecure` / `-k`.** Disabling TLS verification to work around a
   self-signed staging cert defeats the point of testing over HTTPS. Fix the cert
   (proper CA, mkcert, etc.) or point `curl`/`hurl` at a CA bundle with `--cacert`.

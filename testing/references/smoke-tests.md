@@ -41,8 +41,8 @@ hurl --test --max-time 10 smoke-tests/*.hurl
 # Hurl — single file with variables
 hurl --test --max-time 10 --variable base_url=http://localhost:3000 smoke-tests/health.hurl
 
-# Hurl — variables file + HTML report
-hurl --test --max-time 10 --variables-file smoke-tests/vars.env --report-html report/ smoke-tests/*.hurl
+# Hurl — variables + secrets files (secrets are redacted) + HTML report
+hurl --test --max-time 10 --variables-file smoke-tests/vars.env --secrets-file smoke-tests/secrets.env --report-html report/ smoke-tests/*.hurl
 
 # curl — quick health check, fail on non-2xx
 curl --fail --silent --show-error "$BASE_URL/health" | jq -e '.status == "ok"'
@@ -75,7 +75,7 @@ BASE_URL=https://staging.example.com bash smoke-tests/smoke.sh
   # the web with no version pin or verification (see smoke-tests/hurl.md for the
   # full snippet with the sha256sum check).
   run: |
-    HURL_VERSION=4.3.0
+    HURL_VERSION=8.1.0
     curl -LO https://github.com/Orange-OpenSource/hurl/releases/download/${HURL_VERSION}/hurl_${HURL_VERSION}_amd64.deb
     echo "<pin-expected-sha256-here>  hurl_${HURL_VERSION}_amd64.deb" | sha256sum -c -
     sudo dpkg -i hurl_${HURL_VERSION}_amd64.deb
@@ -128,7 +128,7 @@ POST {{base_url}}/login
 { "email": "smoke@example.com", "password": "{{smoke_pw}}" }
 HTTP 200
 [Captures]
-token: jsonpath "$.token"
+token: jsonpath "$.token" redact
 
 GET {{base_url}}/cart
 Authorization: Bearer {{token}}
@@ -138,8 +138,8 @@ jsonpath "$.items" exists
 ```
 
 ```bash
-hurl --test --variable base_url=https://staging.example.com \
-            --variable smoke_pw=$SMOKE_PW smoke-tests/login-cart.hurl
+HURL_SECRET_smoke_pw="$SMOKE_PW" hurl --test --variable base_url=https://staging.example.com \
+            smoke-tests/login-cart.hurl
 ```
 
 **Wire CI** — gate the full suite behind it:

@@ -7,7 +7,7 @@ Red/green/refactor driven by native git: each phase stages, runs the tests, and 
 ## Mode
 
 - **Interactive** (a human is in the loop): use the approval gates below — plan approval, then diff approval before each stage-and-test cycle.
-- **Autonomous** (no human available to approve, e.g. running unattended): **just run the loop.** Approval gates are optional — skip them and proceed. Still commit per phase and still take one baby step at a time. Do **not** freeze waiting for an approval that will never come.
+- **Autonomous** (no human available to approve, e.g. running unattended): run the [clean-tree check](tcrdd/git-cycle.md), then **just run the loop.** A dirty tree is never yours to reset: use a fresh worktree. Approval gates are optional — skip them and proceed. Still commit per phase and still take one baby step at a time. Do **not** freeze waiting for an approval that will never come.
 
 ## Critical guardrails
 

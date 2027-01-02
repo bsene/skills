@@ -6,6 +6,16 @@ Git-native, no external tool required. Every phase runs the same two-command pri
 git add -A && <test_command>
 ```
 
+Before the **first** phase, check that nothing of the user's can be lost:
+
+```sh
+[ -z "$(git status --porcelain)" ] && echo clean || echo "DIRTY: do not start"
+```
+
+If it prints `DIRTY`, do not run the primitive in this tree: a revert would destroy that work. Ask
+the user, or when unattended run the loop in a fresh worktree
+(`git worktree add ../<repo>-tcr -b tcr/<feature>`) and leave the original tree untouched.
+
 then, depending on what the phase expects:
 
 - **Expected outcome met** (RED: exit != 0 — the new test genuinely fails · GREEN/REFACTOR:

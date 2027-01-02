@@ -51,7 +51,7 @@ Content-Type: application/json
 
 HTTP 200
 [Captures]
-token: jsonpath "$.token"
+token: jsonpath "$.token" redact
 [Asserts]
 jsonpath "$.token" isString
 
@@ -120,10 +120,10 @@ HTTP 401
 
 ```bash
 # Inline
-hurl --variable base_url=http://localhost:3000 --variable token=abc123 smoke.hurl
+hurl --variable base_url=http://localhost:3000 smoke.hurl
 
-# File (one KEY=VALUE per line)
-hurl --variables-file smoke-tests/vars.env smoke-tests/*.hurl
+# Files (one KEY=VALUE per line)
+hurl --variables-file smoke-tests/vars.env --secrets-file smoke-tests/secrets.env smoke-tests/*.hurl
 ```
 
 `vars.env`:
@@ -131,6 +131,11 @@ hurl --variables-file smoke-tests/vars.env smoke-tests/*.hurl
 ```
 base_url=http://localhost:3000
 test_email=smoke@example.com
+```
+
+`secrets.env` (gitignored; Hurl redacts these values in logs and reports):
+
+```
 # placeholder — inject the real value via a CI secret at runtime, never commit an
 # actual password. Use a dedicated low-privilege smoke-test account, not a real user.
 test_password=password123
@@ -144,16 +149,17 @@ test_password=password123
 # Run all .hurl files as test suite
 hurl --test --max-time 10 smoke-tests/*.hurl
 
-# With variables file — prefer this over --variable key=$SECRET for anything
-# sensitive; CLI args are visible to other processes via ps/proc and often get
-# echoed into CI logs, whereas a variables file written from a secret is not.
-hurl --test --max-time 10 --variables-file smoke-tests/vars.env smoke-tests/*.hurl
+# Anything sensitive goes in --secrets-file, which Hurl redacts from logs and reports.
+# --variables-file values are printed in clear, and CLI args (--variable key=$SECRET)
+# are visible to other processes via ps/proc.
+hurl --test --max-time 10 --variables-file smoke-tests/vars.env --secrets-file smoke-tests/secrets.env smoke-tests/*.hurl
 
 # HTML report
-hurl --test --max-time 10 --variables-file smoke-tests/vars.env --report-html report/ smoke-tests/*.hurl
+hurl --test --max-time 10 --variables-file smoke-tests/vars.env --secrets-file smoke-tests/secrets.env --report-html report/ smoke-tests/*.hurl
 
 # Verbose — shows request/response for debugging. Only run against a sandboxed/
-# non-production target: verbose output includes captured tokens and secrets.
+# non-production target, with secrets in --secrets-file and every captured token
+# marked `redact`: anything else is printed in clear, including to an agent's context.
 hurl --test --verbose smoke-tests/health.hurl
 
 # Very verbose — includes full headers + body. Same caution as above, doubly so.
@@ -170,7 +176,7 @@ hurl --test --very-verbose smoke-tests/auth.hurl
   # the web (curl | bash with no pin/verification) means a compromised or hijacked
   # hurl.dev serves arbitrary code with your CI job's permissions and secrets.
   run: |
-    HURL_VERSION=4.3.0
+    HURL_VERSION=8.1.0
     curl -LO https://github.com/Orange-OpenSource/hurl/releases/download/${HURL_VERSION}/hurl_${HURL_VERSION}_amd64.deb
     echo "<pin-expected-sha256-here>  hurl_${HURL_VERSION}_amd64.deb" | sha256sum -c -
     sudo dpkg -i hurl_${HURL_VERSION}_amd64.deb
@@ -178,17 +184,14 @@ hurl --test --very-verbose smoke-tests/auth.hurl
 - name: Run Smoke Tests
   id: smoke
   env:
-    # Pass secrets as env vars, not interpolated into the command string — CLI args
-    # are visible to other processes on the runner via ps/proc and are more likely
-    # to leak into logs than an env var referenced inside the run script.
+    # HURL_SECRET_<name> defines {{<name>}} and redacts it from logs and reports.
+    # CLI args would be visible to other processes on the runner via ps/proc.
     APP_URL: ${{ env.DEPLOY_URL }}
-    SMOKE_EMAIL: ${{ secrets.SMOKE_EMAIL }}
-    SMOKE_PASSWORD: ${{ secrets.SMOKE_PASSWORD }}
+    HURL_SECRET_test_email: ${{ secrets.SMOKE_EMAIL }}
+    HURL_SECRET_test_password: ${{ secrets.SMOKE_PASSWORD }}
   run: |
     hurl --test --max-time 10 \
       --variable base_url="$APP_URL" \
-      --variable test_email="$SMOKE_EMAIL" \
-      --variable test_password="$SMOKE_PASSWORD" \
       smoke-tests/*.hurl
 
 - name: Run Full Test Suite
@@ -233,7 +236,8 @@ jsonpath "$.notification.sentAt" isString    # unrelated concern
 
 ## Flaky Test Debugging
 
-1. Run single file: `hurl --test --verbose smoke-tests/auth.hurl`
-2. Dump full traffic: `hurl --test --very-verbose smoke-tests/auth.hurl`
-3. Check timing — use `[Options] delay: 500` between entries if race condition suspected
-4. If inherently flaky (external service), move to integration suite, not smoke
+1. Before any verbose run, check that credentials come from `--secrets-file` and captured tokens end with `redact`
+2. Run single file: `hurl --test --verbose smoke-tests/auth.hurl`
+3. Dump full traffic: `hurl --test --very-verbose smoke-tests/auth.hurl`
+4. Check timing — use `[Options] delay: 500` between entries if race condition suspected
+5. If inherently flaky (external service), move to integration suite, not smoke
