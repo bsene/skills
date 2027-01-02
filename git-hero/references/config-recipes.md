@@ -85,7 +85,7 @@ Converts CRLF to LF on commit, leaves LF untouched on checkout. Prevents Windows
     unstage = restore --staged
     last = log -1 HEAD
     amend = commit --amend --no-edit
-    wip = !git add -A && git commit -m 'chore: wip [skip ci]'
+    wip = !git add -u && git commit -m 'chore: wip'
     undo = reset --soft HEAD~1
 ```
 
@@ -96,7 +96,7 @@ Converts CRLF to LF on commit, leaves LF untouched on checkout. Prevents Windows
 | `unstage` | Unstage files using modern `restore` syntax         |
 | `last`    | Show the last commit                                |
 | `amend`   | Amend last commit keeping the same message          |
-| `wip`     | Quick save-all as work-in-progress commit           |
+| `wip`     | Save tracked changes as a work-in-progress commit   |
 | `undo`    | Soft-undo last commit (keeps changes staged)        |
 
 ## Diff & Log
