@@ -5,11 +5,14 @@ The reference implementation is [pmd-rs](https://github.com/portable-markdown/pm
 ## Build
 
 Needs Git and a Rust toolchain through rustup; the repository pins its version. Clone with the
-submodule, which holds the spec and samples:
+submodule, which holds the spec and samples, and build a fixed commit rather than whatever `main`
+holds today. To upgrade, read the diff from this commit first, then change the hash:
 
 ```sh
 git clone --recurse-submodules https://github.com/portable-markdown/pmd-rs.git
 cd pmd-rs
+git checkout 764d51909deb469487920152757fa41a2289805b
+git submodule update --init --recursive
 cargo build --release --locked -p pmd-cli
 ./target/release/pmd check spec/samples/invoice.pmd
 ```
