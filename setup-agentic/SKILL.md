@@ -138,3 +138,11 @@ Scenario: `.benchmarks/scenarios/setup-agentic-002-node-and-process.md` · Run: 
 | deepseek-v4.1-flash-1214 | 25%     | 100% | +75%  |
 
 > **PASS (run 2026-12-27)**. Covers `mcollina/skills` for a Fastify project and Matt Pocock's skills with `ask-matt`. Scenario 001 stays at 100%.
+
+Scenario: `.benchmarks/scenarios/setup-agentic-003-gitlab-bugs.md` · Run: 2027-01-02, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2027-01-02-setup-upstream/`
+
+| Model                    | Without | Previous skill | With | Delta vs previous |
+| ------------------------ | ------- | -------------- | ---- | ----------------- |
+| deepseek-v4.1-flash-1214 | 13%     | 50%            | 96%  | +46%              |
+
+> **PASS (run 2027-01-02)**. Covers bundle dependencies, GitLab, third-party script reading and the check command. Without is the mean of 2 valid runs. Same run: scenario 001 stays at 100%; scenario 002 scores 96% (one grading miss on the shared `## Agent skills` section, in an answer that does keep it in `AGENTS.md`).
