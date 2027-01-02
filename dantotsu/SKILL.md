@@ -147,3 +147,13 @@ Scenario: `.benchmarks/scenarios/dantotsu-001-escape-stage.md` · Run: 2026-08-3
 | claude-haiku-4-5  | 83%     | 100% | +17%  |
 
 > **PASS (run 2026-08-31)**. Small uniform gains; baselines partially apply the stage-classification-first rule unaided. Gate per `.agents/skills/skill-optimizer/rules/release-gates.md`.
+
+Scenarios: `.benchmarks/scenarios/dantotsu-00{1,2,3}-*.md` · Run: 2027-01-02, mean of 3 runs, graded by the same model · Log: `.benchmarks/runs/2027-01-02-dantotsu/`
+
+| deepseek-v4.1-flash-1214 | Without | Previous skill | With | Delta vs without |
+| ------------------------ | ------- | -------------- | ---- | ---------------- |
+| 001 escape stage         | 77%     | 100%           | 100% | +23%             |
+| 002 feedback loop        | 73%     | 100%           | 100% | +27%             |
+| 003 bug during a session | 61%     | 88%            | 100% | +39%             |
+
+> **PASS (run 2027-01-02)**. On 003 the previous skill skips "not caught earlier" once in three and once writes a full RCA. The skill is loaded explicitly, so this does not measure triggering. Run before the Régis Medina section was added.
