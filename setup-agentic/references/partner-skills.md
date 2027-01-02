@@ -52,8 +52,9 @@ sessions, a pile of issues to sort. The repo alone doesn't show this.
 | ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Idea to code**   | `ask-matt` `setup-matt-pocock-skills` `grill-with-docs` `grilling` `domain-modeling` `to-spec` `to-tickets` `implement` `tdd` `codebase-design` `code-review` |
 | **Add: issues**    | `triage`                                                                                                                                                      |
-| **Add: hard bugs** | `diagnosing-bugs` `retro`                                                                                                                                     |
-| **Add: big fog**   | `wayfinder`                                                                                                                                                   |
+| **Add: hard bugs** | `diagnosing-bugs` `retro` `writing-for-agents`                                                                                                                |
+| **Add: big fog**   | `wayfinder` `prototype` `research`                                                                                                                            |
+| **Add: GitLab**    | `pr` (merge request descriptions)                                                                                                                             |
 
 These skills call each other, so install a bundle whole. Count it as one recommendation in the short
 list, and tell the user its size. Most run only when the user types their name; `grilling`,
@@ -63,6 +64,9 @@ themselves, so leave out skills that do the same job: `ai-engineer`, `review`, `
 ```sh
 npx skills add mattpocock/skills --skill <names from the bundle> --agent <agent> --project
 ```
+
+He also ships the whole set as a plugin (`claude plugin install mattpocock-skills@claude-plugins-official`),
+which updates itself but can't be trimmed to a bundle. Use one route, never both.
 
 ### After the install
 
