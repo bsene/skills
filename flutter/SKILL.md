@@ -69,10 +69,12 @@ leaks, `dart:io` JSON charset, Riverpod keepAlive, text-field sync) → [referen
 8. **Catch with `on`.** Catch `Exception` types for expected failures, never `Error`; use
    `rethrow` to keep the stack trace.
 
-9. **Design libraries are packages.** Since Flutter 3.47, `package:flutter/material.dart` and
-   `package:flutter/cupertino.dart` are deprecated: depend on `material_ui` / `cupertino_ui` and
-   import `package:material_ui/material_ui.dart` / `package:cupertino_ui/cupertino_ui.dart`.
-   `dart fix --apply` migrates the imports. On an older SDK, keep the old imports.
+9. **Design libraries are packages.** `package:flutter/material.dart` and `package:flutter/cupertino.dart` are
+   deprecated from Flutter 3.50 (opt-in since 3.47). Depend on the flutter.dev-published
+   [`material_ui`](https://pub.dev/packages/material_ui) /
+   [`cupertino_ui`](https://pub.dev/packages/cupertino_ui) and import `package:material_ui/material_ui.dart` / `package:cupertino_ui/cupertino_ui.dart`.
+   `dart fix --apply` migrates the imports. On an older SDK, keep the old imports. Source:
+   [official migration guide](https://docs.flutter.dev/release/breaking-changes/material-ui-and-cupertino-ui).
 
 ## Quick idioms
 
